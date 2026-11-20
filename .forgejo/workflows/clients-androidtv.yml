@@ -76,7 +76,7 @@ jobs:
       - name: Gradle-wrappers valideren
         uses: https://github.com/gradle/actions/wrapper-validation@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0
       - name: Debug-APK bouwen, unit tests draaien en release-resources linken
-        run: ./gradlew --no-daemon --max-workers=2 assembleDebug test processReleaseResources
+        run: sh ./gradlew --no-daemon --max-workers=2 assembleDebug test processReleaseResources
       - name: Eigen app-identiteit controleren met aapt2 (JLC-0003)
         run: python3 ../tools/clients/app_identiteit.py bouwmap androidtv app/build --verwacht debug,release
       - name: Geen waarde gelijk aan de officiële app (contract 1.3 §1.1 besluit 1, C1.3-JLC-02)
