@@ -42,6 +42,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       DEBIAN_FRONTEND: noninteractive
+      # CTest start de gebouwde programma's. De checkout op de Forgejo-runner is noexec.
+      BOUWMAP: /opt/desktop-build
     timeout-minutes: 60
     steps:
       - name: Repository ophalen
@@ -55,8 +57,8 @@ jobs:
           apt-get install --yes --no-install-recommends build-essential ninja-build
           apt-get build-dep --yes --no-install-recommends ./desktop
       - name: Configureren (mpvqt uit de vendored subtree)
-        run: cmake -S desktop -B build/desktop -G Ninja -DCMAKE_BUILD_TYPE=Debug -DUSE_STATIC_MPVQT=ON
+        run: cmake -S desktop -B "$BOUWMAP" -G Ninja -DCMAKE_BUILD_TYPE=Debug -DUSE_STATIC_MPVQT=ON
       - name: Bouwen
-        run: cmake --build build/desktop -j 2
+        run: cmake --build "$BOUWMAP" -j 2
       - name: Tests (ctest)
-        run: ctest --test-dir build/desktop --output-on-failure
+        run: ctest --test-dir "$BOUWMAP" --output-on-failure
