@@ -18,6 +18,11 @@ on:
 permissions:
   contents: read
 
+# De runner voegt het jobtoken aan elke stap toe. Bouw- en testscripts krijgen het niet mee.
+defaults:
+  run:
+    shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
+
 concurrency:
   group: clients-forkregels-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
@@ -40,12 +45,16 @@ jobs:
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: "22.22.1"
-      - name: git subtree aanwezig
-        run: test -x "$(git --exec-path)/git-subtree"
+      - name: Git-subtree en de tokenvrije testshell controleren
+        run: |
+          test -x "$(git --exec-path)/git-subtree"
+          test -z "${FORGEJO_TOKEN:-}${GITHUB_TOKEN:-}${GITEA_TOKEN:-}${ACTIONS_RUNTIME_TOKEN:-}"
       - name: Ontwikkelhulpmiddelen (gepind)
         run: |
           apt-get update -qq
-          apt-get install -y --no-install-recommends make python3.12-venv
+          apt-get install -y --no-install-recommends iproute2 make python3.12-venv
+          install -d /opt/clientproeven
+          echo "TMPDIR=/opt/clientproeven" >> "$GITHUB_ENV"
           python3.12 -m venv "$RUNNER_TEMP/venv"
           "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r tools/clients/requirements-dev.txt
           echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"

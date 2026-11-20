@@ -25,6 +25,11 @@ on:
 permissions:
   contents: read
 
+# De runner voegt het jobtoken aan elke stap toe. Bouw- en testscripts krijgen het niet mee.
+defaults:
+  run:
+    shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
+
 concurrency:
   group: clients-upstream-sync
   cancel-in-progress: false

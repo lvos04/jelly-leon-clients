@@ -27,6 +27,11 @@ on:
 permissions:
   contents: read
 
+# De runner voegt het jobtoken aan elke stap toe. Bouw- en testscripts krijgen het niet mee.
+defaults:
+  run:
+    shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
+
 concurrency:
   group: clients-desktop-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
@@ -47,9 +52,8 @@ jobs:
       - name: Build-afhankelijkheden uit desktop/debian/control
         run: |
           apt-get update
-          apt-get install --yes --no-install-recommends devscripts equivs ninja-build
-          mk-build-deps --install --remove \
-            --tool 'apt-get --yes --no-install-recommends' desktop/debian/control
+          apt-get install --yes --no-install-recommends build-essential ninja-build
+          apt-get build-dep --yes --no-install-recommends ./desktop
       - name: Configureren (mpvqt uit de vendored subtree)
         run: cmake -S desktop -B build/desktop -G Ninja -DCMAKE_BUILD_TYPE=Debug -DUSE_STATIC_MPVQT=ON
       - name: Bouwen

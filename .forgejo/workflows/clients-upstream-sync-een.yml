@@ -27,6 +27,11 @@ on:
 permissions:
   contents: read
 
+# De runner voegt het jobtoken aan elke stap toe. Bouw- en testscripts krijgen het niet mee.
+defaults:
+  run:
+    shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
+
 jobs:
   sync:
     name: Upstream-sync ${{ inputs.client }}
@@ -89,7 +94,7 @@ jobs:
           case "$BRANCH" in sync/*) ;; *) echo "::error::onverwachte branchnaam $BRANCH"; exit 3 ;; esac
           auth="$(printf 'x-access-token:%s' "$SYNC_TOKEN" | base64 -w0)"
           echo "::add-mask::$auth"
-          url="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}.git"
+          url="https://git.medialeon.nl/${GITHUB_REPOSITORY}.git"
           git remote set-url origin "$url"
           export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0="http.$url.extraheader"
           export GIT_CONFIG_VALUE_0="Authorization: Basic $auth"
@@ -98,7 +103,11 @@ jobs:
           if [ "$rc" -eq 0 ]; then
             echo "::notice::$BRANCH bestaat al op origin (eerdere sync nog niet beoordeeld); niet overschreven."
           elif [ "$rc" -eq 2 ]; then
-            git -c core.hooksPath="$GITHUB_WORKSPACE/tools/clients/sync-hooks" push origin "HEAD:refs/heads/$BRANCH"
+            hookmap=$(mktemp -d /opt/synchaak.XXXXXXXX)
+            trap 'rm -rf "$hookmap"' EXIT
+            install -m 0755 tools/clients/sync-hooks/pre-push "$hookmap/pre-push"
+            test -x "$hookmap/pre-push"
+            git -c core.hooksPath="$hookmap" push origin "HEAD:refs/heads/$BRANCH"
           else
             echo "::error::origin niet te controleren (git ls-remote exitcode $rc); niets gepusht."
             exit "$rc"

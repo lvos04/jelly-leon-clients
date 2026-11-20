@@ -30,6 +30,11 @@ on:
 permissions:
   contents: read
 
+# De runner voegt het jobtoken aan elke stap toe. Bouw- en testscripts krijgen het niet mee.
+defaults:
+  run:
+    shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
+
 concurrency:
   group: clients-androidtv-${{ inputs.ref || github.ref }}
   cancel-in-progress: true
@@ -47,7 +52,6 @@ jobs:
     steps:
       - name: Node voor de acties in de Android-SDK-container
         working-directory: .
-        shell: bash
         run: |
           cd "$RUNNER_TEMP"
           curl -fsSLO --retry 3 https://nodejs.org/dist/v24.14.0/node-v24.14.0-linux-x64.tar.xz
@@ -60,7 +64,8 @@ jobs:
           persist-credentials: false
       - name: JDK en Android-platform controleren
         run: |
-          java -version
+          jdk=$(awk -F'"' '/^java-jdk = / {print $2}' gradle/libs.versions.toml)
+          [[ "$(javac -version)" == "javac $jdk."* ]]
           test -f "$ANDROID_HOME/platforms/android-36/android.jar"
       - name: Gradle-wrappers valideren
         uses: https://github.com/gradle/actions/wrapper-validation@3f131e8634966bd73d06cc69884922b02e6faf92 # v6.2.0

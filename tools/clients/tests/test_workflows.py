@@ -7,6 +7,7 @@ en het gebruik van geheimen en caches bij onbeoordeelde upstream-code.
 from __future__ import annotations
 
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -152,6 +153,8 @@ def test_alleen_de_syncstap_pusht_en_alleen_een_nieuwe_syncbranch(workflow_dir):
 
 PIJP_RE = re.compile(r"(?<!\|)\|(?!\|)")
 PIPEFAIL_RE = re.compile(r"^\s*set -[a-z]*o pipefail\b", re.MULTILINE)
+TOKENVRIJE_SHELL = ("env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN "
+                    "bash --noprofile --norc -eo pipefail {0}")
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
@@ -165,8 +168,17 @@ def test_pijp_in_een_stap_maskeert_geen_fout(path):
             continue
         shell = (step.get("shell") or ((job.get("defaults") or {}).get("run") or {}).get("shell")
                  or ((data.get("defaults") or {}).get("run") or {}).get("shell"))
-        assert shell == "bash" or PIPEFAIL_RE.search(run), (
+        assert shell == "bash" or (path.parent == FORGEJO and shell == TOKENVRIJE_SHELL) or PIPEFAIL_RE.search(run), (
             f"{path.name}:{job_id}: stap '{step.get('name')}' gebruikt een pijp zonder pipefail")
+
+
+@pytest.mark.parametrize("path", sorted(FORGEJO.glob("*.yml")), ids=lambda p: p.name)
+def test_forgejo_shellstappen_verwijderen_automatische_tokens(path):
+    data = load(path)
+    assert data["defaults"]["run"]["shell"] == TOKENVRIJE_SHELL
+    for job_id, job, step in steps(data):
+        if "run" in step:
+            assert "shell" not in step and "shell" not in job.get("defaults", {}).get("run", {}), (path.name, job_id)
 
 
 COMPAT_CLIENT_RE = re.compile(r'--client\s+(?:"([a-z]+)=([^"\n]+)"|([a-z]+)=(\S+))')
@@ -238,20 +250,23 @@ def test_forgejo_sync_weigert_een_gelijktijdig_aangemaakte_branch(tmp_path, monk
 
     branch = "sync/proef"
     monkeypatch.setenv("BRANCH", branch)
-    hookmap = Path(DEFAULT_REPO_ROOT) / "tools/clients/sync-hooks"
+    hookmap = tmp_path / "hooks"
+    hookmap.mkdir()
+    hook = hookmap / "pre-push"
+    shutil.copyfile(Path(DEFAULT_REPO_ROOT) / "tools/clients/sync-hooks/pre-push", hook)
+    hook.chmod(0o755)
     git(tmp_path, "init", "--bare", "origin.git")
     git(tmp_path, "init", "werk")
     werk = tmp_path / "werk"
-    git(werk, "config", "core.hooksPath", str(hookmap))
     git(werk, "remote", "add", "origin", str(tmp_path / "origin.git"))
     git(werk, "commit", "--allow-empty", "-m", "Eerste proefcommit")
     ref = f"refs/heads/{branch}"
-    git(werk, "push", "origin", f"HEAD:{ref}")
+    push = ("-c", f"core.hooksPath={hookmap}", "push", "origin", f"HEAD:{ref}")
+    git(werk, *push)
     eerste = git(werk, "rev-parse", "HEAD")
     git(werk, "commit", "--allow-empty", "-m", "Tweede proefcommit")
-    poging = subprocess.run(["git", "push", "origin", f"HEAD:{ref}"], cwd=werk, text=True,
-                            capture_output=True, check=False)
-    assert poging.returncode != 0 and "Sync geweigerd" in poging.stderr
+    poging = subprocess.run(["git", *push], cwd=werk, text=True, capture_output=True, check=False)
+    assert poging.returncode != 0 and "Sync geweigerd" in poging.stderr, poging.stderr
     assert git(tmp_path / "origin.git", "rev-parse", ref) == eerste
 
 

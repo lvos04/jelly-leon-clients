@@ -61,6 +61,7 @@ actionlint: venv
 	    sed -e 's|uses: https://code\.forgejo\.org/|uses: |' \
 	        -e 's|uses: https://github\.com/|uses: |' \
 	        -e 's|uses: \./\.forgejo/workflows/|uses: ./.github/workflows/|' \
+	        -e 's|shell: env -u .* bash --noprofile --norc -eo pipefail {0}$$|shell: bash|' \
 	        "$$workflow" > "$$lintmap/.github/workflows/$${workflow##*/}"; \
 	  done; \
 	  cd "$$lintmap"; actionlint .github/workflows/*.yml
