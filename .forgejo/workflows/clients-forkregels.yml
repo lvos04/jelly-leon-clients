@@ -1,0 +1,61 @@
+# Jelly Leon clients — forkregels: basislijn ↔ subtree-commits, geen gitlinks, patchregister, beschermde
+# licentiebestanden (tools/clients/check_clients.py), tests van de fork-tooling en actionlint.
+# Draait op elke push; ook aanroepbaar voor een syncbranch (input `ref`).
+name: Clients / Forkregels
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: "Git-ref om te controleren (bv. een syncbranch); leeg = de ref van de aanroep"
+        type: string
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: clients-forkregels-${{ inputs.ref || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  forkregels:
+    name: Forkregels, tooltests en actionlint
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: "Repository ophalen (volledige historie, squashcommits zijn nodig)"
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: ${{ inputs.ref }}
+          fetch-depth: 0
+          persist-credentials: false
+      # Node 22 (globale fetch en WebSocket) voor de test van compat/desktop_cdp.mjs tegen een nep-CDP
+      # (tools/clients/tests/test_compat_cdp.py); zelfde versie als op de ontwikkelmachine (V-028). Geen cache.
+      - name: Node 22
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: "22.22.1"
+      - name: git subtree aanwezig
+        run: test -x "$(git --exec-path)/git-subtree"
+      - name: Ontwikkelhulpmiddelen (gepind)
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends make python3.12-venv
+          python3.12 -m venv "$RUNNER_TEMP/venv"
+          "$RUNNER_TEMP/venv/bin/pip" install --disable-pip-version-check -r tools/clients/requirements-dev.txt
+          echo "$RUNNER_TEMP/venv/bin" >> "$GITHUB_PATH"
+      - name: Ruff
+        run: ruff check --config tools/clients/ruff.toml tools/clients
+      - name: Tests fork-tooling (nep-upstreams, Sim-getest)
+        run: python -m pytest -q tools/clients/tests
+      - name: Forkregels op deze ref
+        run: python tools/clients/check_clients.py
+      - name: Eigen app-identiteit in de bron (JLC-0002/0003/0004)
+        run: python tools/clients/app_identiteit.py bron
+      - name: actionlint (alleen de fork-eigen workflows in de root)
+        run: make actionlint VENV="$RUNNER_TEMP/venv"

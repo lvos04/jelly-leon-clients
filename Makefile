@@ -50,8 +50,20 @@ check:
 	python3 tools/clients/check_clients.py
 	python3 tools/clients/app_identiteit.py bron
 
+# actionlint herkent alleen GitHub-verwijzingen. Controleer de Forgejo-aanroepen in een tijdelijke projectkopie.
 actionlint: venv
 	PATH="$(abspath $(VENV))/bin:$$PATH" $(VENV)/bin/actionlint .github/workflows/*.yml
+	@set -eu; export PATH="$(abspath $(VENV))/bin:$$PATH"; \
+	  lintmap=$$(mktemp -d "$(abspath $(VENV))/actionlint.XXXXXXXX"); \
+	  trap 'rm -rf "$$lintmap"' EXIT; \
+	  git -C "$$lintmap" init -q; mkdir -p "$$lintmap/.github/workflows"; \
+	  for workflow in .forgejo/workflows/*.yml; do \
+	    sed -e 's|uses: https://code\.forgejo\.org/|uses: |' \
+	        -e 's|uses: https://github\.com/|uses: |' \
+	        -e 's|uses: \./\.forgejo/workflows/|uses: ./.github/workflows/|' \
+	        "$$workflow" > "$$lintmap/.github/workflows/$${workflow##*/}"; \
+	  done; \
+	  cd "$$lintmap"; actionlint .github/workflows/*.yml
 
 sync-status:
 	python3 tools/clients/upstream_sync.py status

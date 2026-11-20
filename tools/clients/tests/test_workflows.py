@@ -1,21 +1,23 @@
 """Veiligheidsregels voor de fork-eigen workflows (ADR-0002, ADR-0006): statisch, op de echte bestanden.
 
-Deze tests bewijzen niets over een echte run op GitHub (die runs staan apart in EVIDENCE.json); ze bewaken wel dat de
-workflows nooit stilletjes gaan publiceren, samenvoegen, force-pushen, geheimen gebruiken of onbeoordeelde
-upstream-code met schrijfrechten of schrijfbare caches laten draaien.
+De controles gelden voor beide workflowmappen. Ze bewaken publicatierechten, het aanmaken van reviewbranches
+en het gebruik van geheimen en caches bij onbeoordeelde upstream-code.
 """
 
 from __future__ import annotations
 
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
 import yaml
 from clients_common import DEFAULT_REPO_ROOT
 
-WORKFLOW_DIR = Path(DEFAULT_REPO_ROOT) / ".github" / "workflows"
-WORKFLOWS = sorted(WORKFLOW_DIR.glob("*.yml")) + sorted(WORKFLOW_DIR.glob("*.yaml"))
+GITHUB = Path(DEFAULT_REPO_ROOT) / ".github" / "workflows"
+FORGEJO = Path(DEFAULT_REPO_ROOT) / ".forgejo" / "workflows"
+WORKFLOWS = [path for directory in (GITHUB, FORGEJO) for pattern in ("*.yml", "*.yaml")
+             for path in sorted(directory.glob(pattern))]
 SHA_PIN_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$")
 CLIENT_WORKFLOWS = {"clients-android.yml", "clients-androidtv.yml", "clients-desktop.yml", "clients-swiftfin.yml"}
 SYNC_ONE = "clients-upstream-sync-een.yml"
@@ -61,15 +63,23 @@ def code_only(text: str) -> str:
     return "\n".join(line for line in text.splitlines() if not line.lstrip().startswith("#"))
 
 
-def all_code() -> dict[str, str]:
-    return {p.name: code_only(p.read_text(encoding="utf-8")) for p in WORKFLOWS}
+@pytest.fixture(params=[GITHUB, FORGEJO], ids=["github", "forgejo"])
+def workflow_dir(request) -> Path:
+    return request.param
 
 
-def test_alleen_eigen_clients_workflows_in_de_root():
-    names = {p.name for p in WORKFLOWS}
+def all_code(workflow_dir: Path) -> dict[str, str]:
+    return {p.name: code_only(p.read_text(encoding="utf-8")) for p in WORKFLOWS if p.parent == workflow_dir}
+
+
+def test_alleen_eigen_clients_workflows_in_de_root(workflow_dir):
+    names = {p.name for p in WORKFLOWS if p.parent == workflow_dir}
     assert names, "geen workflows gevonden"
     assert all(n.startswith("clients-") for n in names), names
-    assert CLIENT_WORKFLOWS | {SYNC_ONE, SYNC_ALL, "clients-forkregels.yml", "clients-compat.yml"} == names
+    verwacht = CLIENT_WORKFLOWS | {SYNC_ONE, SYNC_ALL, "clients-forkregels.yml", "clients-compat.yml"}
+    if workflow_dir == FORGEJO:
+        verwacht.remove("clients-swiftfin.yml")  # De simulator heeft macOS nodig.
+    assert names == verwacht
 
 
 @pytest.mark.parametrize("path", WORKFLOWS, ids=lambda p: p.name)
@@ -77,11 +87,14 @@ def test_acties_op_commit_sha_gepind(path):
     data = load(path)
     for job_id, job in data["jobs"].items():
         if "uses" in job:  # herbruikbare workflow
-            assert job["uses"].startswith("./.github/workflows/clients-"), (path.name, job_id, job["uses"])
+            assert job["uses"].startswith(f"./{path.parent.parent.name}/workflows/clients-"), (path.name, job_id)
+            assert (path.parent.parent.parent / job["uses"]).is_file(), (path.name, job_id)
             assert "secrets" not in job, f"{path.name}:{job_id} geeft geheimen door"
     for job_id, _job, step in steps(data):
         uses = step.get("uses")
         if uses:
+            if path.parent == FORGEJO:
+                uses = uses.removeprefix("https://code.forgejo.org/").removeprefix("https://github.com/")
             assert SHA_PIN_RE.match(uses), f"{path.name}:{job_id}: '{uses}' niet op een commit-SHA gepind"
 
 
@@ -116,10 +129,10 @@ def test_geen_publicatie_samenvoegen_of_force_push(path):
         assert not pattern.search(code), f"{path.name}: verboden actie ({what})"
 
 
-def test_alleen_de_syncstap_pusht_en_alleen_een_nieuwe_syncbranch():
-    pushers = {name for name, code in all_code().items() if re.search(r"\bgit\b[^\n]*\bpush\b", code)}
+def test_alleen_de_syncstap_pusht_en_alleen_een_nieuwe_syncbranch(workflow_dir):
+    pushers = {name for name, code in all_code(workflow_dir).items() if re.search(r"\bgit\b[^\n]*\bpush\b", code)}
     assert pushers == {SYNC_ONE}
-    data = load(WORKFLOW_DIR / SYNC_ONE)
+    data = load(workflow_dir / SYNC_ONE)
     push_steps = [s for _j, _job, s in steps(data) if re.search(r"\bgit\b[^\n]*\bpush\b", s.get("run") or "")]
     assert len(push_steps) == 1
     run = push_steps[0]["run"]
@@ -159,10 +172,10 @@ def test_pijp_in_een_stap_maskeert_geen_fout(path):
 COMPAT_CLIENT_RE = re.compile(r'--client\s+(?:"([a-z]+)=([^"\n]+)"|([a-z]+)=(\S+))')
 
 
-def test_compat_clientmappen_bestaan():
+def test_compat_clientmappen_bestaan(workflow_dir):
     """Een verplaatste clientmap (Swiftfin 1.7.1: PreferencesView) mag de routevergelijking niet ongemerkt breken."""
     root = Path(DEFAULT_REPO_ROOT)
-    runs = "\n".join(str(s.get("run") or "") for _j, _job, s in steps(load(WORKFLOW_DIR / "clients-compat.yml")))
+    runs = "\n".join(str(s.get("run") or "") for _j, _job, s in steps(load(workflow_dir / "clients-compat.yml")))
     clients = [(m[0] or m[2], m[1] or m[3]) for m in COMPAT_CLIENT_RE.findall(runs)]
     assert {c for c, _paden in clients} == {"android", "androidtv", "swiftfin"}, clients
     ontbrekend = [p for _c, paden in clients for p in paden.split(",") if not (root / p).is_dir()]
@@ -177,9 +190,11 @@ def test_checkout_zonder_opgeslagen_token(path):
                 f"{path.name}:{job_id}: checkout bewaart het token in de git-config")
 
 
-@pytest.mark.parametrize("name", sorted(CLIENT_WORKFLOWS | {"clients-forkregels.yml", "clients-compat.yml"}))
-def test_clientworkflows_zijn_aanroepbaar_voor_een_syncbranch(name):
-    data = load(WORKFLOW_DIR / name)
+@pytest.mark.parametrize("path", [p for p in WORKFLOWS if p.name in CLIENT_WORKFLOWS |
+                                  {"clients-forkregels.yml", "clients-compat.yml"}], ids=lambda p: p.name)
+def test_clientworkflows_zijn_aanroepbaar_voor_een_syncbranch(path):
+    name = path.name
+    data = load(path)
     call = triggers(data).get("workflow_call") or {}
     assert "ref" in (call.get("inputs") or {}), f"{name}: geen input 'ref'"
     checkouts = [s for _j, _job, s in steps(data) if str(s.get("uses", "")).startswith("actions/checkout@")]
@@ -189,11 +204,11 @@ def test_clientworkflows_zijn_aanroepbaar_voor_een_syncbranch(name):
 def test_onbeoordeelde_upstream_code_schrijft_geen_cache():
     """Syncbranch-builds draaien in de cache-scope van de aanroepende (standaard)branch: alleen lezen."""
     for name in ("clients-android.yml", "clients-androidtv.yml"):
-        gradle = [s for _j, _job, s in steps(load(WORKFLOW_DIR / name))
+        gradle = [s for _j, _job, s in steps(load(GITHUB / name))
                   if str(s.get("uses", "")).startswith("gradle/actions/setup-gradle@")]
         assert len(gradle) == 1, name
         assert "inputs.ref != ''" in str((gradle[0].get("with") or {}).get("cache-read-only")), name
-    caches = [s for _j, _job, s in steps(load(WORKFLOW_DIR / "clients-swiftfin.yml"))
+    caches = [s for _j, _job, s in steps(load(GITHUB / "clients-swiftfin.yml"))
               if str(s.get("uses", "")).startswith("actions/cache")]
     schrijvend = [s for s in caches if str(s["uses"]).startswith("actions/cache@")]
     # ook niet bij een gewone push naar een syncbranch (dan is inputs.ref leeg; KLEIN-100 V2)
@@ -203,14 +218,45 @@ def test_onbeoordeelde_upstream_code_schrijft_geen_cache():
     assert lezend and all(s.get("if") == "inputs.ref != '' || startsWith(github.ref, 'refs/heads/sync/')"
                           for s in lezend)
     for name in CLIENT_WORKFLOWS | {"clients-forkregels.yml", SYNC_ONE, SYNC_ALL}:
-        for _j, _job, step in steps(load(WORKFLOW_DIR / name)):
+        for _j, _job, step in steps(load(GITHUB / name)):
             uses = str(step.get("uses", ""))
             if uses.startswith(("actions/cache@", "actions/cache/save@")):
                 assert name == "clients-swiftfin.yml", f"{name}: onverwachte schrijvende cache"
 
 
-def test_upstream_sync_roept_ci_aan_zonder_rechten_of_geheimen():
-    data = load(WORKFLOW_DIR / SYNC_ALL)
+def test_forgejo_android_valideert_de_wrappers_en_gebruikt_geen_gedeelde_cache():
+    for path in FORGEJO.glob("*.yml"):
+        acties = [s.get("uses", "") for _, _, s in steps(load(path))]
+        assert not any("actions/cache" in actie or "setup-gradle" in actie for actie in acties), path
+        if path.name in APP_ID_CHECKS:
+            assert any("gradle/actions/wrapper-validation@" in actie for actie in acties), path
+
+
+def test_forgejo_sync_weigert_een_gelijktijdig_aangemaakte_branch(tmp_path, monkeypatch):
+    """De hook ziet de actuele remote ref, ook als ls-remote eerder een vrije naam meldde."""
+    from conftest import git
+
+    branch = "sync/proef"
+    monkeypatch.setenv("BRANCH", branch)
+    hookmap = Path(DEFAULT_REPO_ROOT) / "tools/clients/sync-hooks"
+    git(tmp_path, "init", "--bare", "origin.git")
+    git(tmp_path, "init", "werk")
+    werk = tmp_path / "werk"
+    git(werk, "config", "core.hooksPath", str(hookmap))
+    git(werk, "remote", "add", "origin", str(tmp_path / "origin.git"))
+    git(werk, "commit", "--allow-empty", "-m", "Eerste proefcommit")
+    ref = f"refs/heads/{branch}"
+    git(werk, "push", "origin", f"HEAD:{ref}")
+    eerste = git(werk, "rev-parse", "HEAD")
+    git(werk, "commit", "--allow-empty", "-m", "Tweede proefcommit")
+    poging = subprocess.run(["git", "push", "origin", f"HEAD:{ref}"], cwd=werk, text=True,
+                            capture_output=True, check=False)
+    assert poging.returncode != 0 and "Sync geweigerd" in poging.stderr
+    assert git(tmp_path / "origin.git", "rev-parse", ref) == eerste
+
+
+def test_upstream_sync_roept_ci_aan_zonder_rechten_of_geheimen(workflow_dir):
+    data = load(workflow_dir / SYNC_ALL)
     assert set(triggers(data)) == {"schedule", "workflow_dispatch"}
     assert data.get("concurrency", {}).get("cancel-in-progress") is False
     for job_id, job in data["jobs"].items():
@@ -230,9 +276,9 @@ APP_ID_CHECKS = {
 
 
 @pytest.mark.parametrize("name", sorted(APP_ID_CHECKS))
-def test_android_ci_controleert_de_eigen_app_identiteit_met_aapt2(name):
+def test_android_ci_controleert_de_eigen_app_identiteit_met_aapt2(name, workflow_dir):
     """JLC-0002/0003: elke Android-run bewijst met aapt2 pakketnaam/app_id/authorities voor debug én release."""
-    data = load(WORKFLOW_DIR / name)
+    data = load(workflow_dir / name)
     runs = [str(s.get("run") or "") for _j, _job, s in steps(data)]
     aanroep, taken = APP_ID_CHECKS[name]
     gradle = [i for i, r in enumerate(runs) if "./gradlew" in r]
@@ -250,13 +296,13 @@ def test_android_ci_controleert_de_eigen_app_identiteit_met_aapt2(name):
         assert "tools/clients/app_identiteit.*" in triggers(data)[trigger]["paths"], (name, trigger)
 
 
-def test_forkregels_controleert_de_app_identiteit_in_de_bron():
-    runs = [str(s.get("run") or "") for _j, _job, s in steps(load(WORKFLOW_DIR / "clients-forkregels.yml"))]
+def test_forkregels_controleert_de_app_identiteit_in_de_bron(workflow_dir):
+    runs = [str(s.get("run") or "") for _j, _job, s in steps(load(workflow_dir / "clients-forkregels.yml"))]
     assert any("tools/clients/app_identiteit.py bron" in r for r in runs)
 
 
 def test_swiftfin_ci_controleert_de_bundle_id_in_debug_en_release():
-    data = load(WORKFLOW_DIR / "clients-swiftfin.yml")
+    data = load(GITHUB / "clients-swiftfin.yml")
     runs = [str(s.get("run") or "") for _j, _job, s in steps(data)]
     check = [r for r in runs if "app_identiteit.py xcode" in r]
     assert len(check) == 1

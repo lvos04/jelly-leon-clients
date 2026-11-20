@@ -1,0 +1,9 @@
+#!/bin/sh
+# Een branch kan tussen ls-remote en push zijn aangemaakt. Controleer ook de ref die de server bij de push meldt.
+set -eu
+while read -r _ _ ref oud; do
+    if [ "$ref" != "refs/heads/$BRANCH" ] || [ "$oud" != "0000000000000000000000000000000000000000" ]; then
+        echo "Sync geweigerd: alleen de nieuwe reviewbranch $BRANCH mag worden aangemaakt." >&2
+        exit 1
+    fi
+done
