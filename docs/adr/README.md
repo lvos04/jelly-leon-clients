@@ -18,8 +18,8 @@
 ## B03 2.0 — besluiten in jelly-leon die de clients raken (verwijzing)
 
 Het bouwplan B03 2.0 (`../platform-v2/02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md`, door de gebruiker goedgekeurd op
-2026-11-09) legt zijn ADR-voorstellen vast in `lvos04/jelly-leon` (`docs/adr/`, ADR-0015…0024) en, voor platformpunten, in
-`lvos04/ai-server-manager`. Deze repo neemt ze niet over als eigen ADR; ze gelden hier als randvoorwaarde. De eigen ADR's
+2026-11-09) legt zijn ADR-voorstellen vast in [`leon/jelly-leon`](https://git.medialeon.nl/leon/jelly-leon) (`docs/adr/`, ADR-0015…0024) en, voor platformpunten, in
+[`leon/ai-server-manager`](https://git.medialeon.nl/leon/ai-server-manager). Deze repo neemt ze niet over als eigen ADR; ze gelden hier als randvoorwaarde. De eigen ADR's
 hierboven blijven gelden (o.a. ADR-0004 eigen app-identiteit, ADR-0007 licenties, ADR-0009 Swiftfin 1.6.1 tegen 12.x).
 
 | ADR in jelly-leon (voorstel) | Wat het voor de clients betekent | Eigen ADR/werk in deze repo |

@@ -4,13 +4,13 @@ Bron: uitvoeringspakket `TrueNAS_Home_Platform_V2_VOLLEDIG_2026-11-09.zip` (peil
 
 **Rol van deze repo (vast besluit):** Forks van jellyfin-android 2.7.3, jellyfin-androidtv 0.19.10, jellyfin-desktop 2.0.0, Swiftfin 1.6.1 (iOS/tvOS: NIET GEVALIDEERD, Mac/Xcode nodig).
 
-Hier staan alleen de eigen B-, I-, A- en promptdocumenten plus de gedeelde architectuur (`00_START`, `01_ARCHITECTUUR`, `05_TESTS`). Het volledige pakket en de Excel staan in `lvos04/ai-server-manager` onder `docs/platform-v2/`.
+Hier staan alleen de eigen B-, I-, A- en promptdocumenten plus de gedeelde architectuur (`00_START`, `01_ARCHITECTUUR`, `05_TESTS`). Het volledige pakket en de Excel staan in [`leon/ai-server-manager`](https://git.medialeon.nl/leon/ai-server-manager) onder `docs/platform-v2/`.
 
 Onbekende NAS-gegevens (D01–D18) worden nooit met voorbeeldwaarden ingevuld; ze worden via de onboarding-wizard in de web-UI vastgelegd.
 
 ## Contract (kopie, niet lokaal wijzigen)
 
-- `PLATFORM_CONTRACTEN.md` — `contracts 1.3`, kopie van `lvos04/ai-server-manager`
+- `PLATFORM_CONTRACTEN.md` — `contracts 1.3`, kopie van [`leon/ai-server-manager`](https://git.medialeon.nl/leon/ai-server-manager)
   `docs/platform-v2/PLATFORM_CONTRACTEN.md`: contractkopie byte-gelijk aan `ai-server-manager@e88a290` (aanvulling C-12,
   blijft contracts 1.3); bij verschil wint de bron.
 - `CONTRACT_1.3_CONFORMITEIT.md` — wat elke repo voor 1.3 moet veranderen (deze repo: §11, C1.3-JLC-01…03); zelfde
@@ -27,7 +27,7 @@ Onbekende NAS-gegevens (D01–D18) worden nooit met voorbeeldwaarden ingevuld; z
 ## B03 2.0 — universele mediaserver (goedgekeurd door de gebruiker op 2026-11-09)
 
 - `02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md` (versie 2.0), `02_BOUWPLANNEN/B03_FASERING.md` en
-  `02_BOUWPLANNEN/B03_BESLUITEN.md` zijn byte-gelijke kopieën uit `lvos04/ai-server-manager` (bron-commit `0f390bf`),
+  `02_BOUWPLANNEN/B03_BESLUITEN.md` zijn byte-gelijke kopieën uit [`leon/ai-server-manager`](https://git.medialeon.nl/leon/ai-server-manager) (bron-commit `0f390bf`),
   net als `00_START/INHOUDSOPGAVE.md`. Nooit hier bewerken: een nieuwe stand overnemen = opnieuw byte-gelijk kopiëren.
 - **HARDE EIS van de gebruiker:** alle kijkgeschiedenis (gezien-status, hervatpunten, favorieten, beoordelingen, onthouden
   spoorkeuzes, gebruikers, rechten) en de MediaGuard-voortgang blijven altijd beschikbaar (bouwplan §10.9 en B03-015). Geen
@@ -91,4 +91,4 @@ Onbekende NAS-gegevens (D01–D18) worden nooit met voorbeeldwaarden ingevuld; z
   routevergelijking, telkens tegen de jelly-leon-image 12.4.0-jl.0 met stock 12.4 als controlegroep
 - `test-evidence/p4-0-jc3-*` — het bewijs (JSON en schermafdrukken van de Jelly Leon-runs)
 - Harnas: `tools/clients/compat/` (`tools/clients/client_compat.py`, `make compat-android|compat-desktop|compat-swiftfin`);
-  statische CI: `.github/workflows/clients-compat.yml`
+  statische CI: [Clients / Compat](../../.forgejo/workflows/clients-compat.yml)

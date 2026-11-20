@@ -2,7 +2,7 @@
 
 Apparaat-apps voor het universele mediaplatform van **TrueNAS Home Platform V2** (bouwplan B03): forks van de officiële
 Jellyfin-clients, bijgehouden met upstream en later met de zichtbare naam **"Jelly Leon"**. De technische identiteit en
-het protocol blijven "Jellyfin", zodat alles blijft werken met de server [`jelly-leon`](https://github.com/lvos04/jelly-leon)
+het protocol blijven "Jellyfin", zodat alles blijft werken met de server [`jelly-leon`](https://git.medialeon.nl/leon/jelly-leon)
 (Jellyfin 12.4 sinds P4-0) en met gewone Jellyfin-servers.
 
 > **Stand P4-0 (2026-11-10, JC3):** de fork-apps zijn tegen de Jelly Leon 12.x-server (12.4.0-jl.0) getest:
@@ -38,18 +38,18 @@ submodule gepinde KDE MpvQt-bron (LGPL), als geneste subtree toegevoegd. Alles d
   `tools/clients/tests/test_contract_kopie.py`)
 - [`docs/adr/`](docs/adr/) — architectuurbesluiten
 - [`tools/clients/`](tools/clients/) — basislijn, forkregels, upstream-sync, bouwverificatie, tests
-- [`.github/workflows/`](.github/workflows/) — eigen CI (`clients-*.yml`)
+- [`.forgejo/workflows/`](.forgejo/workflows/) — eigen CI (`clients-*.yml`) van [jelly-leon-clients](https://git.medialeon.nl/leon/jelly-leon-clients)
 
 ## Bouwen
 
-De officiële bouwinstructies staan in de README van elke client. Onze CI (GitHub Actions) bouwt:
+De officiële bouwinstructies staan in de README van elke client. De actuele runs staan in [Forgejo Actions](https://git.medialeon.nl/leon/jelly-leon-clients/actions).
 
 | Client | Workflow | Wat |
 |---|---|---|
 | android | `Clients / Android` | JDK 21, `./gradlew --max-workers=2 assembleDebug test` + release-resources, `aapt2`-controle app-identiteit, vergelijking met de officiële upstream-APK's (contract 1.3), debug-APK's als artefact |
 | androidtv | `Clients / Android TV` | JDK 21, idem (ook `app_id`, accounttype en zoek-authority), debug-APK als artefact |
 | desktop | `Clients / Desktop` | Ubuntu 24.04, afhankelijkheden uit `debian/control`, `-DUSE_STATIC_MPVQT=ON`, `ctest` |
-| swiftfin | `Clients / Swiftfin` | macOS 26 + Xcode 26.6, Carthage, `xcodebuild` voor iOS- en tvOS-simulator zonder signing, bundle-id uit de build-instellingen |
+| swiftfin | `Clients / Compat 12.x (statisch)` | Swift-routes op Linux. De iOS- en tvOS-simulatorbuild met Xcode is gepauzeerd. |
 
 Lokaal voor ontwikkelaars (Linux): `make help`. `make android-bouw` / `make androidtv-bouw` (JDK 21 en `ANDROID_HOME`
 met platform 36) bouwen de debug-APK's, draaien de unit-tests en controleren met `aapt2` de eigen app-identiteit
@@ -60,10 +60,10 @@ installatiemethode). Op een gedeelde machine: `GRADLE_LOCK=<bestand>` en `DOCKER
 zware stappen met `flock`. Debug-APK's houden de upstream-suffix `.debug` (`org.jellyfin.*.jellyleon.debug`) en zijn
 alleen bedoeld om te testen.
 
-**Validatie:** android (upstream heeft geen unit-tests: `NO-SOURCE`), androidtv (15/15 unit-tests per variant) en
-desktop-Linux (ctest 1/1) zijn lokaal gebouwd en getest en de vier client-workflows zijn groen op GitHub; Swiftfin
-bouwt in CI voor de simulator maar is **NIET GEVALIDEERD (Mac/Xcode)**; niets is op een apparaat gestart (**NIET
-GEVALIDEERD (hardware)**). Zie `BOUWVERIFICATIE_P0.md`.
+**Bouwbewijs P0.** De lokale verificatie omvatte android (upstream heeft geen unit-tests, `NO-SOURCE`), androidtv
+(15/15 unit-tests per variant) en desktop-Linux (ctest 1/1). De toenmalige CI bouwde Swiftfin voor de simulator.
+Swiftfin blijft **NIET GEVALIDEERD (Mac/Xcode)**. Alle clients hebben de status **NIET GEVALIDEERD (hardware)**.
+Zie [Bouwverificatie P0](docs/platform-v2/BOUWVERIFICATIE_P0.md).
 
 ## Compatibiliteit met de server testen (alleen ontwikkeling)
 
@@ -86,7 +86,9 @@ python3 tools/clients/upstream_sync.py sync android
 
 Een sync is `git subtree pull --prefix <map> --squash <upstream> <tag>` in een eigen branch `sync/<client>-<tag>`;
 bij een conflict of overtreding wordt alles teruggedraaid. De workflow `Clients / Upstream-sync` doet dit wekelijks,
-pusht alleen de syncbranch en draait daarop de CI. Overnemen in de hoofdbranch is altijd een menselijke stap.
+pusht alleen een nieuwe syncbranch en controleert ook branches die al op review wachten. Android, Android TV en
+desktop krijgen de forkregels en hun Linux-build. Voor Swiftfin draaien de forkregels. Overnemen in de hoofdbranch
+is altijd een menselijke stap.
 
 ## Installeren op apparaten
 
