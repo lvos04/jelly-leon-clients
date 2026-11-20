@@ -12,10 +12,11 @@ name: Clients / Upstream-sync (één client)
 on:
   workflow_call:
     inputs:
-      client:
+      # Forgejo raadpleegt eerst de dispatchpayload. De aanroep kiest de client en tag voor deze ene job.
+      sync_client:
         type: string
         required: true
-      tag:
+      sync_tag:
         type: string
         required: false
         default: ""
@@ -34,7 +35,7 @@ defaults:
 
 jobs:
   sync:
-    name: Upstream-sync ${{ inputs.client }}
+    name: Upstream-sync ${{ inputs.sync_client }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
@@ -42,8 +43,8 @@ jobs:
     outputs:
       branch: ${{ steps.sync.outputs.branch }}
     env:
-      CLIENT: ${{ inputs.client }}
-      TAG: ${{ inputs.tag }}
+      CLIENT: ${{ inputs.sync_client }}
+      TAG: ${{ inputs.sync_tag }}
     steps:
       - name: Repository ophalen (volledige historie, zonder opgeslagen token)
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0

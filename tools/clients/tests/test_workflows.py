@@ -283,6 +283,18 @@ def test_upstream_sync_roept_ci_aan_zonder_rechten_of_geheimen(workflow_dir):
             assert job["with"]["ref"] == f"${{{{ needs.sync-{client}.outputs.branch }}}}"
 
 
+def test_forgejo_dispatchkeuze_overschrijft_de_aanroep_per_client_niet():
+    aanroeper = load(FORGEJO / SYNC_ALL)
+    ontvangen = triggers(load(FORGEJO / SYNC_ONE))["workflow_call"]["inputs"]
+    keuze = triggers(aanroeper)["workflow_dispatch"]["inputs"]
+    assert set(ontvangen).isdisjoint(keuze)
+    for client in ("android", "androidtv", "desktop", "swiftfin"):
+        argumenten = aanroeper["jobs"][f"sync-{client}"]["with"]
+        assert set(argumenten) == set(ontvangen)
+        assert argumenten["sync_client"] == client
+        assert argumenten["sync_tag"] == "${{ inputs.client == '" + client + "' && inputs.tag || '' }}"
+
+
 APP_ID_CHECKS = {
     "clients-android.yml": ("bouwmap android app/build --verwacht debug,release",
                             ["processLibreReleaseResources", "processProprietaryReleaseResources"]),

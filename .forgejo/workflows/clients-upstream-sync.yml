@@ -64,8 +64,8 @@ jobs:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
-      client: android
-      tag: ${{ inputs.client == 'android' && inputs.tag || '' }}
+      sync_client: android
+      sync_tag: ${{ inputs.client == 'android' && inputs.tag || '' }}
   forkregels-android:
     needs: sync-android
     if: needs.sync-android.outputs.branch != ''
@@ -86,8 +86,8 @@ jobs:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
-      client: androidtv
-      tag: ${{ inputs.client == 'androidtv' && inputs.tag || '' }}
+      sync_client: androidtv
+      sync_tag: ${{ inputs.client == 'androidtv' && inputs.tag || '' }}
   forkregels-androidtv:
     needs: sync-androidtv
     if: needs.sync-androidtv.outputs.branch != ''
@@ -108,8 +108,8 @@ jobs:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
-      client: desktop
-      tag: ${{ inputs.client == 'desktop' && inputs.tag || '' }}
+      sync_client: desktop
+      sync_tag: ${{ inputs.client == 'desktop' && inputs.tag || '' }}
   forkregels-desktop:
     needs: sync-desktop
     if: needs.sync-desktop.outputs.branch != ''
@@ -130,8 +130,8 @@ jobs:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
-      client: swiftfin
-      tag: ${{ inputs.client == 'swiftfin' && inputs.tag || '' }}
+      sync_client: swiftfin
+      sync_tag: ${{ inputs.client == 'swiftfin' && inputs.tag || '' }}
   forkregels-swiftfin:
     needs: sync-swiftfin
     if: needs.sync-swiftfin.outputs.branch != ''
