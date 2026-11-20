@@ -289,10 +289,14 @@ def test_forgejo_dispatchkeuze_overschrijft_de_aanroep_per_client_niet():
     keuze = triggers(aanroeper)["workflow_dispatch"]["inputs"]
     assert set(ontvangen).isdisjoint(keuze)
     for client in ("android", "androidtv", "desktop", "swiftfin"):
-        argumenten = aanroeper["jobs"][f"sync-{client}"]["with"]
+        job = aanroeper["jobs"][f"sync-{client}"]
+        assert job["if"] == ("(github.event.inputs.client || 'alle') == 'alle' || "
+                             f"github.event.inputs.client == '{client}'")
+        argumenten = job["with"]
         assert set(argumenten) == set(ontvangen)
         assert argumenten["sync_client"] == client
-        assert argumenten["sync_tag"] == "${{ inputs.client == '" + client + "' && inputs.tag || '' }}"
+        assert argumenten["sync_tag"] == ("${{ github.event.inputs.client == '" + client +
+                                         "' && github.event.inputs.tag || '' }}")
 
 
 APP_ID_CHECKS = {

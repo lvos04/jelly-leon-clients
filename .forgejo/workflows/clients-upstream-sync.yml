@@ -57,15 +57,16 @@ jobs:
               print(f"| {r['client']} | {r['basislijn_tag']} | {r['nieuwste_tag'] or '—'} | {r['oordeel']} {r['reden']} |")
           PY
 
+  # Forgejo evalueert deze voorwaarde ook in de deeljob. De oorspronkelijke keuze staat in de eventpayload.
   sync-android:
     needs: status
-    if: github.event_name == 'schedule' || inputs.client == 'alle' || inputs.client == 'android'
+    if: (github.event.inputs.client || 'alle') == 'alle' || github.event.inputs.client == 'android'
     permissions:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
       sync_client: android
-      sync_tag: ${{ inputs.client == 'android' && inputs.tag || '' }}
+      sync_tag: ${{ github.event.inputs.client == 'android' && github.event.inputs.tag || '' }}
   forkregels-android:
     needs: sync-android
     if: needs.sync-android.outputs.branch != ''
@@ -81,13 +82,13 @@ jobs:
 
   sync-androidtv:
     needs: status
-    if: github.event_name == 'schedule' || inputs.client == 'alle' || inputs.client == 'androidtv'
+    if: (github.event.inputs.client || 'alle') == 'alle' || github.event.inputs.client == 'androidtv'
     permissions:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
       sync_client: androidtv
-      sync_tag: ${{ inputs.client == 'androidtv' && inputs.tag || '' }}
+      sync_tag: ${{ github.event.inputs.client == 'androidtv' && github.event.inputs.tag || '' }}
   forkregels-androidtv:
     needs: sync-androidtv
     if: needs.sync-androidtv.outputs.branch != ''
@@ -103,13 +104,13 @@ jobs:
 
   sync-desktop:
     needs: status
-    if: github.event_name == 'schedule' || inputs.client == 'alle' || inputs.client == 'desktop'
+    if: (github.event.inputs.client || 'alle') == 'alle' || github.event.inputs.client == 'desktop'
     permissions:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
       sync_client: desktop
-      sync_tag: ${{ inputs.client == 'desktop' && inputs.tag || '' }}
+      sync_tag: ${{ github.event.inputs.client == 'desktop' && github.event.inputs.tag || '' }}
   forkregels-desktop:
     needs: sync-desktop
     if: needs.sync-desktop.outputs.branch != ''
@@ -125,13 +126,13 @@ jobs:
 
   sync-swiftfin:
     needs: status
-    if: github.event_name == 'schedule' || inputs.client == 'alle' || inputs.client == 'swiftfin'
+    if: (github.event.inputs.client || 'alle') == 'alle' || github.event.inputs.client == 'swiftfin'
     permissions:
       contents: write
     uses: ./.forgejo/workflows/clients-upstream-sync-een.yml
     with:
       sync_client: swiftfin
-      sync_tag: ${{ inputs.client == 'swiftfin' && inputs.tag || '' }}
+      sync_tag: ${{ github.event.inputs.client == 'swiftfin' && github.event.inputs.tag || '' }}
   forkregels-swiftfin:
     needs: sync-swiftfin
     if: needs.sync-swiftfin.outputs.branch != ''
