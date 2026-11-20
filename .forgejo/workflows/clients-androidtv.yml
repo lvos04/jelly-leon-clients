@@ -68,6 +68,8 @@ jobs:
           [[ "$(javac -version)" == "javac $jdk."* ]]
           sdk=$(awk -F'"' '/^android-compileSdk = / {print $2}' gradle/libs.versions.toml)
           [[ "$sdk" =~ ^[0-9]+$ ]]
+          # Vanaf API 37 heet het basisplatform in de Android SDK-catalogus bijvoorbeeld android-37.0.
+          if (( sdk >= 37 )); then sdk="$sdk.0"; fi
           if [[ ! -f "$ANDROID_HOME/platforms/android-$sdk/android.jar" ]]; then
             sdkmanager "platforms;android-$sdk"
           fi
