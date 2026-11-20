@@ -99,7 +99,10 @@ class _DockerMetLabels(DockerOpname):
         return [a for a in self.aanroepen if a[:2] in {("network", "rm"), ("network", "disconnect"), ("rm", "-f")}]
 
 
-NS = os.readlink("/proc/self/ns/pid")  # de eigen PID-namespace
+NS_INODE = Path("/proc/self/ns/pid").stat().st_ino
+NS = f"pid:[{NS_INODE}]"
+ANDERE_NS = f"pid:[{NS_INODE + 1}]"
+TWEEDE_ANDERE_NS = f"pid:[{NS_INODE + 2}]"
 # Review R-HERREV2-1: letterlijk, zodat een terugval op de oude sleutel in de code een test laat falen.
 NIEUWE_SLEUTEL = "jelly-leon-clients.compat.eigenaar2"
 OUDE_SLEUTEL = "jelly-leon-clients.compat.eigenaar"
@@ -178,7 +181,7 @@ def test_emulatorcontainer_heeft_een_unieke_naam_en_raakt_geen_andere_container(
     eigen PID-namespace (niet een levende, en niet een uit een andere namespace)."""
     opname = _DockerMetLijst(containers=(
         f"jlc-jc3-emulator-dood\t999999999:1:{NS}\n"
-        "jlc-jc3-emulator-ander-ns\t1:5:pid:[4026532759]\n"
+        f"jlc-jc3-emulator-ander-ns\t1:5:{ANDERE_NS}\n"
         f"jlc-jc3-emulator-levend\t{netwerk.eigenaar()}\n"
         "jlc-jc3-emulator\t\n"
     ))
@@ -297,7 +300,7 @@ def test_servercontainer_met_eigenaarlabel_en_verweesde_servers_worden_opgeruimd
         (corpus / bron).write_bytes(b"x")
     opname = _DockerMetLijst(containers=(
         f"jlc-jc3-server-1-1-dood\t999999999:1:{NS}\n"
-        "jlc-jc3-server-1-1-ander-ns\t1:5:pid:[4026532759]\n"
+        f"jlc-jc3-server-1-1-ander-ns\t1:5:{ANDERE_NS}\n"
         f"jlc-jc3-server-1-1-levend\t{netwerk.eigenaar()}\n"
         "jlc-jc3-server-zonder-eigenaar\t\n"
     ))
@@ -361,7 +364,7 @@ def test_start_ruimt_de_datamap_van_een_verweesde_server_op_en_laat_de_rest_staa
     ander_ns = _datamap(werk, "jlc-jc3-server-1-1-cccccccccccc")
     opname = _DockerMetLijst(containers=(
         f"{DOOD}\t999999999:1:{NS}\n{LEVEND}\t{netwerk.eigenaar()}\n"
-        "jlc-jc3-server-1-1-cccccccccccc\t1:5:pid:[4026532759]\n"
+        f"jlc-jc3-server-1-1-cccccccccccc\t1:5:{ANDERE_NS}\n"
     ))
     monkeypatch.setattr(server, "docker", opname)
     monkeypatch.setattr(netwerk, "docker", opname)
@@ -426,8 +429,8 @@ def test_netwerk_uit_een_andere_pid_namespace_wordt_niet_opgeruimd(monkeypatch):
     een pid dat in de eigen namespace niet bestaat) zegt hier niets. Alleen een dode eigenaar in de eigen namespace
     wordt opgeruimd; netwerken uit een andere of onbekende namespace blijven staan (geen rm en geen disconnect)."""
     opname = _DockerMetLijst(netwerken=(
-        "jlc-ander-ns-1-net\t1:119025387:pid:[4026532759]\n"
-        "jlc-ander-ns-2-net\t999999999:1:pid:[4026532760]\n"
+        f"jlc-ander-ns-1-net\t1:119025387:{ANDERE_NS}\n"
+        f"jlc-ander-ns-2-net\t999999999:1:{TWEEDE_ANDERE_NS}\n"
         "jlc-oude-vorm-net\t999999999:1\n"
         "jlc-onbekend-ns-net\t999999999:1:onbekend\n"
         f"jlc-dood-net\t999999999:1:{NS}\n"
@@ -438,7 +441,7 @@ def test_netwerk_uit_een_andere_pid_namespace_wordt_niet_opgeruimd(monkeypatch):
 
 
 def test_netwerk_uit_een_andere_pid_namespace_blijft_staan_bij_maak(monkeypatch):
-    opname = _DockerMetLijst(netwerken="jlc-ander-ns-net\t1:5:pid:[4026532759]\n")
+    opname = _DockerMetLijst(netwerken=f"jlc-ander-ns-net\t1:5:{ANDERE_NS}\n")
     monkeypatch.setattr(netwerk, "docker", opname)
     netwerk.Testnetwerk("jlc-nieuw-net").maak()
     assert all(a[-1] == "jlc-nieuw-net" for a in opname.weg())  # alleen de eigen naam (een oude eigen run)
@@ -541,7 +544,7 @@ def test_verweesde_desktopcontainer_alleen_van_een_dode_eigenaar_in_de_eigen_nam
     opname = _DockerMetLijst(containers=(
         f"jlc-jc3-desktop-dood\t999999999:1:{NS}\n"
         f"jlc-jc3-desktop-levend\t{netwerk.eigenaar()}\n"
-        "jlc-jc3-desktop-ander-ns\t999999999:1:pid:[4026532759]\n"
+        f"jlc-jc3-desktop-ander-ns\t999999999:1:{ANDERE_NS}\n"
         "jlc-jc3-desktop-zonder-label\t\n"
     ))
     monkeypatch.setattr(netwerk, "docker", opname)
@@ -629,7 +632,7 @@ def test_desktopcontainer_heeft_een_unieke_naam_en_raakt_geen_andere_container(m
     eigenaarlabel; vóór de start gaat alleen een desktopcontainer van een dode eigenaar in de eigen namespace weg."""
     opname = _DockerMetLijst(containers=(
         f"jlc-jc3-desktop-dood\t999999999:1:{NS}\n"
-        "jlc-jc3-desktop-ander-ns\t1:5:pid:[4026532759]\n"
+        f"jlc-jc3-desktop-ander-ns\t1:5:{ANDERE_NS}\n"
         f"jlc-jc3-desktop-levend\t{netwerk.eigenaar()}\n"
     ))
     monkeypatch.setattr(desktop, "docker", opname)
