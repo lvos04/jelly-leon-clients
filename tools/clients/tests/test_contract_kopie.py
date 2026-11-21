@@ -33,9 +33,9 @@ KOPIE_DIR = ROOT / "docs" / "platform-v2"
 BRON_REL = "docs/platform-v2"
 #: ai-server-manager (branch ccr-c133d7a0-kuz1cv), contracts 1.3 met de reviewcorrecties RV1–RV13 (ADR-0028 daar) en
 #: de aanvullingen C-12 en M1/M3 (ADR-0031 en ADR-0032; blijft 1.3). De 1.2-historie is op deze commit ongewijzigd.
-BRON_COMMIT = "cfc816328ea2789b30e0db97e28dbfd9ec654ecf"
+BRON_COMMIT = "d392f5277490ba391c346b4b72e7f7a6d9546bc0"
 KOPIEEN = {
-    "PLATFORM_CONTRACTEN.md": "3ef1bcdc5cd5e35e9d54dc0274434d6766aa6f777e3897e3dbc1c7d9421dd40b",
+    "PLATFORM_CONTRACTEN.md": "5dbb601184f58d9f3af0cd76b1b23f516454768ec17ca70b26cfc00ee6631102",
     "CONTRACT_1.3_CONFORMITEIT.md": "b5ebba073a8fe8beb715d58e6760feae38e33ad445956d107e64840133dd7924",
     # historie (C1.3-ALG-01), dezelfde bron-commit; vervangt de stand van 1.2 (8b54f3940) door die van de bron nu
     "CONTRACT_1.2_CONFORMITEIT.md": "634941340afd2d9a55846076ab468ea4aacddb32dd8be6a7b92dd113661d39a4",
