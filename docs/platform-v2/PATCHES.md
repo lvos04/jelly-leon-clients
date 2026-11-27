@@ -29,10 +29,12 @@ een patch in de client. Branding is in P0 bewust **niet** gewijzigd (ADR-0004).
 | JLC-0002 | Eigen applicationId `org.jellyfin.mobile.jellyleon` | android | app-identiteit (build-configuratie + back-upregels) | actief |
 | JLC-0003 | Eigen applicationId `org.jellyfin.androidtv.jellyleon` met `app_id` en zoek-authority | androidtv | app-identiteit (build-configuratie + back-upregels) | actief |
 | JLC-0004 | Eigen bundle-id `org.jellyfin.swiftfin.jellyleon` | swiftfin | app-identiteit (build-instellingen) | actief |
+| JLC-0005 | Bouwmarker in de Android-brug en NativeShell | android | apparaatgegevens | actief |
+| JLC-0006 | Bouwmarker in de desktop-NativeShell | desktop | apparaatgegevens | actief |
 
-Appcode (Kotlin, C++, Swift): **geen** patches — de app-identiteitspatches (JLC-0002 e.v.) wijzigen alleen
-build-configuratie en XML-resources (contract §1.1 besluit 1 en §2.3 regel 6; besluit van de gebruiker 2026-11-09,
-de ID's bevestigd op 2026-11-10; ADR-0004, ADR-0012).
+JLC-0002 t/m JLC-0004 regelen de app-identiteit via build-configuratie en XML-resources
+(contract §1.1 besluit 1 en §2.3 regel 6, ADR-0004 en ADR-0012).
+JLC-0005 en JLC-0006 maken de eigen builds voor de webclient herkenbaar aan `window.NativeShell.jellyLeonBuild === true`.
 Kotlin-`namespace`/pakketten, de clientnaam in de `Authorization`-header, apparaatprofielen, API-gedrag, zichtbare
 naam en pictogrammen zijn ongewijzigd.
 De verwachte ID's staan centraal in `tools/clients/app_identiteit.json`; `tools/clients/app_identiteit.py bron`
@@ -105,6 +107,32 @@ elke client (ADR-0012). Swiftfin: de workflow leest de effectieve build-instelli
 | Upstream-PR-kans | Geen — fork-eigen identiteit. |
 | Test | `tools/clients/app_identiteit.py bron` (elke `PRODUCT_BUNDLE_IDENTIFIER` in xcconfig en project = de eigen ID) en `tools/clients/tests/test_app_identiteit.py`; workflow *Clients / Swiftfin*: `xcodebuild -showBuildSettings` voor beide schema's en beide configuraties + `CFBundleIdentifier` in de gebouwde simulator-app. Ondertekenen, registratie van de bundle-id bij Apple en installeren op een apparaat: **NIET GEVALIDEERD (Mac/Xcode)** en **NIET GEVALIDEERD (account)** (Apple Developer-account van de gebruiker nodig). |
 | Bij upstream-sync | Zoals JLC-0002; een nieuwe doelinstelling met de officiële ID laat de bron-controle falen. Proef op de upstream-hoofdbranch (2026-11-09): conflict in `project.pbxproj` (upstream wijzigt de regel naast de patch), sync faalt bewust en draait alles terug; daar staat ook een nieuw doel met bundle-id `org.jellyfin.swiftfin.screenshots`, dat de bron-controle als "andere waarde" afkeurt tot een mens beslist (fail-closed). **1.6.1 → 1.7.1 (2026-11-17, KLEIN-100):** hetzelfde conflict (upstream zet op die regel ook `PRODUCT_NAME = Swiftfin`), met de hand opgelost in `sync/swiftfin-1.7.1` volgens `FORK_STRATEGIE.md` §2: eigen bundle-id + upstream-`PRODUCT_NAME`; de patch blijft 1 regel in `project.pbxproj` en 1 in `Shared.xcconfig` (xcconfig merget schoon). De vier configuraties met `org.jellyfin.swiftfin.screenshots` horen bij UI-testdoelen (*Swiftfin iOS/tvOS Screenshots*, `.xctest`, geen app): de bron-controle slaat configuraties over die alleen bij een testbundel-doel horen, maar blijft een officiële ID daar en elke andere waarde bij een app-doel afkeuren (`app_identiteit.py`, `pbx_testbundel_bereiken`; `xcode` keek al alleen naar app-doelen). Ongepatcht gelaten: geen officiële app-ID, geen installatie naast de officiële app. |
+
+## JLC-0005 — Bouwmarker in Android
+
+| Veld | Waarde |
+|---|---|
+| Status | actief |
+| Client | android |
+| Bestanden | `android/app/src/main/java/org/jellyfin/mobile/bridge/NativeInterface.kt`, `android/app/src/main/assets/native/nativeshell.js` |
+| Doel | De webclient kan de Android-build herkennen voor de clientrol van B03-069. |
+| Waarom nodig | De officiële app en de fork hebben dezelfde technische clientnaam. Alleen de native brug kent de herkomst van de build. |
+| Wijziging | `getDeviceInformation()` voegt de JSON-boolean `jellyLeonBuild` toe. De NativeShell geeft de marker door als de brug exact `true` levert. |
+| Upstream-PR-kans | Laag. De marker beschrijft deze fork. |
+| Test | `tools/clients/tests/test_buildmarker.py` controleert de Kotlin-brug, voert de NativeShell uit met en zonder geldige marker en vergelijkt de identiteitsvelden met de upstream-basis. |
+
+## JLC-0006 — Bouwmarker in desktop
+
+| Veld | Waarde |
+|---|---|
+| Status | actief |
+| Client | desktop |
+| Bestanden | `desktop/native/nativeshell.js` |
+| Doel | De webclient kan de desktopbuild via hetzelfde NativeShell-veld herkennen als de Android-build. |
+| Waarom nodig | Zowel de officiële desktopapp als de fork geeft de clientnaam `Jellyfin Desktop` door. De desktop-NativeShell kent de herkomst van de build. |
+| Wijziging | De NativeShell zet `jellyLeonBuild` op `true`. Ook `AppHost.init()` geeft die waarde terug bij de apparaatgegevens. |
+| Upstream-PR-kans | Laag. De marker beschrijft deze fork. |
+| Test | `tools/clients/tests/test_buildmarker.py` voert de desktop-NativeShell uit, leest de marker en vergelijkt de identiteitsvelden en het resultaat van `AppHost.init()` met de upstream-basis. |
 
 ## Basislijnwijzigingen zonder patch
 

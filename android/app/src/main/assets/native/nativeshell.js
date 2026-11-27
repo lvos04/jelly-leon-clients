@@ -31,7 +31,7 @@ for (const plugin of plugins) {
     };
 }
 
-const { deviceId, deviceName, appName, appVersion } = JSON.parse(window.NativeInterface.getDeviceInformation());
+const { deviceId, deviceName, appName, appVersion, jellyLeonBuild } = JSON.parse(window.NativeInterface.getDeviceInformation());
 const codecCaps = JSON.parse(window.NativeInterface.getCodecCapabilities());
 
 window.NativeShell = {
@@ -98,6 +98,10 @@ window.NativeShell = {
         }
     }
 };
+
+if (jellyLeonBuild === true) {
+    window.NativeShell.jellyLeonBuild = true;
+}
 
 function getDeviceProfile(profileBuilder, item) {
     return profileBuilder();

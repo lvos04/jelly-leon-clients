@@ -44,6 +44,8 @@ for (const plugin of plugins) {
 }
 
 window.NativeShell = {
+    jellyLeonBuild: true,
+
     openUrl(url, target) {
         window.api.system.openExternalUrl(url);
     },
@@ -317,7 +319,8 @@ window.NativeShell.AppHost = {
         return Promise.resolve({
             deviceName: jmpInfo.deviceName,
             appName: "Jellyfin Desktop",
-            appVersion: jmpInfo.version
+            appVersion: jmpInfo.version,
+            jellyLeonBuild: window.NativeShell.jellyLeonBuild
         });
     },
     getDefaultLayout() {
