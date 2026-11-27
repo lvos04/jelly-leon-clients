@@ -163,7 +163,7 @@
     "id": "B03-069",
     "status": "Bezig",
     "validatie": "Unit-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
-    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De Android- en desktopbuilds met de marker zijn gebouwd op Forgejo (runs 44 en 46). JLC-0005 en JLC-0006 geven de webclient een booleaanse bouwmarker. De tests vergelijken de identiteitsvelden met beide upstreamversies.",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. Android en desktop zijn lokaal en op Forgejo gebouwd (runs 44 en 46). Beide debug-APK's en de desktopbinary bevatten de geteste NativeShell. De tests van JLC-0005 en JLC-0006 lezen de booleaanse bouwmarker en vergelijken de identiteitsvelden met beide upstreamversies.",
     "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
     "opmerking": "Het clientdeel omvat de bouwmarker van Android en desktop. Het Android TV-rapport en de Hub-kaarten behoren tot andere stappen.",
     "repo": "jelly-leon-clients",

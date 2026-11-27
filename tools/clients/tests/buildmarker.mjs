@@ -4,19 +4,22 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 
 const { upstream, fork } = JSON.parse(readFileSync(0, 'utf8'));
+const android = process.argv[2] === 'android';
 const apparaat = { deviceId: 'proef', deviceName: 'Testapparaat', appName: 'Jellyfin for Android', appVersion: '1.0' };
 
 function startShell(bron, extraVelden = {}) {
-    const window = {
-        NativeInterface: {
+    const window = {};
+    if (android) {
+        window.NativeInterface = {
             getDeviceInformation: () => JSON.stringify({ ...apparaat, ...extraVelden }),
             getCodecCapabilities: () => '{}'
-        },
-        sessionStorage: { getItem: () => null },
-        jmpInfo: { settings: { main: {} }, deviceName: apparaat.deviceName, version: apparaat.appVersion },
+        };
+    } else {
+        window.sessionStorage = { getItem: () => null };
+        window.jmpInfo = { settings: { main: {} }, deviceName: apparaat.deviceName, version: apparaat.appVersion };
         // Qt verbindt bij DOMContentLoaded. De apparaatgegevens zijn al beschikbaar.
-        document: { addEventListener() {} }
-    };
+        window.document = { addEventListener() {} };
+    }
     window.window = window;
     runInNewContext(bron, window);
     return window.NativeShell;
@@ -30,7 +33,7 @@ for (const veld of ['appName', 'appVersion', 'deviceName']) {
     assert.equal(eigen.AppHost[veld](), officieel.AppHost[veld](), veld);
 }
 
-if (process.argv[2] === 'android') {
+if (android) {
     assert.equal(eigen.AppHost.deviceId(), officieel.AppHost.deviceId());
     for (const velden of [{}, { jellyLeonBuild: false }, { jellyLeonBuild: 'true' }]) {
         const shell = startShell(fork, velden);

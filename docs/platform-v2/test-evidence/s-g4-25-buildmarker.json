@@ -15,12 +15,12 @@
     {
       "commando": "python -m pytest -q tools/clients/tests/test_buildmarker.py",
       "exitcode": 0,
-      "slotregel": "3 passed in 0.27s"
+      "slotregel": "3 passed in 0.23s"
     },
     {
       "commando": "make test",
       "exitcode": 0,
-      "slotregel": "556 passed in 77.21s (0:01:17)"
+      "slotregel": "556 passed in 78.62s (0:01:18)"
     },
     {
       "commando": "make check",
@@ -41,6 +41,11 @@
       "commando": "python3 tools/clients/client_compat.py bronnen",
       "exitcode": 0,
       "slotregel": "swift_sdk_versie=3.0.0"
+    },
+    {
+      "commando": "make -s actionlint && echo 'Werkstromen gecontroleerd.'",
+      "exitcode": 0,
+      "slotregel": "Werkstromen gecontroleerd."
     }
   ],
   "tegenproeven": [
@@ -54,13 +59,13 @@
       "ingreep": "git restore --source=bcf4d13a -- android/app/src/main/assets/native/nativeshell.js",
       "commando": "python -m pytest -q 'tools/clients/tests/test_buildmarker.py::test_nativeshell_marker_en_upstream_identiteit[android]'",
       "exitcode": 1,
-      "slotregel": "1 failed in 0.12s"
+      "slotregel": "1 failed in 0.13s"
     },
     {
       "ingreep": "git restore --source=bcf4d13a -- desktop/native/nativeshell.js",
       "commando": "python -m pytest -q 'tools/clients/tests/test_buildmarker.py::test_nativeshell_marker_en_upstream_identiteit[desktop]'",
       "exitcode": 1,
-      "slotregel": "1 failed in 0.12s"
+      "slotregel": "1 failed in 0.10s"
     },
     {
       "ingreep": "In de tijdelijke werkboom op 86722d2a het patchregister van bcf4d13a vastgelegd. De checker leest uit HEAD.",
@@ -73,7 +78,7 @@
   "niet_gecontroleerd": [
     "De rolkeuze van de webclient en de volledige clientmatrix (S-G4-21 en S-G4-30).",
     "Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
-    "Echte telefoons en desktops, accounts en de NAS. Kijkgeschiedenis, MediaGuard-voortgang en Emby zijn buiten deze clientproef gebleven."
+    "Afspelen op echte apparaten, accounts en de NAS. Kijkgeschiedenis, MediaGuard-voortgang en Emby zijn buiten deze clientproef gebleven."
   ],
   "forgejo_code": {
     "commit": "86722d2a",
@@ -107,5 +112,37 @@
     "nummer": 48,
     "workflow": "clients-forkregels",
     "status": "success"
-  }
+  },
+  "lokale_bouw": {
+    "omgeving": "LOKAAL is de gedeelde .lokaal-map. Android gebruikte JDK 21 en SDK 36. De Gradle- en tijdelijke mappen lagen in de eigen ketenmap. De controle van de verpakte Qt-resource gebruikte Python 3.14.",
+    "metingen": [
+      {
+        "commando": "\"$LOKAAL/stackslot\" nice -n 10 make desktop-bouw DOCKER_LOCK=\"$LOKAAL/docker-build.lock\"",
+        "exitcode": 0,
+        "slotregel": "Total Test time (real) =   0.18 sec",
+        "ctest": "100% tests passed, 0 tests failed out of 1"
+      },
+      {
+        "commando": "\"$LOKAAL/stackslot\" nice -n 10 env 'ORG_GRADLE_PROJECT_kotlin.compiler.execution.strategy=in-process' make android-bouw GRADLE_LOCK=\"$LOKAAL/gradle.lock\" GRADLE_WORKERS=2",
+        "exitcode": 0,
+        "slotregel": "4 eigen artefact(en) tegen 4 officiële APK('s): 0 gelijke identiteitswaarde(n).",
+        "gradle": "BUILD SUCCESSFUL in 1m 28s",
+        "unit_tests": "testLibreDebugUnitTest en testProprietaryDebugUnitTest meldden NO-SOURCE. De drie markertests draaien via pytest en Node."
+      }
+    ]
+  },
+  "artefactproeven": [
+    {
+      "platform": "desktop",
+      "commando": "python3 - <<'PY'\nimport mmap\nimport re\nfrom compression import zstd\nfrom pathlib import Path\nbouw = Path(\".bouw/desktop/build/src\")\ncpp = (bouw / \"qrc_resources.cpp\").read_text()\nblok = cpp.split(\"// /src/native/nativeshell.js\\n\", 1)[1].split(\"//\", 1)[0]\ndata = bytes(int(x, 16) for x in re.findall(r\"0x([0-9a-f]+),\", blok))\nassert int.from_bytes(data[:4], \"big\") == len(data) - 4\nassert zstd.decompress(data[4:]) == Path(\"desktop/native/nativeshell.js\").read_bytes()\nwith (bouw / \"jellyfin-desktop\").open(\"rb\") as f, mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ) as programma:\n    assert programma.find(data) >= 0\nprint(\"Qt-resource in de desktopbinary is bytegelijk aan de geteste NativeShell.\")\nPY",
+      "exitcode": 0,
+      "slotregel": "Qt-resource in de desktopbinary is bytegelijk aan de geteste NativeShell."
+    },
+    {
+      "platform": "android",
+      "commando": "python3 - <<'PY'\nfrom pathlib import Path\nfrom zipfile import ZipFile\nbron = Path(\"android/app/src/main/assets/native/nativeshell.js\").read_bytes()\nmap_apks = Path(\"android/app/build/outputs/apk\")\napks = sorted(map_apks.glob(\"*/debug/*.apk\"))\nassert len(apks) == 2 and {p.relative_to(map_apks).parts[0] for p in apks} == {\"libre\", \"proprietary\"}\nfor apk in apks:\n    with ZipFile(apk) as pakket:\n        assert pakket.read(\"assets/native/nativeshell.js\") == bron\n        assert any(b\"jellyLeonBuild\\x00\" in pakket.read(p) for p in pakket.namelist() if p.endswith(\".dex\"))\nprint(\"Beide debug-APK's bevatten de geteste NativeShell en de marker in de DEX-code.\")\nPY",
+      "exitcode": 0,
+      "slotregel": "Beide debug-APK's bevatten de geteste NativeShell en de marker in de DEX-code."
+    }
+  ]
 }
