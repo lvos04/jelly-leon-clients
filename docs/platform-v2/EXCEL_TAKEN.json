@@ -963,7 +963,9 @@
   "Prioriteit": "P2",
   "Afhankelijkheid": "B03-065; B03-066; JLC-0002/0003 (eigen applicationId); Hub-JWT-pin van de plugin (JL4, gemeenschappelijk); ontwerptaal (contract §13); D15; gemeenschappelijk: B03-017",
   "Bron": "https://github.com/jellyfin/jellyfin-androidtv",
-  "Document": "02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md"
+  "Document": "02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md",
+  "Status": "Bezig",
+  "Bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json (Unit-getest, deel bouwmarker Android en desktop)"
  },
  {
   "ID": "B03-070",
@@ -1691,7 +1693,9 @@
   "Prioriteit": "P1",
   "Afhankelijkheid": "Testrij (blad Testmatrix); startstatus Niet gestart; bewijs bij B03-065, B03-066, B03-069",
   "Bron": "02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md",
-  "Document": "02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md"
+  "Document": "02_BOUWPLANNEN/B03_UNIVERSELE_MEDIASERVER.md",
+  "Status": "Bezig",
+  "Bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json (Unit-getest, deel bouwmarker Android en desktop)"
  },
  {
   "ID": "JLT-43",

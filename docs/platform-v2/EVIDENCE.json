@@ -158,5 +158,25 @@
     "opmerking": "De review vond geen fout in de code of in de kopie; wel ontbrekende tegenproeven en een verouderde README, beide gerepareerd. De builds en de vergelijking met de officiële APK's zijn op de ontwikkelmachine gemeten, niet op een apparaat of simulator; daarom hier alleen 'Unit-getest'. Gemeld, niet gewijzigd: de contractkopie noemt de bevestiging van de ID's nog als open (bevestigd op 2026-11-10); gelijke sharedpref-namen systemprefs en AuthenticationPreferences zijn als toegestaan gelezen (ADR-0012). De definitieve aftekening ligt bij de gebruiker.",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-11-11"
+  },
+  {
+    "id": "B03-069",
+    "status": "Bezig",
+    "validatie": "Unit-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De Android- en desktopbuilds met de marker zijn gebouwd op Forgejo (runs 44 en 46). JLC-0005 en JLC-0006 geven de webclient een booleaanse bouwmarker. De tests vergelijken de identiteitsvelden met beide upstreamversies.",
+    "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
+    "opmerking": "Het clientdeel omvat de bouwmarker van Android en desktop. Het Android TV-rapport en de Hub-kaarten behoren tot andere stappen.",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-11-27"
+  },
+  {
+    "id": "JLT-42",
+    "status": "Bezig",
+    "validatie": "Unit-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De NativeShell van elke fork geeft jellyLeonBuild === true. De officiële versies missen de marker. De Android-shell accepteert uitsluitend de booleaanse waarde true uit de brug.",
+    "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
+    "opmerking": "Alleen de beschikbaarheid van de marker is als unit getest. De rolherkenning door de webclient volgt in S-G4-21 en de clientmatrix in S-G4-30.",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-11-27"
   }
 ]

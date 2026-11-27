@@ -1,0 +1,111 @@
+{
+  "stap": "S-G4-25",
+  "datum": "2026-11-27",
+  "niveau": "N5",
+  "validatie": "Unit-getest",
+  "basis": "bcf4d13a",
+  "code": "86722d2a",
+  "exacte_registertest": "a2740e5d",
+  "onderdelen": {
+    "JLC-0005": "Android geeft de JSON-boolean uit getDeviceInformation() door op window.NativeShell. Bij een ontbrekende marker, false of de tekenreeks \"true\" ontbreekt de eigenschap.",
+    "JLC-0006": "De desktop geeft op window.NativeShell en in AppHost.init() dezelfde boolean true.",
+    "JLT-42": "De NativeShell-tests lezen de marker uit de twee scripts die de apps aan de webclient leveren. De rolkeuze van de webclient volgt in S-G4-21 en S-G4-30."
+  },
+  "metingen": [
+    {
+      "commando": "python -m pytest -q tools/clients/tests/test_buildmarker.py",
+      "exitcode": 0,
+      "slotregel": "3 passed in 0.27s"
+    },
+    {
+      "commando": "make test",
+      "exitcode": 0,
+      "slotregel": "556 passed in 77.21s (0:01:17)"
+    },
+    {
+      "commando": "make check",
+      "exitcode": 0,
+      "slotregel": "App-identiteit in de bron in orde: android org.jellyfin.mobile.jellyleon, androidtv org.jellyfin.androidtv.jellyleon, swiftfin org.jellyfin.swiftfin.jellyleon (alle verschillend van de officiële ID's; namespaces ongewijzigd)."
+    },
+    {
+      "commando": "make lint",
+      "exitcode": 0,
+      "slotregel": "All checks passed!"
+    },
+    {
+      "commando": "python -m pytest -q -rs tools/clients/tests/test_contract_kopie.py",
+      "exitcode": 0,
+      "slotregel": "9 passed in 0.06s"
+    },
+    {
+      "commando": "python3 tools/clients/client_compat.py bronnen",
+      "exitcode": 0,
+      "slotregel": "swift_sdk_versie=3.0.0"
+    }
+  ],
+  "tegenproeven": [
+    {
+      "ingreep": "git restore --source=bcf4d13a -- android/app/src/main/java/org/jellyfin/mobile/bridge/NativeInterface.kt",
+      "commando": "python -m pytest -q 'tools/clients/tests/test_buildmarker.py::test_android_brug_geeft_booleaanse_marker_en_upstream_appnaam'",
+      "exitcode": 1,
+      "slotregel": "1 failed in 0.02s"
+    },
+    {
+      "ingreep": "git restore --source=bcf4d13a -- android/app/src/main/assets/native/nativeshell.js",
+      "commando": "python -m pytest -q 'tools/clients/tests/test_buildmarker.py::test_nativeshell_marker_en_upstream_identiteit[android]'",
+      "exitcode": 1,
+      "slotregel": "1 failed in 0.12s"
+    },
+    {
+      "ingreep": "git restore --source=bcf4d13a -- desktop/native/nativeshell.js",
+      "commando": "python -m pytest -q 'tools/clients/tests/test_buildmarker.py::test_nativeshell_marker_en_upstream_identiteit[desktop]'",
+      "exitcode": 1,
+      "slotregel": "1 failed in 0.12s"
+    },
+    {
+      "ingreep": "In de tijdelijke werkboom op 86722d2a het patchregister van bcf4d13a vastgelegd. De checker leest uit HEAD.",
+      "commando": "make check",
+      "exitcode": 2,
+      "slotregel": "make: *** [Makefile:50: check] Error 1",
+      "overtredingen": 3
+    }
+  ],
+  "niet_gecontroleerd": [
+    "De rolkeuze van de webclient en de volledige clientmatrix (S-G4-21 en S-G4-30).",
+    "Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
+    "Echte telefoons en desktops, accounts en de NAS. Kijkgeschiedenis, MediaGuard-voortgang en Emby zijn buiten deze clientproef gebleven."
+  ],
+  "forgejo_code": {
+    "commit": "86722d2a",
+    "runs": [
+      {
+        "nummer": 44,
+        "workflow": "clients-android",
+        "status": "success",
+        "meting": "BUILD SUCCESSFUL in 6m 47s"
+      },
+      {
+        "nummer": 45,
+        "workflow": "clients-compat",
+        "status": "success"
+      },
+      {
+        "nummer": 46,
+        "workflow": "clients-desktop",
+        "status": "success",
+        "meting": "100% tests passed, 0 tests failed out of 1"
+      },
+      {
+        "nummer": 47,
+        "workflow": "clients-forkregels",
+        "status": "cancelled"
+      }
+    ]
+  },
+  "forgejo_registertest": {
+    "commit": "a2740e5d",
+    "nummer": 48,
+    "workflow": "clients-forkregels",
+    "status": "success"
+  }
+}
