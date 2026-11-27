@@ -26,6 +26,9 @@ def test_echte_repo_voldoet_aan_forkregels():
         "androidtv/app/src/main/res/xml/backup_rules.xml": "M",  # JLC-0003
         "swiftfin/Swiftfin.xcodeproj/project.pbxproj": "M",  # JLC-0004
         "swiftfin/XcodeConfig/Shared.xcconfig": "M",  # JLC-0004
+        "android/app/src/main/java/org/jellyfin/mobile/bridge/NativeInterface.kt": "M",  # JLC-0005
+        "android/app/src/main/assets/native/nativeshell.js": "M",  # JLC-0005
+        "desktop/native/nativeshell.js": "M",  # JLC-0006
     }
 
 
