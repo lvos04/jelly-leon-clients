@@ -128,6 +128,28 @@
     `local.properties` …; mapnamen zonder hoofdlettergevoeligheid) dat de fork in een clientmap trackt, ook als het in
     PATCHES.md staat; een buildbestand dat de fork van upstream verwijdert, telt niet.
 
+## Voorstel F5-S2 (g) — rolherkenning op de Android-telefoon
+
+Voor de gepinde officiële Android-app 2.7.3 en de fork met JLC-0005 stelt het harnas de **webrol** vast in de
+bestuurbare sessie met clientnaam `Jellyfin for Android`. De NativeShell moet bij een aanroep van
+`AppHost.getDeviceProfile` de meegegeven profielbouwer één keer gebruiken en hetzelfde object teruggeven.
+
+| Waarneming in de serverweb | Voorgestelde webrol |
+|---|---|
+| Eigen eigenschap `NativeShell.jellyLeonBuild` heeft de booleaanse waarde `true` | Jelly Leon-app |
+| De eigenschap ontbreekt en de server meldt `ApplicationVersion` gelijk aan `2.7.3` | Officiële app met serverweb, binnen het onderzochte paar |
+| De meting ontbreekt, de marker is ongeldig of de ongemarkeerde versie valt buiten de pin | Onbekend |
+
+De marker is lokaal zichtbaar in de webweergave. De server ontvangt de clientnaam, de versie en bij
+`POST /Items/{id}/PlaybackInfo` het afspeelprofiel. Beide apps kunnen dezelfde clientnaam en hetzelfde native
+profiel melden. Een andere ongemarkeerde build met dezelfde versie heeft hierdoor een onzekere herkomst.
+Voor de officiële webrol en bij twijfel geldt het upstreamprofiel. Profieladvies vraagt opt-in per apparaat (BG-26).
+
+Voor de aparte native afspeelsessie geldt de rol **stock-native**. Het harnas vraagt daarvoor een sessie die het
+proefitem speelt met dezelfde clientnaam en versie, met `SupportsMediaControl=false`, én het geposte native
+profiel `Jellyfin for Android`. Dit voorstel is unit-getest. De telefoonemulator moet het nog bevestigen.
+[Proefrapport F5-S2 (g)](../platform-v2/test-evidence/f5-s2-g-rolherkenning-android.md)
+
 ## Gevolgen
 
 - Uitkomsten en exacte commando's: `docs/platform-v2/BOUWVERIFICATIE_P4-0.md` en `test-evidence/p4-0-jc3-*`.
