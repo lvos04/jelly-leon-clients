@@ -73,7 +73,7 @@ class HoofdstukServer(TestServer):
         film, = jf.items(self.kijker_id)
         if film["Path"] != f"/media/films/{FILM}":
             raise Proeffout("De bibliotheek bevat een andere film dan de hoofdstukproef.")
-        bib, = jf.a.doe("GET", "/Library/VirtualFolders")
+        bib, = (b for b in jf.a.doe("GET", "/Library/VirtualFolders") if b["Name"] == "Hoofdstukproef")
         # Apart apparaat voor de onafhankelijke meting als dezelfde kijker. Alleen de tv-app gebruikt de netwerkalias.
         lezer = Http(self.url, {"Authorization": 'MediaBrowser Client="F6-proef", Device="Lezer", '
                                                 'DeviceId="f6-lezer", Version="1"'})

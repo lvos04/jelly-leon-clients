@@ -14,6 +14,7 @@ from . import android, apk, bewijs
 from . import scenario as sc
 from .emulator import AVDS, Emulator
 from .hoofdstukfilm import (
+    EINDE_S,
     FILM,
     HERVAT_S,
     INTRO_S,
@@ -29,7 +30,8 @@ from .server import WERK, run_wachtwoorden
 
 STANDEN = ("stock", "aan", "uit")
 ROLLEN = ("fork", "officieel")
-VEREIST = ("app_get", "overslaanknop", "afspelen", "hervatten", "stoppen", "hervatpunt_bewaard", "favoriet_bewaard")
+VEREIST = ("app_get", "overslaanknop", "afspelen", "doorlopend_intro", "hervatten", "stoppen", "hervatpunt_bewaard",
+           "favoriet_bewaard")
 
 
 def app_statussen(log: Path, vanaf: int, item: str) -> list[int]:
@@ -54,6 +56,16 @@ def beoordeel_scherm(schermen: list[tuple[float, bool]], aan: bool) -> dict:
     knoppen = [p for p, knop in schermen if knop]
     verwacht = any(INTRO_S - 2 <= p <= INTRO_S + 9 for p in knoppen) if aan else not knoppen
     return android.stap_uit(gedekt and verwacht, schermposities_s=posities, overslaanknop_op_s=knoppen)
+
+
+def beoordeel_doorlopend_intro(monsters: list[sc.Monster], item: str) -> dict:
+    rij = sc.van_item(monsters, item)
+    staart = sc.spelende_staart(rij)
+    methoden = sorted({m.methode for m in rij if m.methode})
+    doorlopend = bool(staart) and staart[0].positie_s <= INTRO_S and staart[-1].positie_s >= EINDE_S + 2
+    return android.stap_uit(doorlopend and len(methoden) == 1, afspeelmethoden=methoden,
+                            doorlopend_vanaf_s=staart[0].positie_s if staart else None,
+                            laatste_positie_s=staart[-1].positie_s if staart else None)
 
 
 def afspelen(server: HoofdstukServer, emu: Emulator, film: dict, doel: dict, aan: bool) -> dict:
@@ -84,7 +96,7 @@ def afspelen(server: HoofdstukServer, emu: Emulator, film: dict, doel: dict, aan
                 if knopen:
                     knop = any(k.label.casefold() in ("skip", "overslaan") for k in knopen)
                     schermen.append((m.positie_s, knop))
-        if monsters and monsters[-1].positie_s >= INTRO_S + 11:
+        if monsters and monsters[-1].positie_s >= EINDE_S + 2:
             break
         time.sleep(0.3)
 
@@ -96,6 +108,7 @@ def afspelen(server: HoofdstukServer, emu: Emulator, film: dict, doel: dict, aan
         "app_get": android.stap_uit(bool(codes) and all(c == 200 for c in codes), http_statussen=codes),
         "overslaanknop": beoordeel_scherm(schermen, aan),
         "afspelen": afspeelproef,
+        "doorlopend_intro": beoordeel_doorlopend_intro(monsters, item),
         "hervatten": sc.beoordeel_hervatten(monsters, item, HERVAT_S),
         "stoppen": android.stap_uit(gestopt),
         "hervatpunt_bewaard": sc.beoordeel_bewaard(gegevens, monsters[-1].positie_s if monsters else 0),

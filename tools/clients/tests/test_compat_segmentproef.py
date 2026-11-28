@@ -82,7 +82,7 @@ def test_hervatten_en_segmenten_van_de_bediende_app(tmp_path, monkeypatch, aan, 
     emu = Mock()
     emu.dump.side_effect = scherm
     server = SimpleNamespace(jf=Mock(), kijker_id="proef", verzoeklog=log)
-    server.jf.userdata.return_value = {"PlaybackPositionTicks": 83 * TICKS, "IsFavorite": True}
+    server.jf.userdata.return_value = {"PlaybackPositionTicks": 94 * TICKS, "IsFavorite": True}
     stappen = proef.afspelen(server, emu, film, {"versionName": "proef", "pakket": "gekozen"}, aan)
     assert stappen["hervatten"]["uitkomst"] == stappen["hervatpunt_bewaard"]["uitkomst"] == sc.GESLAAGD
     assert (sc.eindoordeel(stappen, proef.VEREIST)["validatie"] == "Sim-geslaagd") == goed
@@ -91,6 +91,20 @@ def test_hervatten_en_segmenten_van_de_bediende_app(tmp_path, monkeypatch, aan, 
 def test_lege_of_gemiste_schermen_zijn_geen_negatief_bewijs():
     for schermen in ([], [(70, False), (83, False)], [(75, False)]):
         assert proef.beoordeel_scherm(schermen, False)["uitkomst"] == sc.MISLUKT
+
+
+@pytest.mark.parametrize(("metingen", "wissel"), [
+    ([(0, 60), (7, 67), (14, 74), (21, 81), (23, 83)], False),
+    ([(0, 60), (7, 67), (14, 74), (21, 81), (23, 83), (24, 93), (25, 94)], False),
+    ([(0, 60), (7, 67), (14, 74), (21, 81), (28, 88), (34, 94)], True),
+])
+def test_voortijdig_stoppen_sprong_na_de_knop_of_methodewissel_faalt(metingen, wissel):
+    monsters = []
+    for tijd, positie in metingen:
+        methode = "Transcode" if wissel and positie > 83 else "DirectPlay"
+        staat = {"PositionTicks": positie * TICKS, "PlayMethod": methode}
+        monsters.append(sc.monster({"NowPlayingItem": {"Id": "film"}, "PlayState": staat}, tijd))
+    assert proef.beoordeel_doorlopend_intro(monsters, "film")["uitkomst"] == sc.MISLUKT
 
 
 @pytest.mark.parametrize(("stand", "afwijking"), [("stock", False), ("aan", False), ("uit", False), ("uit", True)])

@@ -25,8 +25,9 @@ grenzen. Rond het intro leest het harnas verse schermen van het bediende pakket.
 actieve publicatie verschijnen en bij deze film op stock en na uitschakelen wegblijven. De schermmetingen moeten
 het venster van acht seconden bestrijken. Een gat van meer dan vijf afspeelseconden laat de controle falen.
 
-De vergelijking per app vereist dezelfde afspeelmethode in alle drie de standen. Daarnaast moeten het item,
-het hervatten op 60 seconden, oplopende afspeelposities en het bewaarde hervatpunt na stoppen kloppen. Het
+De vergelijking per app vereist dezelfde afspeelmethode in alle drie de standen. De sessie moet op 60 seconden
+hervatten en het hele intro zonder sprong of methodewissel doorspelen tot minstens 94 seconden. Na stoppen moet
+de opgeslagen positie overeenkomen met de laatst gemelde afspeelpositie. Het
 volledige antwoord op de segmentroute moet na uitschakelen bytegelijk zijn aan stock. De tv-emulator draait
 binnen 4 GiB. Na een OOM-kill vervallen de resterende pogingen.
 
@@ -34,13 +35,13 @@ binnen 4 GiB. Na een OOM-kill vervallen de resterende pogingen.
 
 | Commando | Exitcode | Slotregel |
 |---|---:|---|
-| `python -m pytest -q tools/clients/tests/test_compat_hoofdstukfilm.py tools/clients/tests/test_compat_segmentproef.py` | 0 | `28 passed in 0.95s` |
-| `make test` met de lokale contractbron | 0 | `601 passed in 76.37s (0:01:16)` |
+| `python -m pytest -q tools/clients/tests/test_compat_hoofdstukfilm.py tools/clients/tests/test_compat_segmentproef.py` | 0 | `31 passed in 0.86s` |
+| `make test` met de lokale contractbron | 0 | `604 passed in 73.09s (0:01:13)` |
 | `python3 tools/clients/client_compat.py tv-segmenten --image jelly-leon:lokaal-efed1748a` | 2 | `NIET GEDRAAID: /dev/kvm ontbreekt.` |
 
 `ffprobe` las de drie hoofdstukken uit de aangemaakte MP4. De unittests verwierpen onder meer HTTP 403, een
-ontbrekend appverzoek, verkeerde segmentgrenzen, onvolledige schermdekking, een achtergebleven overslaanknop en
-een afwijkend stockantwoord.
+ontbrekend appverzoek, verkeerde segmentgrenzen, onvolledige schermdekking, een achtergebleven overslaanknop,
+een sprong na het verdwijnen van de knop en een afwijkend stockantwoord.
 
 ## Herhalen met de productie-image
 
