@@ -3,6 +3,9 @@ from __future__ import annotations
 import json
 import shutil
 import subprocess
+import urllib.error
+import urllib.parse
+import urllib.request
 from unittest.mock import Mock
 from uuid import uuid4
 
@@ -34,8 +37,24 @@ def meting(item, rijen, aan):
     inhoud = json.dumps({"Items": rijen, "TotalRecordCount": len(rijen), "StartIndex": 0}).encode()
     lezer.ruw.return_value = 200, inhoud
     uit = film.publieksantwoord(lezer, item, aan)
-    lezer.ruw.assert_called_once_with("GET", f"/MediaSegments/{item}", {"includeSegmentTypes": film.TV_TYPEN})
+    lezer.ruw.assert_called_once_with("GET", f"/MediaSegments/{item}", {"includeSegmentTypes": list(film.TV_TYPEN)})
     return uit
+
+
+def test_segmenttypen_gaan_als_herhaalde_parameter_mee(monkeypatch):
+    # De server weigert één kommastring met HTTP 400; alleen herhaalde parameters geven 200.
+    urls = []
+
+    def urlopen(verzoek, timeout):
+        urls.append(verzoek.full_url)
+        raise urllib.error.HTTPError(verzoek.full_url, 403, "", {}, None)
+
+    monkeypatch.setattr(urllib.request, "urlopen", urlopen)
+    with pytest.raises(film.Proeffout):
+        film.publieksantwoord(film.Http("http://proef"), "item", False)
+    query = urllib.parse.urlsplit(urls[0]).query
+    assert urllib.parse.parse_qs(query) == {"includeSegmentTypes": ["Intro", "Outro", "Preview", "Recap", "Commercial"]}
+    assert "%2C" not in query and "," not in query
 
 
 def test_kijker_ontvangt_alleen_het_introhoofdstuk(intro):

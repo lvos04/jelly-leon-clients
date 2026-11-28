@@ -16,7 +16,7 @@ from .server import BEHEERDER, KIJKER, TestServer
 FILM = "Hoofdstukproef.mp4"
 HERVAT_S, INTRO_S, EINDE_S, DUUR_S = 60, 72, 92, 360
 BASIS = "/media/v1/segments"
-TV_TYPEN = "Intro,Outro,Preview,Recap,Commercial"
+TV_TYPEN = ("Intro", "Outro", "Preview", "Recap", "Commercial")  # herhaalde parameter; kommastring geeft HTTP 400
 
 
 class Proeffout(RuntimeError):
@@ -38,6 +38,8 @@ def maak_film(map_: Path) -> None:
 
 
 class HoofdstukServer(TestServer):
+    gebruiker = "568:568"  # anders geeft de module 503 geheim_niet_beschikbaar; stock draait gelijk mee
+
     def koppelingen(self) -> list[str]:
         # De module controleert de mount van de bibliotheek zelf.
         return ["-v", f"{self.corpus}:/media/films:ro"]
@@ -128,7 +130,7 @@ def publiceer(beheer: Http, bib: str, item: str) -> None:
 
 
 def publieksantwoord(lezer: Http, item: str, aan: bool) -> dict:
-    status, inhoud = lezer.ruw("GET", f"/MediaSegments/{item}", {"includeSegmentTypes": TV_TYPEN})
+    status, inhoud = lezer.ruw("GET", f"/MediaSegments/{item}", {"includeSegmentTypes": list(TV_TYPEN)})
     if status != 200:
         raise Proeffout(f"De kijker kreeg HTTP {status} op de segmentroute.")
     data = json.loads(inhoud)

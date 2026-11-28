@@ -1,12 +1,25 @@
 # Hoofdstuksegmenten en hervatten op Android TV
 
-**S-G2-46 · B03-071 / JLT-63 · 28 november 2026 · Unit-getest.** De emulatorproef is **NIET GEDRAAID**.
-De lokale productie-image van S-G2-40 en het apparaat `/dev/kvm` ontbreken. G2-10 blijft open.
+**S-G2-46 · B03-071 / JLT-63 · 28 november 2026 · Sim-getest, status Bezig.** De emulatorproef met KVM gaf
+`Sim-geslaagd` in alle zes cellen (A-HERSTEL). Server: een lokale image `jelly-leon:lokaal-efed1748a`, gebouwd met
+de productie-Dockerfile op jelly-leon `efed1748a`. Stock: `jellyfin/jellyfin:12.4` op de gepinde digest. De image
+op de huidige jelly-leon-kop bouwt hier lokaal niet: de SBOM-stap van syft stopt met `unable to find user 0`.
+**NIET GEVALIDEERD (hardware): echte tv's.** G2-10 blijft open tot de review.
 
 | Client | Stock 12.4 | Jelly Leon, module aan | Jelly Leon, na uitschakelen |
 |---|---|---|---|
-| Android TV, fork-app | NIET GEDRAAID | NIET GEDRAAID | NIET GEDRAAID |
-| Android TV, officiële app | NIET GEDRAAID | NIET GEDRAAID | NIET GEDRAAID |
+| Android TV, fork-app | Sim-getest | Sim-getest | Sim-getest |
+| Android TV, officiële app | Sim-getest | Sim-getest | Sim-getest |
+
+In alle cellen: HTTP 200 op de eigen `GET /MediaSegments/{itemId}` van de app, DirectPlay, hervatten op 60 s,
+ononderbroken tot voorbij 94 s, hervatpunt en favoriet bewaard. De overslaanknop verscheen alleen met de module
+aan. Na uitschakelen was het antwoord bytegelijk aan stock. De geheugenpiek van de emulator lag op de grens van
+4 GiB. Er was geen OOM-kill.
+
+Twee harnasfouten zijn hersteld. `includeSegmentTypes` gaat nu als herhaalde parameter mee, want één kommastring gaf
+HTTP 400 op stock en op Jelly Leon. De wegwerpserver van deze proef draait nu als UID 568 met mapmodus 0755,
+los van de umask. Als andere gebruiker gaf de module 503 `geheim_niet_beschikbaar`, omdat de geheimenopslag alleen
+voor 568 opengaat.
 
 Het serverbewijs van S-G2-40 bevat de controles op publicatie en intrekking. Een browsermeting met stock
 jellyfin-web ontbreekt daarin. Voor S-G2-50 blijft het webdeel van B03-071 open. [Serverbewijs op efed1748a](https://git.medialeon.nl/leon/jelly-leon/src/commit/efed1748a0e21f9aea8b4c7110e9612b7e681405/docs/platform-v2/test-evidence/b03-071-jlt56.json)
@@ -37,7 +50,8 @@ binnen 4 GiB. Na een OOM-kill vervallen de resterende pogingen.
 |---|---:|---|
 | `python -m pytest -q tools/clients/tests/test_compat_hoofdstukfilm.py tools/clients/tests/test_compat_segmentproef.py` | 0 | `31 passed in 0.86s` |
 | `make test` met de lokale contractbron | 0 | `604 passed in 73.09s (0:01:13)` |
-| `python3 tools/clients/client_compat.py tv-segmenten --image jelly-leon:lokaal-efed1748a` | 2 | `NIET GEDRAAID: /dev/kvm ontbreekt.` |
+| `python3 tools/clients/client_compat.py tv-segmenten --image jelly-leon:lokaal-efed1748a` (bouw, zonder KVM) | 2 | `NIET GEDRAAID: /dev/kvm ontbreekt.` |
+| `stackslot nice -n 10 python3 tools/clients/client_compat.py tv-segmenten --image jelly-leon:lokaal-efed1748a` (herstel, KVM) | 0 | `Sim-geslaagd` |
 
 `ffprobe` las de drie hoofdstukken uit de aangemaakte MP4. De unittests verwierpen onder meer HTTP 403, een
 ontbrekend appverzoek, verkeerde segmentgrenzen, onvolledige schermdekking, een achtergebleven overslaanknop,

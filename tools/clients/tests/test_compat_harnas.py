@@ -290,6 +290,34 @@ def test_testserver_corpus_alleen_lezen_en_alleen_vrije_testdata(monkeypatch, tm
     assert not any("docker.sock" in k for k in waarde_na(args, "-v"))
 
 
+def test_hoofdstukserver_draait_als_568_met_vaste_mapmodus(monkeypatch, tmp_path):
+    """R-TECH-2 en de 503 geheim_niet_beschikbaar (S-G2-46): de datamap gaat vóór de start naar 568, de modus hangt
+    niet van de umask af, en bij het opruimen wist 568 zelf de inhoud."""
+    from compat.hoofdstukfilm import HoofdstukServer
+
+    opname = DockerOpname()
+    monkeypatch.setattr(server, "docker", opname)
+    monkeypatch.setattr(netwerk, "docker", opname)
+    monkeypatch.setattr(server, "wacht_klaar", lambda url, **k: {})
+    oud = os.umask(0o002)
+    try:
+        s = HoofdstukServer("img", werk=tmp_path / "werk", corpus=tmp_path, ruim_verweesd=False).start()
+    finally:
+        os.umask(oud)
+    modi = {p.relative_to(s.map).as_posix(): p.stat().st_mode & 0o777 for p in s.map.rglob("*")}
+    assert modi == {"config": 0o755, "cache": 0o755, "config/config": 0o755,
+                    "config/config/logging.default.json": 0o644}
+    runs = [a for a in opname.aanroepen if a[0] == "run"]
+    chown, start = runs
+    assert waarde_na(chown, "--user") == ["0:0"] and waarde_na(chown, "--cap-add") == ["CHOWN"]
+    assert waarde_na(chown, "--cap-drop") == ["ALL"] and chown[-4:] == ("-R", "568:568", "/w/config", "/w/cache")
+    assert waarde_na(start, "--user") == ["568:568"] and "--cap-add" not in start
+    s.verwijder()
+    wis = [a for a in opname.aanroepen if a[0] == "run"][-1]
+    assert waarde_na(wis, "--user") == ["568:568"] and wis[-3:] == ("-mindepth", "1", "-delete")
+    assert "--cap-add" not in wis and not s.map.exists()
+
+
 def test_servercontainer_met_eigenaarlabel_en_verweesde_servers_worden_opgeruimd(monkeypatch, tmp_path):
     """Herstel 2 van S-P40-72: de servercontainer krijgt een eigenaarlabel. Vóór de start gaat alleen een
     servercontainer van een dode eigenaar in de eigen PID-namespace weg (vóór de netwerken, dan is losmaken niet

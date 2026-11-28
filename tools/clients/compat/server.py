@@ -148,6 +148,14 @@ class TestServer:
         self.kijker_ww = nieuw_wachtwoord()
         self.netwerk = Testnetwerk(f"{self.naam}-net", ruim_verweesd=ruim_verweesd)
 
+    # None: de eigen gebruiker. De Jelly Leon-geheimenopslag gaat alleen open voor UID 568 (ADR-0020 in jelly-leon).
+    gebruiker: str | None = None
+
+    def _wegwerp(self, *args: str, check: bool = True) -> None:
+        """Eén korte container op de eigen datamap, zonder netwerk."""
+        docker("run", "--rm", "--network", "none", "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
+               "-v", f"{self.map / 'config'}:/w/config", "-v", f"{self.map / 'cache'}:/w/cache", *args, check=check)
+
     @property
     def url(self) -> str:
         """Adres voor het harnas op de host."""
@@ -188,6 +196,12 @@ class TestServer:
             for sub in ("config", "cache"):
                 (self.map / sub).mkdir(parents=True, exist_ok=True)
             self.schrijf_logconfig()
+            # Vaste modus, los van de umask: nieuwere Jelly Leon-images weigeren een voor de groep schrijfbare /config.
+            for pad in (self.map, *self.map.rglob("*")):
+                pad.chmod(0o755 if pad.is_dir() else 0o644)
+            if self.gebruiker:
+                self._wegwerp("--user", "0:0", "--cap-add", "CHOWN", "--entrypoint", "chown", self.image,
+                              "-R", self.gebruiker, "/w/config", "/w/cache")
             self.poort = vrije_poort()
             self.netwerk.maak()
             self._draai()
@@ -202,7 +216,7 @@ class TestServer:
         docker("rm", "-f", self.naam, check=False)
         docker(
             "run", "-d", "--name", self.naam, "--label", CONTAINER_LABEL, "--label", f"{EIGENAAR_LABEL}={eigenaar()}",
-            "--user", f"{os.getuid()}:{os.getgid()}", "--network", "bridge",
+            "--user", self.gebruiker or f"{os.getuid()}:{os.getgid()}", "--network", "bridge",
             "--memory", self.geheugen, "--cpus", self.cpus, "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
             "-p", f"127.0.0.1:{self.poort}:{SERVER_POORT}", "-v", f"{self.map / 'config'}:/config",
             "-v", f"{self.map / 'cache'}:/cache", "-e", "TZ=UTC", *self.koppelingen(), self.image,
@@ -342,6 +356,10 @@ class TestServer:
         """Container, testnetwerk en datamap weg (ook na een fout: altijd vanuit ``finally``/``__exit__``, V-088)."""
         docker("rm", "-f", self.naam, check=False)
         self.netwerk.verwijder()
+        if self.gebruiker and self.map.is_dir():
+            # Inhoud van een andere UID wist die UID zelf; de lege mappen gaan daarna met rmtree weg.
+            self._wegwerp("--user", self.gebruiker, "--entrypoint", "find", self.image,
+                          "/w/config", "/w/cache", "-mindepth", "1", "-delete", check=False)
         shutil.rmtree(self.map, ignore_errors=True)
 
     def __enter__(self) -> TestServer:
