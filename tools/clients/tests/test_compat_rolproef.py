@@ -6,7 +6,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-from compat import cli, rolproef
+from compat import cli, rolproef, server
 from compat.scenario import GESLAAGD, MISLUKT
 
 SESSIE = {"Client": "Jellyfin for Android", "ApplicationVersion": "2.7.3", "SupportsMediaControl": True}
@@ -93,6 +93,24 @@ def test_meetscript_komt_alleen_in_de_pagina_van_de_wegwerpserver(monkeypatch, t
     script = Path(rolproef.__file__).with_suffix(".js").read_bytes()
     assert pagina.read_bytes() == b"<body>serverweb<script>" + script + b"</script></body>"
     assert not list((tmp_path / "cache").iterdir())
+
+
+@pytest.mark.parametrize("meet", [False, True])
+def test_profiellog_staat_voor_de_containerstart_alleen_in_de_gevraagde_wegwerpserver(monkeypatch, tmp_path, meet):
+    proefserver = server.TestServer("testimage", werk=tmp_path, log_afspeelprofiel=meet)
+    configuratie = proefserver.map / "config" / "config" / "logging.json"
+
+    def bij_start():
+        assert configuratie.exists() == meet
+        if meet:
+            verwacht = {"Jellyfin.Api.Controllers.MediaInfoController": "Debug"}
+            assert json.loads(configuratie.read_bytes()) == {"Serilog": {"MinimumLevel": {"Override": verwacht}}}
+
+    monkeypatch.setattr(server, "ruim_verweesde_containers", lambda _: [])
+    monkeypatch.setattr(server, "vrije_poort", lambda: 0)
+    monkeypatch.setattr(proefserver.netwerk, "maak", lambda: None)
+    monkeypatch.setattr(proefserver, "_draai", bij_start)
+    assert proefserver.start() is proefserver
 
 
 @pytest.mark.parametrize("bediend", ["fork", "officieel"])

@@ -10,6 +10,7 @@ Het mediacorpus komt uit ``.lokaal/media-corpus`` en gaat nooit in een repo of i
 from __future__ import annotations
 
 import itertools
+import json
 import os
 import re
 import secrets
@@ -176,6 +177,14 @@ class TestServer:
             shutil.rmtree(self.map, ignore_errors=True)
             for sub in ("config", "cache"):
                 (self.map / sub).mkdir(parents=True, exist_ok=True)
+            if self.log_afspeelprofiel:
+                # De /bin/sh-entrypoint kan omgevingsvariabelen met punten in de loggernaam wegfilteren.
+                config = self.map / "config" / "config"
+                config.mkdir()
+                niveaus = {"Override": {"Jellyfin.Api.Controllers.MediaInfoController": "Debug"}}
+                (config / "logging.json").write_text(
+                    json.dumps({"Serilog": {"MinimumLevel": niveaus}}), encoding="utf-8"
+                )
             self.poort = vrije_poort()
             self.netwerk.maak()
             self._draai()
@@ -188,14 +197,12 @@ class TestServer:
         """Container op de bestaande datamap (``self.map``) starten en wachten tot de server antwoordt. Standaard-bridge
         met de poort alleen op 127.0.0.1 (voor het harnas) plus het eigen testnetwerk (voor de app)."""
         docker("rm", "-f", self.naam, check=False)
-        profiellog = "JELLYFIN_Serilog__MinimumLevel__Override__Jellyfin.Api.Controllers.MediaInfoController=Debug"
         docker(
             "run", "-d", "--name", self.naam, "--label", CONTAINER_LABEL, "--label", f"{EIGENAAR_LABEL}={eigenaar()}",
             "--user", f"{os.getuid()}:{os.getgid()}", "--network", "bridge",
             "--memory", self.geheugen, "--cpus", self.cpus, "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
             "-p", f"127.0.0.1:{self.poort}:{SERVER_POORT}", "-v", f"{self.map / 'config'}:/config",
-            "-v", f"{self.map / 'cache'}:/cache", "-e", "TZ=UTC",
-            *(["-e", profiellog] if self.log_afspeelprofiel else []), *self.koppelingen(), self.image,
+            "-v", f"{self.map / 'cache'}:/cache", "-e", "TZ=UTC", *self.koppelingen(), self.image,
         )  # fmt: skip
         self.netwerk.verbind(self.naam, alias=SERVER_ALIAS)
         self.info = wacht_klaar(self.url, timeout=timeout)

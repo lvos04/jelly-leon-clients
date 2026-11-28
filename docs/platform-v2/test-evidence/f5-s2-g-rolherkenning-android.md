@@ -53,15 +53,16 @@ python3 tools/clients/client_compat.py android --image "$JL_IMAGE" --rolproef --
 
 Lees per server `resultaten.<server>.telefoon.stappen.rolherkenning`. De webpagina van de wegwerpserver leest de
 NativeShell uit de bediende app. Het harnas leest de meetregel uit dat app-proces, de bestuurbare sessie uit
-`GET /Sessions` en de profielnamen uit `PlaybackInfo` tijdens de start van het Direct Play-proefitem. Het meldt
-afzonderlijk of een niet-bestuurbare sessie van dezelfde appversie dat item afspeelt. De verwachte rol komt van de
+`GET /Sessions` en de profielnamen uit `PlaybackInfo` tijdens de start van het Direct Play-proefitem.
+Het harnas zet het logniveau van de afspeelcontroller vóór de start in de eigen `logging.json` van de wegwerpserver.
+Het meldt afzonderlijk of een niet-bestuurbare sessie van dezelfde appversie dat item afspeelt. De verwachte rol komt van de
 bediende APK. Een ontbrekende meting maakt de proef onvolledig.
 
 | Controle op 28 november | Exitcode | Slotregel |
 |---|---:|---|
 | APK-bronproef hierboven | 0 | `Officiële APK geverifieerd. NativeShell van officiële app en fork onderscheiden.` |
-| `python -m pytest -q tools/clients/tests/test_compat_rolproef.py tools/clients/tests/test_buildmarker.py` | 0 | `18 passed in 0.25s` |
-| `make test` met de contractbron beschikbaar | 0 | `571 passed in 74.34s (0:01:14)` |
+| `python -m pytest -q tools/clients/tests/test_compat_rolproef.py tools/clients/tests/test_buildmarker.py` | 0 | `20 passed in 0.24s` |
+| `make test` met de contractbron beschikbaar | 0 | `573 passed in 69.44s (0:01:09)` |
 | Beide emulatorcommando’s hierboven | 2 per opdracht | `geen /dev/kvm: de emulator heeft KVM nodig` |
 
 **NIET GEVALIDEERD (hardware): echte telefoons.** De live koppeling tussen NativeShell, serversessie en het
