@@ -1,0 +1,81 @@
+from __future__ import annotations
+
+import json
+from unittest.mock import Mock
+from uuid import uuid4
+
+import pytest
+from compat import hoofdstukfilm as film
+from compat.jfapi import TICKS
+
+
+@pytest.fixture
+def intro():
+    return {"ItemId": str(uuid4()), "Type": "Intro", "StartTicks": 72 * TICKS, "EndTicks": 92 * TICKS}
+
+
+def meting(item, rijen, aan):
+    lezer = Mock()
+    inhoud = json.dumps({"Items": rijen, "TotalRecordCount": len(rijen), "StartIndex": 0}).encode()
+    lezer.ruw.return_value = 200, inhoud
+    uit = film.publieksantwoord(lezer, item, aan)
+    lezer.ruw.assert_called_once_with("GET", f"/MediaSegments/{item}", {"includeSegmentTypes": film.TV_TYPEN})
+    return uit
+
+
+def test_kijker_ontvangt_alleen_het_introhoofdstuk(intro):
+    assert meting(intro["ItemId"], [intro], True)["tijdvakken"] == [("Intro", 72 * TICKS, 92 * TICKS)]
+    assert meting(intro["ItemId"], [], False)["aantal"] == 0
+
+
+@pytest.mark.parametrize("wijziging", [{"Type": "Outro"}, {"StartTicks": 0}, {"EndTicks": 93 * TICKS}])
+def test_verkeerde_hoofdstukgrens_of_type_telt_niet(intro, wijziging):
+    with pytest.raises(film.Proeffout):
+        meting(intro["ItemId"], [{**intro, **wijziging}], True)
+
+
+def test_ander_item_ontbrekende_of_achtergebleven_publicatie(intro):
+    for item, rijen, aan in ((str(uuid4()), [intro], True), (intro["ItemId"], [], True),
+                             (intro["ItemId"], [intro], False), (intro["ItemId"], [intro, intro], True)):
+        with pytest.raises(film.Proeffout):
+            meting(item, rijen, aan)
+
+
+def test_geweigerde_leesrechten_tellen_nooit_als_leeg_antwoord(intro):
+    lezer = Mock()
+    lezer.ruw.return_value = 403, b""
+    with pytest.raises(film.Proeffout, match="HTTP 403"):
+        film.publieksantwoord(lezer, intro["ItemId"], False)
+
+
+def test_module_moet_bron_en_publicatie_bevestigen(intro):
+    vak = {"jellyfin_type": "Intro", "source": "chapter", "start_ticks": 72 * TICKS, "end_ticks": 92 * TICKS}
+    item = intro["ItemId"]
+    antwoord = {"item_id": item, "analysis_state": "ok", "publication": "published", "segments": [vak]}
+    assert film.hoofdstuk_aanwezig(antwoord, item, "published")
+    assert not film.hoofdstuk_aanwezig(antwoord, item, "shadow")
+    antwoord["segments"] = [{**vak, "source": "manual"}]
+    assert not film.hoofdstuk_aanwezig(antwoord, item, "published")
+
+
+def test_schakelen_gebruikt_de_ontvangen_etag_en_controleert_de_module():
+    beheer = Mock()
+    beheer.verzoek.return_value = 200, b"", {"etag": '"versie"'}
+    beheer.doe.return_value = {"items": [{"slug": "segments", "enabled": False}]}
+    film.schakel(beheer, False)
+    _, kwargs = beheer.doe.call_args
+    assert kwargs["body"] == {"enabled": False}
+    assert kwargs["headers"]["If-Match"] == '"versie"'
+    with pytest.raises(film.Proeffout, match="modulestand"):
+        film.schakel(beheer, True)
+
+
+def test_publicatie_gebruikt_preview_van_dezelfde_bibliotheek():
+    beheer = Mock()
+    beheer.doe.side_effect = [{"preview_hash": "proef"}, {"mode": "published"}]
+    film.publicatiestand(beheer, "proefbibliotheek", "published")
+    voorbeeld, toepassen = beheer.doe.call_args_list
+    assert voorbeeld.args == toepassen.args == ("PUT", "/media/v1/segments/publication")
+    assert voorbeeld.kwargs["body"]["dry_run"] is True
+    assert toepassen.kwargs["body"] == {**voorbeeld.kwargs["body"], "dry_run": False, "preview_hash": "proef"}
+    assert toepassen.kwargs["headers"] != voorbeeld.kwargs["headers"]

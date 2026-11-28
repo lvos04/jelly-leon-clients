@@ -30,18 +30,25 @@ class Http:
         self.timeout = timeout
 
     def ruw(self, methode: str, pad: str, query: dict[str, Any] | None = None, body: Any = None) -> tuple[int, bytes]:
+        status, inhoud, _ = self.verzoek(methode, pad, query, body)
+        return status, inhoud
+
+    def verzoek(
+        self, methode: str, pad: str, query: dict[str, Any] | None = None, body: Any = None,
+        headers: dict[str, str] | None = None,
+    ) -> tuple[int, bytes, dict[str, str]]:
         q = {k: v for k, v in (query or {}).items() if v is not None}
         url = self.basis + pad + ("?" + urllib.parse.urlencode(q, doseq=True) if q else "")
         data = json.dumps(body).encode() if body is not None else (b"" if methode in ("POST", "DELETE") else None)
-        h = {"Accept": "application/json", **self.headers}
+        h = {"Accept": "application/json", **self.headers, **(headers or {})}
         if body is not None:
             h["Content-Type"] = "application/json"
         verzoek = urllib.request.Request(url, data=data, method=methode, headers=h)  # noqa: S310 - lokaal testadres
         try:
             with urllib.request.urlopen(verzoek, timeout=self.timeout) as antwoord:  # noqa: S310
-                return antwoord.status, antwoord.read()
+                return antwoord.status, antwoord.read(), {k.lower(): v for k, v in antwoord.headers.items()}
         except urllib.error.HTTPError as fout:
-            return fout.code, fout.read()
+            return fout.code, fout.read(), {k.lower(): v for k, v in fout.headers.items()}
 
     def doe(
         self,
@@ -50,8 +57,9 @@ class Http:
         query: dict[str, Any] | None = None,
         body: Any = None,
         verwacht: tuple[int, ...] = (200, 204),
+        headers: dict[str, str] | None = None,
     ) -> Any:
-        status, ruw = self.ruw(methode, pad, query, body)
+        status, ruw, _ = self.verzoek(methode, pad, query, body, headers)
         if status not in verwacht:
             raise HttpFout(status, f"{methode} {pad} → HTTP {status}: {ruw[:300]!r}")
         if not ruw:

@@ -166,6 +166,14 @@ class TestServer:
             uit += ["-v", f"{pad}:{doel}:ro"]
         return uit
 
+    def schrijf_logconfig(self) -> None:
+        if self.log_afspeelprofiel:
+            # De /bin/sh-entrypoint kan omgevingsvariabelen met punten in de loggernaam wegfilteren.
+            config = self.map / "config" / "config"
+            config.mkdir()
+            niveaus = {"Override": {"Jellyfin.Api.Controllers.MediaInfoController": "Debug"}}
+            (config / "logging.json").write_text(json.dumps({"Serilog": {"MinimumLevel": niveaus}}), encoding="utf-8")
+
     def start(self) -> TestServer:
         """Map, testnetwerk en container. Faalt iets (ook ``docker run``, een ontbrekend corpusbestand of de
         time-out van ``wacht_klaar``), dan ruimt ``start`` zelf container, netwerk en map op en geeft de fout door: de
@@ -177,14 +185,7 @@ class TestServer:
             shutil.rmtree(self.map, ignore_errors=True)
             for sub in ("config", "cache"):
                 (self.map / sub).mkdir(parents=True, exist_ok=True)
-            if self.log_afspeelprofiel:
-                # De /bin/sh-entrypoint kan omgevingsvariabelen met punten in de loggernaam wegfilteren.
-                config = self.map / "config" / "config"
-                config.mkdir()
-                niveaus = {"Override": {"Jellyfin.Api.Controllers.MediaInfoController": "Debug"}}
-                (config / "logging.json").write_text(
-                    json.dumps({"Serilog": {"MinimumLevel": niveaus}}), encoding="utf-8"
-                )
+            self.schrijf_logconfig()
             self.poort = vrije_poort()
             self.netwerk.maak()
             self._draai()
