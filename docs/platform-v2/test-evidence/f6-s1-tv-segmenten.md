@@ -1,0 +1,60 @@
+# Hoofdstuksegmenten en hervatten op Android TV
+
+**S-G2-46 · B03-071 / JLT-63 · 28 november 2026 · Unit-getest.** De emulatorproef is **NIET GEDRAAID**.
+De lokale productie-image van S-G2-40 en het apparaat `/dev/kvm` ontbreken. G2-10 blijft open.
+
+| Client | Stock 12.4 | Jelly Leon, module aan | Jelly Leon, na uitschakelen |
+|---|---|---|---|
+| Android TV, fork-app | NIET GEDRAAID | NIET GEDRAAID | NIET GEDRAAID |
+| Android TV, officiële app | NIET GEDRAAID | NIET GEDRAAID | NIET GEDRAAID |
+
+Het serverbewijs van S-G2-40 bevat de controles op publicatie en intrekking. Een browsermeting met stock
+jellyfin-web ontbreekt daarin. Voor S-G2-50 blijft het webdeel van B03-071 open. [Serverbewijs op efed1748a](https://git.medialeon.nl/leon/jelly-leon/src/commit/efed1748a0e21f9aea8b4c7110e9612b7e681405/docs/platform-v2/test-evidence/b03-071-jlt56.json)
+
+## Wat het harnas meet
+
+Elke cel gebruikt dezelfde synthetische film van 360 seconden op een alleen-lezen bibliotheekmount, een verse
+wegwerpserver en één tv-app. De proefkijker heeft een favoriet en een hervatpunt op 60 seconden. De module moet
+het hoofdstuk `Intro` van 72 tot 92 seconden eerst in schaduwmodus herkennen en daarna via haar publicatieroute
+vrijgeven. Ook voor de uit-proef moet de kijker dit segment hebben kunnen lezen vóór de module wordt uitgezet.
+Het harnas vergelijkt de gevulde kijkgegevens vóór en na deze handelingen.
+
+De app hervat via haar eigen knop. Het harnas telt de voltooide `GET /MediaSegments/{itemId}` van de emulator op
+het eigen testnetwerk en vereist HTTP 200. Een tweede verzoek met dezelfde kijkrechten controleert type, item en
+grenzen. Rond het intro leest het harnas verse schermen van het bediende pakket. De overslaanknop moet op de
+actieve publicatie verschijnen en bij deze film op stock en na uitschakelen wegblijven. De schermmetingen moeten
+het venster van acht seconden bestrijken. Een gat van meer dan vijf afspeelseconden laat de controle falen.
+
+De vergelijking per app vereist dezelfde afspeelmethode in alle drie de standen. Daarnaast moeten het item,
+het hervatten op 60 seconden, oplopende afspeelposities en het bewaarde hervatpunt na stoppen kloppen. Het
+volledige antwoord op de segmentroute moet na uitschakelen bytegelijk zijn aan stock. De tv-emulator draait
+binnen 4 GiB. Na een OOM-kill vervallen de resterende pogingen.
+
+## Lokale controles
+
+| Commando | Exitcode | Slotregel |
+|---|---:|---|
+| `python -m pytest -q tools/clients/tests/test_compat_hoofdstukfilm.py tools/clients/tests/test_compat_segmentproef.py` | 0 | `28 passed in 0.95s` |
+| `make test` met de lokale contractbron | 0 | `601 passed in 76.37s (0:01:16)` |
+| `python3 tools/clients/client_compat.py tv-segmenten --image jelly-leon:lokaal-efed1748a` | 2 | `NIET GEDRAAID: /dev/kvm ontbreekt.` |
+
+`ffprobe` las de drie hoofdstukken uit de aangemaakte MP4. De unittests verwierpen onder meer HTTP 403, een
+ontbrekend appverzoek, verkeerde segmentgrenzen, onvolledige schermdekking, een achtergebleven overslaanknop en
+een afwijkend stockantwoord.
+
+## Herhalen met de productie-image
+
+Gebruik de lokale Jelly Leon-image met Segments, de gepinde stockimage, de Android TV-releasebuild uit deze repo,
+de emulator-runner met het tv-systeemimage en KVM. Zet `JL_IMAGE` op de lokale productietag, `KETENMAP` op de
+eigen ketenmap en `WERKMAP` op de ontwikkelwerkmap. Voer vanuit de clientrepo uit.
+
+```bash
+export JLC_WERK="$KETENMAP/segmentproef" JLC_SLOTMAP="$WERKMAP/.lokaal"
+export TMPDIR="$JLC_WERK/tmp" ANDROID_USER_HOME="$JLC_WERK/android"
+mkdir -p "$TMPDIR" "$ANDROID_USER_HOME"
+"$JLC_SLOTMAP/stackslot" nice -n 10 make compat-tv-segmenten JL_IMAGE="$JL_IMAGE"
+```
+
+Het verslag komt in `docs/platform-v2/test-evidence/f6-s1-tv-segmenten.json` met de image-ID’s,
+APK- en filmhashes en de uitkomst per cel. S-G2-50 neemt dit clientbewijs over bij B03-071 in `jelly-leon`.
+**NIET GEVALIDEERD (hardware): echte tv's.**
