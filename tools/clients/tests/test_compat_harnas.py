@@ -897,7 +897,7 @@ def test_android_bewijs_met_een_wachtwoord_van_de_run_wordt_niet_geschreven(monk
     """De opdrachtregel geeft de wachtwoorden van déze run aan de echte bewijscontrole mee (geen vaste lijst)."""
     s = server.TestServer("img", werk=tmp_path)
 
-    def lekkende_run(label, image, soort, apks, uitmap, gib, migratie_van=None, bediend="fork"):
+    def lekkende_run(label, image, soort, apks, uitmap, gib, migratie_van=None, bediend="fork", meet_rol=False):
         return {"oordeel": {"validatie": "Sim-geslaagd"}, "geheugen": {"oom_kill": 0},
                 "stappen": {"inloggen": {"uitkomst": "geslaagd", "reden": f"getypt: {s.kijker_ww}"}}}
 
@@ -907,7 +907,7 @@ def test_android_bewijs_met_een_wachtwoord_van_de_run_wordt_niet_geschreven(monk
     monkeypatch.setattr(cli, "corpus_herkomst", lambda: [])
     monkeypatch.setattr(cli.bewijs, "comprimeer_schermafdrukken", lambda m: [])
     a = SimpleNamespace(soorten="telefoon", vergelijk_soorten="", uit=tmp_path / "b.json", image="jl",
-                        stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False)
+                        stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False, rolproef=False)
     with pytest.raises(ValueError, match="wachtwoord"):
         cli.android_cmd(a)
     assert not (tmp_path / "b.json").exists()
@@ -1241,8 +1241,9 @@ def test_android_cmd_herhaalt_alleen_na_een_oom_kill_met_5_gib_en_bewaart_beide(
     runs draaien via een_android_run (stack.lock + gradle.lock)."""
     aanroepen = []
 
-    def nep_run(label, image, soort, apks, uitmap, gib, migratie_van=None, bediend="fork"):
+    def nep_run(label, image, soort, apks, uitmap, gib, migratie_van=None, bediend="fork", meet_rol=False):
         aanroepen.append((label, soort, gib))
+        assert not meet_rol
         oom = 1 if (soort == "tablet" and gib == 4) else 0
         ok = soort != "tablet"
         return {"oordeel": {"validatie": "Sim-geslaagd" if ok else "Sim-mislukt", "mislukte_stappen": [] if ok
@@ -1257,7 +1258,8 @@ def test_android_cmd_herhaalt_alleen_na_een_oom_kill_met_5_gib_en_bewaart_beide(
     monkeypatch.setattr(cli.bewijs, "comprimeer_schermafdrukken", lambda m: [])
     monkeypatch.setattr(cli.bewijs, "schrijf", lambda pad, doc, geheimen=None: geschreven.update(doc))
     a = SimpleNamespace(soorten="telefoon,tablet", vergelijk_soorten="telefoon", uit=tmp_path / "b.json",
-                        image="jl", stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False)
+                        image="jl", stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False,
+                        rolproef=False)
     assert cli.android_cmd(a) == 0
     assert aanroepen == [("jelly-leon", "telefoon", 4), ("jelly-leon", "tablet", 4), ("jelly-leon", "tablet", 5),
                          ("stock", "telefoon", 4)]
@@ -1332,8 +1334,9 @@ def test_een_android_run_neemt_stack_en_gradle_lock(monkeypatch, tmp_path):
             return False
 
     class NepServer:
-        def __init__(self, image):
+        def __init__(self, image, *, log_afspeelprofiel):
             self.info = {"Version": "12.4.0"}
+            assert not log_afspeelprofiel
 
         def start(self):
             assert sloten == ["stack.lock", "gradle.lock"], "server pas starten binnen beide sloten"

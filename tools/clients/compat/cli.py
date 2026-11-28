@@ -84,10 +84,11 @@ def een_android_run(
     gib: int,
     migratie_van: str | None = None,
     bediend: str = "fork",
+    meet_rol: bool = False,
 ) -> dict[str, Any]:
     with bewijs.slot("stack.lock", log) as w1, bewijs.slot("gradle.lock", log) as w2:
         log(f"== {label} / {soort} ({gib} GiB; wachttijd sloten {w1 + w2} s)")
-        server = TestServer(image)
+        server = TestServer(image, log_afspeelprofiel=meet_rol)
         try:
             extra: dict[str, dict[str, Any]] = {}
             if migratie_van:
@@ -103,7 +104,8 @@ def een_android_run(
             else:
                 server.start()
                 inrichting = server.inrichten()
-            r = android.run(server, soort, apks, uitmap, label, geheugen_gib=gib, extra_stappen=extra, bediend=bediend)
+            r = android.run(server, soort, apks, uitmap, label, geheugen_gib=gib, extra_stappen=extra,
+                            bediend=bediend, meet_rol=meet_rol)
             r["server"] = {
                 "versie": server.info.get("Version"),
                 "product": server.info.get("ProductName"),
@@ -114,7 +116,7 @@ def een_android_run(
             r = {
                 "fout": f"{type(fout).__name__}: {str(fout)[:600]}",
                 "oordeel": {"validatie": "Sim-mislukt"},
-                "server_log": server.logs(40)[-1500:],
+                **({} if meet_rol else {"server_log": server.logs(40)[-1500:]}),
             }
         finally:
             server.verwijder()
@@ -216,7 +218,8 @@ def android_cmd(a: argparse.Namespace) -> int:
             # plan, beide pogingen in het bewijs — zelfde beleid als jelly-leon B03-016).
             pogingen = []
             for gib in (4, 5):
-                r = een_android_run(label, image, soort, apks, uitmap, gib, a.migratie_van, a.bediend)
+                r = een_android_run(label, image, soort, apks, uitmap, gib, a.migratie_van, a.bediend,
+                                    meet_rol=a.rolproef and soort == "telefoon")
                 pogingen.append(r)
                 if not r.get("geheugen", {}).get("oom_kill"):
                     break
@@ -256,6 +259,11 @@ def android_cmd(a: argparse.Namespace) -> int:
         and not document["regressies"]
         else "Sim-mislukt"
     )
+    if a.rolproef:
+        document["doel"] += "; F5-S2 (g): rolherkenning van de Android-telefoon"
+        if any(document["samenvatting"][f"{label}/telefoon"] != "Sim-geslaagd"
+               for label, _, lijst in servers if "telefoon" in lijst):
+            document["validatie"] = "Sim-mislukt"
     # B03-019: een afwijking telt als Sim-mislukt, een uitzondering alleen met een ADR. Een vervangen mislukte run
     # blijft daarom ook in de samenvatting zichtbaar; het eindoordeel erover staat in de ADR, niet in dit document.
     document["vervangen_mislukt"] = vervangen_mislukt(document)
@@ -330,16 +338,21 @@ def main(argv: list[str] | None = None) -> int:
     pa = sub.add_parser("android", help="fork-apps in de emulator tegen de jelly-leon-image (en stock als controle)")
     pa.add_argument("--image", required=True, help="jelly-leon-image (lokaal gebouwd of uit CI)")
     pa.add_argument("--stock-image", default=STOCK_12_4)
-    pa.add_argument("--soorten", default="telefoon,tv", help="emulators tegen de jelly-leon-image")
+    pa.add_argument("--soorten", help="emulators tegen de jelly-leon-image")
     pa.add_argument(
-        "--vergelijk-soorten", default="telefoon,tv", help="emulators tegen stock (controlegroep); leeg = geen"
+        "--vergelijk-soorten", help="emulators tegen stock (controlegroep); leeg = geen"
     )
-    pa.add_argument("--uit", type=Path, default=REPO / "docs/platform-v2/test-evidence/p4-0-jc3-android-emulator.json")
+    pa.add_argument("--uit", type=Path)
     pa.add_argument(
         "--bediend",
         choices=["fork", "officieel"],
         default="fork",
         help="welke van de twee geïnstalleerde apps bediend wordt (officieel = rol stock-native, JLT-63)",
+    )
+    pa.add_argument(
+        "--rolproef",
+        action="store_true",
+        help="meet NativeShell en DeviceProfile (F5-S2 g); standaard alleen de telefoon op beide servers",
     )
     pa.add_argument(
         "--aanvullen",
@@ -379,11 +392,20 @@ def main(argv: list[str] | None = None) -> int:
 
         print(bronnen.github_output(REPO), end="")
         return 0
-    a.uit = a.uit.resolve()
     if a.opdracht == "android":
+        standaard = "telefoon" if a.rolproef else "telefoon,tv"
+        a.soorten = standaard if a.soorten is None else a.soorten
+        a.vergelijk_soorten = standaard if a.vergelijk_soorten is None else a.vergelijk_soorten
+        if a.uit is None:
+            naam = f"f5-s2-g-telefoon-{a.bediend}" if a.rolproef else "p4-0-jc3-android-emulator"
+            a.uit = REPO / "docs/platform-v2/test-evidence" / f"{naam}.json"
+        if a.rolproef and "telefoon" not in (a.soorten + "," + a.vergelijk_soorten).split(","):
+            p.error("--rolproef vraagt een telefoonrun")
         if not Path("/dev/kvm").exists():
             print("geen /dev/kvm: de emulator heeft KVM nodig", file=sys.stderr)
             return 2
+    a.uit = a.uit.resolve()
+    if a.opdracht == "android":
         return android_cmd(a)
     if a.opdracht == "swiftfin":
         return swiftfin_cmd(a)

@@ -1,7 +1,6 @@
 """Scenario's voor de Android-apps in de emulator: inloggen, bladeren, hervatten, afspelen, ondertitels, segmenten.
 
-Per app de fork-build (eigen applicationId) naast de officiële release; alleen de fork-app wordt bediend.
-Bediening zoals
+Per app de fork-build (eigen applicationId) naast de officiële release. De run bedient de gekozen app zoals
 een gebruiker (aanraken op de telefoon, D-pad op de tv) en waar dat officieel bestaat via de afstandsbedieningsroutes
 van de server (``/Sessions/{id}/Playing``, ``/Viewing``, ``/Command``) — dezelfde routes als "Afspelen op" in de
 web-client. Beoordeeld wordt wat de **server** ziet (``scenario``).
@@ -17,16 +16,18 @@ Gemeten bij het verkennen (2026-11-10, fork-apps tegen de jelly-leon-image 12.4.
 from __future__ import annotations
 
 import time
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
+from . import rolproef
 from . import scenario as sc
 from .apk import FORK, OFFICIEEL
 from .emulator import AVDS, Emulator, Knoop, zoek
 from .jfapi import TICKS, Jellyfin
-from .server import KIJKER, TestServer
+from .server import KIJKER, TestServer, docker
 
-CLIENTNAAM = {"android": "Jellyfin for Android", "androidtv": "Jellyfin Android TV"}
+CLIENTNAAM = {"android": rolproef.CLIENT, "androidtv": "Jellyfin Android TV"}
 VEREIST = [
     "naast_officieel",
     "inloggen",
@@ -281,6 +282,7 @@ def run(
     geheugen_gib: int = 4,
     extra_stappen: dict[str, dict[str, Any]] | None = None,
     bediend: str = "fork",
+    meet_rol: bool = False,
 ) -> dict[str, Any]:
     """Volledige scenarioreeks voor één emulator tegen één (verse) server. ``bediend``: welke van de twee naast elkaar
     geïnstalleerde apps bediend wordt — de fork-app (eigen applicationId) of de officiële app (rol stock-native,
@@ -302,7 +304,7 @@ def run(
     }
     emu = Emulator(soort, Path(fork["pad"]).parent, geheugen_gib=geheugen_gib, netwerk=server.netwerk)
     try:
-        _stappen(emu, res, server, app, apks, uitmap, label, doel)
+        _stappen(emu, res, server, app, apks, uitmap, label, doel, meet_rol)
     except Exception as fout:  # noqa: BLE001 - elke harnas- of emulatorfout eerlijk in het bewijs, nooit stil
         res["fout"] = f"{type(fout).__name__}: {str(fout)[:600]}"
     finally:
@@ -323,6 +325,8 @@ def run(
         }
     res["stappen"].update(extra_stappen or {})
     vereist = VEREIST + list(extra_stappen or {}) + (["geheugen"] if "geheugen" in res["stappen"] else [])
+    if meet_rol:
+        vereist.append("rolherkenning")
     res["oordeel"] = sc.eindoordeel(res["stappen"], vereist)
     return res
 
@@ -336,11 +340,14 @@ def _stappen(
     uitmap: Path,
     label: str,
     doel: dict[str, Any],
+    meet_rol: bool,
 ) -> None:
     assert server.jf
     jf, it, soort = server.jf, server.items, emu.soort
     fork, officieel = apks[app]["fork"], apks[app]["officieel"]
     st = res["stappen"]
+    if meet_rol:
+        rolproef.voeg_webmeting_toe(server)
     volger = Volger(jf, CLIENTNAAM[app])
     schot = lambda naam: emu.schermafdruk(uitmap / f"{label}-{soort}-{naam}.png")  # noqa: E731
     res["boot_s"] = round(emu.start(), 1)
@@ -375,6 +382,8 @@ def _stappen(
     if sessie.get("ApplicationVersion") != doel["versionName"]:
         st["inloggen"].update(uitkomst=sc.MISLUKT, reden="de sessie is niet van de bediende app")
     log(f"{soort}: ingelogd ({sessie.get('Client')} {sessie.get('ApplicationVersion')})")
+    if meet_rol:
+        webmeting = rolproef.lees_webmeting(emu, doel["pakket"])
 
     st["bladeren"] = bladeren(emu, app, jf, volger, server)
     schot("bladeren")
@@ -399,12 +408,21 @@ def _stappen(
         st["hervatpunt_bewaard"] = sc.beoordeel_bewaard(jf.userdata(server.kijker_id, it.hervat["Id"]), laatste)
     log(f"{soort}: hervatten {st['hervatten']['uitkomst']}, bewaard {st.get('hervatpunt_bewaard', {}).get('uitkomst')}")
 
+    if meet_rol:
+        begin_afspelen = datetime.now(UTC).isoformat()
     jf.speel(volger.id(), it.direct_play["Id"])
     monsters = volger.volg(it.direct_play["Id"], 45, minimaal_s=6)
     st["direct_play"] = {
         **sc.beoordeel_afspelen(monsters, it.direct_play["Id"], verwachte_methode="DirectPlay"),
         "item": it.direct_play["Name"],
     }
+    if meet_rol:
+        # Dit tijdvak bevat alleen de startopdracht voor dit item op de eigen server. Bewaar geen ruwe logregels.
+        logregels = docker("logs", "--since", begin_afspelen, server.naam).stdout
+        profielen = rolproef.geposte_profielen(logregels)
+        st["rolherkenning"] = rolproef.beoordeel(
+            sessie, webmeting, profielen, volger.sessies(), it.direct_play["Id"], res["bediend"]
+        )
     schot("direct_play")
     stop(emu, app, jf, sessie, volger)
     log(f"{soort}: direct_play {st['direct_play']['uitkomst']} ({st['direct_play'].get('methode')})")

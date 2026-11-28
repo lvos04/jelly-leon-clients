@@ -34,6 +34,23 @@ for (const veld of ['appName', 'appVersion', 'deviceName']) {
 }
 
 if (android) {
+    // Dezelfde meetcode als in de serverweb van de telefoonproef, tegen beide vastgezette NativeShells.
+    const proef = readFileSync(new URL('../compat/rolproef.js', import.meta.url), 'utf8');
+    function meet(shell) {
+        const regels = [];
+        runInNewContext(proef, {
+            window: { NativeShell: shell },
+            console: { info: regel => regels.push(regel) },
+            setTimeout: callback => callback()
+        });
+        assert.equal(regels.length, 1);
+        return regels[0];
+    }
+    assert.equal(meet(officieel), 'JLC-F5-S2 shell=aanwezig marker=ontbreekt doorgegeven=true');
+    assert.equal(meet(eigen), 'JLC-F5-S2 shell=aanwezig marker=waar doorgegeven=true');
+    assert.match(meet({ ...officieel, jellyLeonBuild: 'true' }), /marker=ongeldig/);
+    assert.match(meet({ ...officieel, AppHost: { getDeviceProfile: () => ({}) } }), /doorgegeven=false/);
+    assert.match(meet(undefined), /shell=afwezig marker=ontbreekt doorgegeven=false/);
     assert.equal(eigen.AppHost.deviceId(), officieel.AppHost.deviceId());
     for (const velden of [{}, { jellyLeonBuild: false }, { jellyLeonBuild: 'true' }]) {
         const shell = startShell(fork, velden);

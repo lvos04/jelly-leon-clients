@@ -124,6 +124,7 @@ class TestServer:
         corpus: Path = CORPUS,
         geheugen: str = "3g",
         cpus: str = "4",
+        log_afspeelprofiel: bool = False,
     ) -> None:
         self.image = image
         # Eigen naam en map per server: twee harnasruns naast elkaar mogen elkaars server nooit vervangen
@@ -135,6 +136,7 @@ class TestServer:
         self.corpus = corpus
         self.geheugen = geheugen
         self.cpus = cpus
+        self.log_afspeelprofiel = log_afspeelprofiel
         self.poort = 0
         self.jf: Jellyfin | None = None
         self.info: dict[str, Any] = {}
@@ -186,12 +188,14 @@ class TestServer:
         """Container op de bestaande datamap (``self.map``) starten en wachten tot de server antwoordt. Standaard-bridge
         met de poort alleen op 127.0.0.1 (voor het harnas) plus het eigen testnetwerk (voor de app)."""
         docker("rm", "-f", self.naam, check=False)
+        profiellog = "JELLYFIN_Serilog__MinimumLevel__Override__Jellyfin.Api.Controllers.MediaInfoController=Debug"
         docker(
             "run", "-d", "--name", self.naam, "--label", CONTAINER_LABEL, "--label", f"{EIGENAAR_LABEL}={eigenaar()}",
             "--user", f"{os.getuid()}:{os.getgid()}", "--network", "bridge",
             "--memory", self.geheugen, "--cpus", self.cpus, "--security-opt", "no-new-privileges", "--cap-drop", "ALL",
             "-p", f"127.0.0.1:{self.poort}:{SERVER_POORT}", "-v", f"{self.map / 'config'}:/config",
-            "-v", f"{self.map / 'cache'}:/cache", "-e", "TZ=UTC", *self.koppelingen(), self.image,
+            "-v", f"{self.map / 'cache'}:/cache", "-e", "TZ=UTC",
+            *(["-e", profiellog] if self.log_afspeelprofiel else []), *self.koppelingen(), self.image,
         )  # fmt: skip
         self.netwerk.verbind(self.naam, alias=SERVER_ALIAS)
         self.info = wacht_klaar(self.url, timeout=timeout)
