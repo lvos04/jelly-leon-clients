@@ -126,6 +126,7 @@ class TestServer:
         geheugen: str = "3g",
         cpus: str = "4",
         log_afspeelprofiel: bool = False,
+        ruim_verweesd: bool = True,
     ) -> None:
         self.image = image
         # Eigen naam en map per server: twee harnasruns naast elkaar mogen elkaars server nooit vervangen
@@ -145,7 +146,7 @@ class TestServer:
         self.items = Testitems()
         self.beheer_ww = nieuw_wachtwoord()
         self.kijker_ww = nieuw_wachtwoord()
-        self.netwerk = Testnetwerk(f"{self.naam}-net")
+        self.netwerk = Testnetwerk(f"{self.naam}-net", ruim_verweesd=ruim_verweesd)
 
     @property
     def url(self) -> str:
@@ -180,8 +181,9 @@ class TestServer:
         aanroepers zetten ``start()`` vóór hun ``try/finally`` (review R-TECH-1)."""
         try:
             # alleen van een harnasproces dat aantoonbaar niet meer bestaat; de datamap alleen onder de eigen werkmap
-            for verweesd in ruim_verweesde_containers(CONTAINER_LABEL):
-                ruim_verweesde_datamap(self.map.parent, verweesd)
+            if self.netwerk.ruim_verweesd:
+                for verweesd in ruim_verweesde_containers(CONTAINER_LABEL):
+                    ruim_verweesde_datamap(self.map.parent, verweesd)
             shutil.rmtree(self.map, ignore_errors=True)
             for sub in ("config", "cache"):
                 (self.map / sub).mkdir(parents=True, exist_ok=True)

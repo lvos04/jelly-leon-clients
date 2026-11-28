@@ -76,11 +76,13 @@ def docker(*args: str, check: bool = True, timeout: float = 600) -> subprocess.C
 class Testnetwerk:
     """Eén afgeschermd netwerk; de naam hoort bij één testserver (en is dus per run uniek, V-008)."""
 
-    def __init__(self, naam: str) -> None:
+    def __init__(self, naam: str, *, ruim_verweesd: bool = True) -> None:
         self.naam = naam
+        self.ruim_verweesd = ruim_verweesd
 
     def maak(self) -> None:
-        ruim_verweesde_netwerken()  # netwerken van een afgebroken harnasproces (op label en eigenaar)
+        if self.ruim_verweesd:
+            ruim_verweesde_netwerken()  # netwerken van een afgebroken harnasproces (op label en eigenaar)
         self.verwijder()  # een achtergebleven netwerk van een afgebroken run met dezelfde naam
         docker(
             "network", "create", *NETWERK_OPTIES, "--label", LABEL, "--label", f"{EIGENAAR_LABEL}={eigenaar()}",

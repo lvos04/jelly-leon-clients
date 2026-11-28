@@ -1,12 +1,27 @@
 from __future__ import annotations
 
 import json
+import shutil
+import subprocess
 from unittest.mock import Mock
 from uuid import uuid4
 
 import pytest
 from compat import hoofdstukfilm as film
 from compat.jfapi import TICKS
+
+
+@pytest.mark.skipif(not shutil.which("ffmpeg") or not shutil.which("ffprobe"), reason="ffmpeg en ffprobe nodig")
+def test_testfilm_heeft_drie_echte_hoofdstukken(tmp_path):
+    media = tmp_path / "media"
+    film.maak_film(media)
+    info = json.loads(subprocess.check_output([
+        "ffprobe", "-v", "error", "-show_chapters", "-show_format", "-of", "json", str(media / film.FILM),
+    ]))
+    assert float(info["format"]["duration"]) == 360
+    assert [(h["tags"]["title"], float(h["start_time"]), float(h["end_time"])) for h in info["chapters"]] == [
+        ("Vooraf", 0, 72), ("Intro", 72, 92), ("Verhaal", 92, 360),
+    ]
 
 
 @pytest.fixture

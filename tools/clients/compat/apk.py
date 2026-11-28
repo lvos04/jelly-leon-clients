@@ -175,10 +175,13 @@ def badging(apk: Path) -> dict[str, Any]:
     }
 
 
-def bereid_voor(repo: Path, map_: Path, cache: Path | None = None) -> dict[str, dict[str, Any]]:
+def bereid_voor(
+    repo: Path, map_: Path, cache: Path | None = None, *, apps: tuple[str, ...] = ("android", "androidtv"),
+) -> dict[str, dict[str, Any]]:
     """Fork-APK's (ondertekend met de wegwerpsleutel) en officiële APK's klaarzetten, met aapt2-controle van de ID."""
     uit: dict[str, dict[str, Any]] = {}
-    for app, f in FORK.items():
+    for app in apps:
+        f = FORK[app]
         ongetekend = repo / f["uitvoer"]
         if not ongetekend.exists():
             raise FileNotFoundError(f"{ongetekend} ontbreekt: eerst de release bouwen (zie BOUWVERIFICATIE_P4-0.md)")

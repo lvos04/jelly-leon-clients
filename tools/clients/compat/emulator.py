@@ -73,6 +73,7 @@ class Knoop:
     bounds: tuple[int, int, int, int]
     focus: bool
     klikbaar: bool
+    pakket: str = ""
 
     @property
     def midden(self) -> tuple[int, int]:
@@ -106,6 +107,7 @@ def parse_ui(xml: str) -> list[Knoop]:
                     (x1, y1, x2, y2),
                     n.get("focused") == "true",
                     n.get("clickable") == "true",
+                    n.get("package", ""),
                 )
             )
     return uit
@@ -193,7 +195,8 @@ class Emulator:
         if self.netwerk is None:  # fail-closed: zonder eigen testnetwerk nooit starten (ook niet op het hostnetwerk)
             raise RuntimeError("geen testnetwerk: de emulator start alleen op het afgeschermde netwerk van de server")
         self.avd = maak_avd(self.soort, self.avd_map)
-        nw.ruim_verweesde_containers(CONTAINER_LABEL)  # alleen van een harnasproces dat aantoonbaar niet meer bestaat
+        if self.netwerk.ruim_verweesd:
+            nw.ruim_verweesde_containers(CONTAINER_LABEL)  # alleen van een aantoonbaar beëindigd harnasproces
         kvm_gid = kvm_groep()
         self.cid = docker(
             "run",
@@ -299,8 +302,10 @@ class Emulator:
     # --- UI ---------------------------------------------------------------------------------------------------
 
     def dump(self) -> list[Knoop]:
-        self.sh("uiautomator dump /sdcard/ui.xml >/dev/null 2>&1")
-        return parse_ui(self.adb("exec-out", "cat", "/sdcard/ui.xml").stdout)
+        # Een mislukte dump mag geen oud spelersscherm voor een verse meting doorlaten.
+        return parse_ui(self.sh(
+            "rm -f /sdcard/ui.xml && uiautomator dump /sdcard/ui.xml >/dev/null && cat /sdcard/ui.xml"
+        ))
 
     def wacht_op(self, patroon: str, timeout: float = 60, klasse: str | None = None) -> Knoop | None:
         einde = time.monotonic() + timeout

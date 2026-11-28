@@ -1274,11 +1274,10 @@ def test_android_cmd_herhaalt_alleen_na_een_oom_kill_met_5_gib_en_bewaart_beide(
 
 def test_emulator_alleen_binnen_gradle_lock(monkeypatch, tmp_path):
     """ADR-0011 besluit 15 (herstel 2 van S-P40-72): de AVD-map (<werkmap>/avd) en de AVD-naam jlc-jc3-<soort> zijn
-    gedeeld; dat is veilig omdat een emulator alleen binnen gradle.lock draait (machinebreed één tegelijk). Een Emulator
-    wordt alleen gemaakt in android.run en hervatproef.herhaal, en die worden alleen vanuit cli.py binnen het slot
-    aangeroepen (een_android_run: zie de test hieronder; hervatproef_cmd: hier)."""
+    gedeeld; dat is veilig omdat een emulator alleen binnen gradle.lock draait (machinebreed één tegelijk).
+    De tv-segmentproef gebruikt een eigen AVD-map en houdt hetzelfde slot vast (test_compat_segmentproef)."""
     makers = {b.name for b in COMPAT.glob("*.py") if "Emulator(" in b.read_text(encoding="utf-8")}
-    assert makers == {"android.py", "hervatproef.py"}
+    assert makers == {"android.py", "hervatproef.py", "segmentproef.py"}
     for bron in COMPAT.glob("*.py"):
         tekst = bron.read_text(encoding="utf-8")
         for aanroep in ("android.run(", "hervatproef.herhaal("):

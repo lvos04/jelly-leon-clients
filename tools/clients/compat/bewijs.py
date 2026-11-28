@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import fcntl
 import json
+import os
 import re
 import subprocess
 import time
@@ -20,7 +21,7 @@ from typing import Any
 
 from .scenario import GESLAAGD
 
-LOCKS = Path(__file__).resolve().parents[4] / ".lokaal"  # .lokaal ligt naast de repo
+LOCKS = Path(os.environ.get("JLC_SLOTMAP", Path(__file__).resolve().parents[4] / ".lokaal"))
 GEHEIM_RE = re.compile(r'^AccessToken$|Token="[^"]+"|(?:api_key|ApiKey)=[0-9a-fA-F]{16,}')
 NIET_HIER = [
     {
@@ -47,7 +48,7 @@ def slot(naam: str, log: Any = print) -> Iterator[float]:
     """Machinebreed slot met flock (wacht netjes); levert de wachttijd in seconden."""
     pad = LOCKS / naam
     t0 = time.monotonic()
-    with pad.open("a") as f:
+    with pad.open("rb" if pad.exists() else "a") as f:
         try:
             fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:

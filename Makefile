@@ -11,7 +11,7 @@ GRADLE  = nice -n 10 $(if $(GRADLE_LOCK),flock $(GRADLE_LOCK)) ./gradlew --no-da
           -Dorg.gradle.jvmargs=-Xmx$(GRADLE_HEAP)
 
 .PHONY: help venv test lint check actionlint sync-status android-bouw androidtv-bouw desktop-image desktop-bouw opruimen \
-        release-apks emulator-image desktop-test-image compat-android compat-desktop compat-swiftfin
+        release-apks emulator-image desktop-test-image compat-android compat-tv-segmenten compat-desktop compat-swiftfin
 
 help:
 	@echo "make venv          - ontwikkelomgeving (pytest, ruff, actionlint, shellcheck) in $(VENV)"
@@ -31,6 +31,7 @@ help:
 	@echo "make emulator-image    - runner-image voor de emulator (alleen bibliotheken; SDK wordt gekoppeld)"
 	@echo "make desktop-test-image - desktop-bouwomgeving + Xvfb/QML-runtime (doel 'test')"
 	@echo "make compat-android JL_IMAGE=<jelly-leon-image>  - emulatortests (KVM; stack.lock + gradle.lock)"
+	@echo "make compat-tv-segmenten JL_IMAGE=<image> - hoofdstuksegmenten en hervatten op beide tv-apps"
 	@echo "make compat-desktop JL_IMAGE=<jelly-leon-image> DESKTOP_BUILD=<map> - desktop onder Xvfb"
 	@echo "make compat-swiftfin JL_IMAGE=<jelly-leon-image> - serverkant van het Swiftfin-protocol"
 
@@ -111,6 +112,10 @@ desktop-test-image:
 compat-android:
 	@test -n "$(JL_IMAGE)" || { echo "zet JL_IMAGE=<jelly-leon-image>"; exit 2; }
 	python3 tools/clients/client_compat.py android --image $(JL_IMAGE)
+
+compat-tv-segmenten:
+	@test -n "$(JL_IMAGE)" || { echo "zet JL_IMAGE=<jelly-leon-image>"; exit 2; }
+	python3 tools/clients/client_compat.py tv-segmenten --image "$(JL_IMAGE)"
 
 compat-desktop:
 	@test -n "$(JL_IMAGE)" || { echo "zet JL_IMAGE=<jelly-leon-image>"; exit 2; }
