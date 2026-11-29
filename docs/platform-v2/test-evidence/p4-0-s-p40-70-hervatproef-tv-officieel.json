@@ -1,0 +1,864 @@
+{
+ "schema": "jelly-leon-clients/p4-0-jc3-hervatproef/1",
+ "begin": "2026-11-29T11:53:51Z",
+ "doel": "hervatten op het juiste punt n keer herhaald, op Jelly Leon en stock (wie veroorzaakt een afwijking?)",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:lokaal-86c608a65",
+   "image_id": "sha256:d618f0104978af8480c14adf62141f273a760b191a367a4aaa562f171395d8bc",
+   "version": "12.4.0-jl.2",
+   "revision": "86c608a6518a5d8a731439b99ab96227fbba1b65",
+   "web_revisie": "01863388fda759f4ff00212eca21f88a37dd31b6",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "resultaten": {
+  "jelly-leon": {
+   "emulator": "tv",
+   "bediend": "officieel",
+   "pakket": "org.jellyfin.androidtv",
+   "gevraagd": 5,
+   "pogingen": [
+    {
+     "poging": 1,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.67,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.66,
+      303.66,
+      304.66,
+      305.66,
+      306.67
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       1.02,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       2.03,
+       301.0,
+       "4c8c6e69"
+      ],
+      [
+       3.04,
+       302.0,
+       "4c8c6e69"
+      ],
+      [
+       4.05,
+       302.66,
+       "4c8c6e69"
+      ],
+      [
+       5.06,
+       303.66,
+       "4c8c6e69"
+      ],
+      [
+       6.07,
+       304.66,
+       "4c8c6e69"
+      ],
+      [
+       7.08,
+       305.66,
+       "4c8c6e69"
+      ],
+      [
+       8.09,
+       306.67,
+       "4c8c6e69"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 2,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.64,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.63,
+      303.63,
+      304.63,
+      305.64,
+      306.64
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       1.02,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       2.04,
+       301.0,
+       "4c8c6e69"
+      ],
+      [
+       3.05,
+       302.0,
+       "4c8c6e69"
+      ],
+      [
+       4.05,
+       302.63,
+       "4c8c6e69"
+      ],
+      [
+       5.06,
+       303.63,
+       "4c8c6e69"
+      ],
+      [
+       6.08,
+       304.63,
+       "4c8c6e69"
+      ],
+      [
+       7.09,
+       305.64,
+       "4c8c6e69"
+      ],
+      [
+       8.1,
+       306.64,
+       "4c8c6e69"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 3,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.59,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.59,
+      303.59,
+      304.59,
+      305.59,
+      306.59
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       1.02,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       2.03,
+       301.0,
+       "4c8c6e69"
+      ],
+      [
+       3.04,
+       302.0,
+       "4c8c6e69"
+      ],
+      [
+       4.05,
+       302.59,
+       "4c8c6e69"
+      ],
+      [
+       5.06,
+       303.59,
+       "4c8c6e69"
+      ],
+      [
+       6.07,
+       304.59,
+       "4c8c6e69"
+      ],
+      [
+       7.09,
+       305.59,
+       "4c8c6e69"
+      ],
+      [
+       8.1,
+       306.59,
+       "4c8c6e69"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 4,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.59,
+     "posities_s": [
+      300.0,
+      300.0,
+      301.0,
+      302.0,
+      302.58,
+      304.58,
+      305.59,
+      306.59
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       1.02,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       2.03,
+       301.0,
+       "4c8c6e69"
+      ],
+      [
+       3.04,
+       302.0,
+       "4c8c6e69"
+      ],
+      [
+       4.05,
+       302.58,
+       "4c8c6e69"
+      ],
+      [
+       5.06,
+       304.58,
+       "4c8c6e69"
+      ],
+      [
+       6.06,
+       305.59,
+       "4c8c6e69"
+      ],
+      [
+       7.07,
+       306.59,
+       "4c8c6e69"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 5,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.66,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.65,
+      303.65,
+      304.65,
+      305.65,
+      306.66
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       1.02,
+       300.0,
+       "4c8c6e69"
+      ],
+      [
+       2.03,
+       301.0,
+       "4c8c6e69"
+      ],
+      [
+       3.04,
+       302.0,
+       "4c8c6e69"
+      ],
+      [
+       4.04,
+       302.65,
+       "4c8c6e69"
+      ],
+      [
+       5.05,
+       303.65,
+       "4c8c6e69"
+      ],
+      [
+       6.06,
+       304.65,
+       "4c8c6e69"
+      ],
+      [
+       7.07,
+       305.65,
+       "4c8c6e69"
+      ],
+      [
+       8.08,
+       306.66,
+       "4c8c6e69"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    }
+   ],
+   "boot_s": 22.1,
+   "inloggen": "geslaagd",
+   "geheugen": {
+    "limiet_bytes": 4294967296,
+    "piek_bytes": 4294971392,
+    "oom": 0,
+    "oom_kill": 0,
+    "stat_max_bytes": {
+     "anon": 3437293568,
+     "file": 1363009536,
+     "kernel": 39034880,
+     "shmem": 4096
+    }
+   },
+   "netwerkafscherming": {
+    "uitkomst": "geslaagd",
+    "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+    "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+    "controle_luisteraar_vanaf_host": "bereikt",
+    "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+    "ipv6_in_container": "alleen lo",
+    "controle_testserver": "bereikt",
+    "host_adres_in_testnetwerk": false,
+    "pogingen": [
+     {
+      "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+      "bereikt": false,
+      "uitkomst": "Connection refused"
+     },
+     {
+      "doel": "hostadres 1 (netwerkinterface)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "hostadres 2 (Docker-bridge)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     }
+    ],
+    "verbindingen_bij_luisteraar": 0
+   },
+   "geslaagd": 5,
+   "n": 5
+  },
+  "stock": {
+   "emulator": "tv",
+   "bediend": "officieel",
+   "pakket": "org.jellyfin.androidtv",
+   "gevraagd": 5,
+   "pogingen": [
+    {
+     "poging": 1,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.54,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.53,
+      303.53,
+      304.53,
+      305.54,
+      306.54
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       1.02,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       2.03,
+       301.0,
+       "41fc60fd"
+      ],
+      [
+       3.04,
+       302.0,
+       "41fc60fd"
+      ],
+      [
+       4.06,
+       302.53,
+       "41fc60fd"
+      ],
+      [
+       5.07,
+       303.53,
+       "41fc60fd"
+      ],
+      [
+       6.07,
+       304.53,
+       "41fc60fd"
+      ],
+      [
+       7.09,
+       305.54,
+       "41fc60fd"
+      ],
+      [
+       8.1,
+       306.54,
+       "41fc60fd"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 2,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.57,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.57,
+      303.57,
+      304.57,
+      305.57,
+      306.57
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       1.02,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       2.03,
+       301.0,
+       "41fc60fd"
+      ],
+      [
+       3.04,
+       302.0,
+       "41fc60fd"
+      ],
+      [
+       4.05,
+       302.57,
+       "41fc60fd"
+      ],
+      [
+       5.06,
+       303.57,
+       "41fc60fd"
+      ],
+      [
+       6.07,
+       304.57,
+       "41fc60fd"
+      ],
+      [
+       7.08,
+       305.57,
+       "41fc60fd"
+      ],
+      [
+       8.09,
+       306.57,
+       "41fc60fd"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 3,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.63,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.64,
+      303.64,
+      304.64,
+      305.64,
+      306.63
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       1.02,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       2.03,
+       301.0,
+       "41fc60fd"
+      ],
+      [
+       3.04,
+       302.0,
+       "41fc60fd"
+      ],
+      [
+       4.05,
+       302.64,
+       "41fc60fd"
+      ],
+      [
+       5.06,
+       303.64,
+       "41fc60fd"
+      ],
+      [
+       6.07,
+       304.64,
+       "41fc60fd"
+      ],
+      [
+       7.08,
+       305.64,
+       "41fc60fd"
+      ],
+      [
+       8.09,
+       306.63,
+       "41fc60fd"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 4,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.62,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.62,
+      303.62,
+      304.62,
+      305.62,
+      306.62
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       1.02,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       2.04,
+       301.0,
+       "41fc60fd"
+      ],
+      [
+       3.04,
+       302.0,
+       "41fc60fd"
+      ],
+      [
+       4.05,
+       302.62,
+       "41fc60fd"
+      ],
+      [
+       5.06,
+       303.62,
+       "41fc60fd"
+      ],
+      [
+       6.07,
+       304.62,
+       "41fc60fd"
+      ],
+      [
+       7.08,
+       305.62,
+       "41fc60fd"
+      ],
+      [
+       8.09,
+       306.62,
+       "41fc60fd"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 5,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 1.02,
+     "geschatte_startpositie_s": 298.98,
+     "afwijking_s": -1.02,
+     "opgelopen_s": 6.63,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.63,
+      303.63,
+      304.63,
+      305.63,
+      306.63
+     ],
+     "meldingen": [
+      [
+       0.01,
+       0.0,
+       "41fc60fd"
+      ],
+      [
+       1.02,
+       300.0,
+       "41fc60fd"
+      ],
+      [
+       2.03,
+       301.0,
+       "41fc60fd"
+      ],
+      [
+       3.04,
+       302.0,
+       "41fc60fd"
+      ],
+      [
+       4.05,
+       302.63,
+       "41fc60fd"
+      ],
+      [
+       5.06,
+       303.63,
+       "41fc60fd"
+      ],
+      [
+       6.07,
+       304.63,
+       "41fc60fd"
+      ],
+      [
+       7.08,
+       305.63,
+       "41fc60fd"
+      ],
+      [
+       8.09,
+       306.63,
+       "41fc60fd"
+      ]
+     ],
+     "eerst_een_melding_op_0": true
+    }
+   ],
+   "boot_s": 23.1,
+   "inloggen": "geslaagd",
+   "geheugen": {
+    "limiet_bytes": 4294967296,
+    "piek_bytes": 4294967296,
+    "oom": 0,
+    "oom_kill": 0,
+    "stat_max_bytes": {
+     "anon": 3434381312,
+     "file": 1244389376,
+     "kernel": 39383040,
+     "shmem": 4096
+    }
+   },
+   "netwerkafscherming": {
+    "uitkomst": "geslaagd",
+    "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+    "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+    "controle_luisteraar_vanaf_host": "bereikt",
+    "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+    "ipv6_in_container": "alleen lo",
+    "controle_testserver": "bereikt",
+    "host_adres_in_testnetwerk": false,
+    "pogingen": [
+     {
+      "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+      "bereikt": false,
+      "uitkomst": "Connection refused"
+     },
+     {
+      "doel": "hostadres 1 (netwerkinterface)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "hostadres 2 (Docker-bridge)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     }
+    ],
+    "verbindingen_bij_luisteraar": 0
+   },
+   "geslaagd": 5,
+   "n": 5
+  }
+ },
+ "eind": "2026-11-29T12:02:59Z",
+ "afwijkingen": [],
+ "validatie": "Sim-geslaagd"
+}

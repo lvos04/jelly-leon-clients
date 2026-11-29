@@ -407,3 +407,91 @@ Vergeleken per uitkomstveld: desktop 22 van 22 en telefoon 24 van 24 gelijk aan 
 Na de runs: geen testnetwerk en geen testcontainer over. De uitvoer van deze rooktests (bewijs-JSON's en
 schermafdrukken) staat lokaal op de ontwikkelmachine, niet in deze repo; `test-evidence/` heeft geen nieuwe bestanden.
 Niet herhaald: tablet, Android TV, de migratieproef, de hervatproef en het Swiftfin-protocol (alleen unit-tests).
+
+## 10. Tablet binnen 4 GiB, herhaalde hervatproef en JLT-60 op de nieuwe image (S-P40-70, 2026-11-29)
+
+Serverimage voor alle runs: `jelly-leon:lokaal-86c608a65` (12.4.0-jl.2, jelly-leon `86c608a6518a`, image-ID
+`sha256:d618f010…`), lokaal gebouwd uit de branch. Stock: `jellyfin/jellyfin:12.4@sha256:fea863d0…`. Fork-APK's:
+ongetekende release-builds uit een schone kloon op `13186ccf` (zelfde `android/` en `androidtv/` als HEAD; ongetekend
+`98578213…` en `f3b6bf39…`), ondertekend met de wegwerpsleutel van het harnas. Alle runs via
+`stackslot nice -n 10 python3 tools/clients/client_compat.py …` met `JLC_WERK` en de uitvoer in de eigen ketenmap; het
+harnas nam `gradle.lock` zelf en onder `stackslot` niet nog eens `stack.lock` (zie onder).
+
+### 10.1 Harnas
+
+- `android --alleen-4gib`: harde grens van 4 GiB. Na een OOM-kill geen herhaling met 5 GiB; de run blijft Sim-mislukt
+  en het document zegt `geheugengrens: 4 GiB hard`. Zonder de optie blijft het oude beleid (4 GiB, na een OOM-kill één
+  keer 5 GiB als zichtbare afwijking).
+- Diagnose per emulatorrun: `geheugen.stat_max_bytes` (hoogste `anon`, `file`, `shmem` en `kernel` uit `memory.stat`,
+  elke 5 s gemeten; `memory.peak` telt de paginacache mee en staat daarom altijd op de grens) en `gast`: het
+  werkelijke `hw.ramSize` uit `hardware-qemu.ini`, gastgeheugen uit `/proc/meminfo` en alleen de logcatregels over
+  geheugendruk of afgebroken apps; leeft qemu niet meer, dan het slot van de emulatorlog. De diagnose telt niet mee in
+  het oordeel.
+- `hervatproef` heeft een documentbreed oordeel: `validatie` is alleen Sim-geslaagd als op beide servers elke
+  gevraagde poging slaagde, het geheugen gemeten is zonder OOM-kill en de netwerkafscherming is aangetoond;
+  anders staat de reden onder `afwijkingen`.
+- Onder `stackslot` (variabele `STACKSLOT`) neemt het harnas `stack.lock` niet opnieuw: slot 1 is `stack.lock` zelf en
+  zou op zichzelf wachten. `gradle.lock` blijft verplicht (zelfde regel als de segmentproef).
+- Negatieve test aanmelden: `test_inloggen_met_een_verkeerd_wachtwoord_eindigt_als_niet_ingelogd` en
+  `test_run_met_een_verkeerd_wachtwoord_faalt_zonder_afspeelpoging` laten een verkeerd wachtwoord door de echte
+  aanmeldroute van de telefoon-app lopen: uitkomst `niet ingelogd`, geen sessie, geen afspeelpoging, Sim-mislukt. De
+  tegenproef met het juiste wachtwoord slaagt. Hervatten vanaf 0 blijft afgekeurd door
+  `test_hervatten_vanaf_het_begin_of_zonder_voortgang_is_mislukt` en `test_hervatproef_telt_elke_gevraagde_poging`.
+
+### 10.2 Tablet: niet stabiel binnen 4 GiB (Sim-mislukt)
+
+Bewijs: `test-evidence/p4-0-s-p40-70-tablet-4gib.json` (eindrun met de vastgelegde code) en
+`test-evidence/p4-0-s-p40-70-tablet-proeven.json` (alle proeven met de metingen).
+
+| Proef (alle met `--alleen-4gib`) | Uitkomst |
+|---|---|
+| profiel ongewijzigd (pixel_tablet 1280x800, 213 dpi) | OOM-kill bij het afspelen |
+| `-memory 1536` | OOM-kill |
+| zonder hostdecoder (`-feature -HardwareDecoder`) | OOM-kill |
+| `-gpu guest` | OOM-kill |
+| `MALLOC_ARENA_MAX=2` | OOM-kill |
+| 1024x600 op 160 dpi (nog sw600dp) | OOM-kill |
+| 1024x600 op 160 dpi en `-memory 1536` | OOM-kill |
+| `hw.ramSize=1536M` in config.ini en `-memory 1536` | OOM-kill |
+| profiel ongewijzigd, met procesmeting | OOM-kill |
+| eindrun, profiel ongewijzigd | geen OOM-kill (max. anon 3,86 GB); segfault van de emulator op de seriepagina |
+| ter vergelijking: telefoon, profiel ongewijzigd | Sim-geslaagd; max. anon 4,15 GB (net onder 4 GiB = 4,29 GB) |
+
+Gemeten oorzaak (smaps van qemu per 15 s): qemu houdt een anonieme mapping van 2560 MiB (het gastgeheugen) en ~1,4
+GiB heap over 250–297 threads vast. Het anon-geheugen loopt van ~2,7 GiB na het opstarten via ~3,6 GiB na het
+inloggen naar ~4,0 GiB bij het afspelen; daarna volgt de OOM-kill (`Killed` in de emulatorlog). De emulator zet
+`hw.ramSize` voor dit systeemimage zelf op 2560 (`hardware-qemu.ini`, ook voor de telefoon); `-memory` en
+`hw.ramSize` in config.ini veranderen dat niet. Binnen 4 GiB blijft er voor de tablet dus geen ruimte, en de
+telefoon zit er net onder. De gastlog (logcat) is niet te meten: qemu is dood voordat het harnas opruimt. De
+profielvarianten losten niets op en zijn niet vastgelegd; het tabletprofiel is ongewijzigd.
+
+**Uitkomst:** de tablet blijft Sim-mislukt binnen 4 GiB. De eerdere runs met 5 GiB (§2) zijn een afwijking van de
+4 GiB-regel van B03 §10.14 en geen bewijs. Dit is de stopregel van S-P40-70 ("de tablet werkt alleen met meer dan
+4 GiB"): een besluit is nodig (bijvoorbeeld een ander systeemimage voor de tablet, of een hogere grens alleen voor
+de tablet).
+
+### 10.3 Hervatproef na S-P40-72 (n = 5 per server)
+
+`client_compat.py hervatproef --image jelly-leon:lokaal-86c608a65 --soort tv --bediend officieel -n 5`
+(`test-evidence/p4-0-s-p40-70-hervatproef-tv-officieel.json`): **Jelly Leon 5/5, stock 5/5**, documentbreed
+Sim-geslaagd. Geschat startpunt 299,99 s (één keer 298,98 s op stock, binnen de marge), geen OOM-kill (max. anon
+3,44 GB), netwerkafscherming aangetoond op beide servers. De uitzondering voor de officiële tv-app in ADR-0011
+besluit 13 staat nog open bij de planeigenaar; deze proef verandert dat niet.
+
+### 10.4 JLT-60, clientdeel, op de nieuwe image
+
+De image is veranderd sinds §2b (12.4.0-jl.0 op jelly-leon `e294f84` → 12.4.0-jl.2 op `86c608a6518a`), dus herhaald:
+`client_compat.py android --migratie-van docker.io/jellyfin/jellyfin:10.11.11@sha256:aefb67e6… --image
+jelly-leon:lokaal-86c608a65 --soorten telefoon,tv --vergelijk-soorten "" --alleen-4gib`
+(`test-evidence/p4-0-s-p40-70-android-na-upgrade.json`). Kijkgegevens gezaaid op 10.11.11 en na de migratie naar
+12.4.0 per veld vergeleken: **0 verschillen** op telefoon en tv. Daarna in de fork-app alle stappen geslaagd (inloggen,
+'verder kijken', hervatten op 300 s, Direct Play, transcode, ondertitels): telefoon en tv **Sim-geslaagd**, binnen
+4 GiB zonder OOM-kill (max. anon telefoon 4,13 GB, tv 3,43 GB).
+
+### 10.5 Open na deze ronde
+
+- JLT-70 (bouwpunten 4 en 5): de Android-proef als overgenomen gebruiker met het overdrachtsbestand van S-P40-32,
+  met de fork-app en de officiële app. Volgt als afzonderlijk tweede bouwdeel; de rij JLT-70 komt daarbij.
+- Tablet binnen 4 GiB: besluit nodig (§10.2).
+- Echte apparaten (D15) NIET GEVALIDEERD (hardware), Swiftfin NIET GEVALIDEERD (Mac/Xcode), echte NAS NIET
+  GEVALIDEERD (echte NAS).

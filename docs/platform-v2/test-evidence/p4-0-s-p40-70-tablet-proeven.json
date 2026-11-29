@@ -1,0 +1,239 @@
+{
+  "schema": "jelly-leon-clients/s-p40-70-tablet-proeven/1",
+  "doel": "S-P40-70 bouwpunt 1: oorzaak van de tablet-OOM binnen 4 GiB zoeken en het profiel binnen 4 GiB proberen",
+  "image": "jelly-leon:lokaal-86c608a65 (12.4.0-jl.2, jelly-leon 86c608a6518a5d8a731439b99ab96227fbba1b65)",
+  "geheugengrens": "4 GiB hard (--alleen-4gib, geheugen = swap); geen herhaling met 5 GiB",
+  "harnas": "tablet-1, tablet-5 en telefoon-vergelijking met hetzelfde emulatorcommando als de vastgelegde harnascode (met de diagnose); proeven 2-4 en 6-9 met tijdelijke profielvarianten in de eigen kloon die niet zijn vastgelegd omdat ze niets oplosten",
+  "proeven": [
+    {
+      "proef": "tablet-1-oud-profiel",
+      "emulator": "tablet",
+      "variant": "profiel ongewijzigd (pixel_tablet 1280x800, 213 dpi, -memory 2048, -gpu swiftshader_indirect)",
+      "begin": "2026-11-29T11:04:16Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4249374720,
+      "piek_bytes": 4295032832,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "direct_play",
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-2-gast1536",
+      "emulator": "tablet",
+      "variant": "-memory 1536 (rest ongewijzigd)",
+      "begin": "2026-11-29T11:10:06Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4256079872,
+      "piek_bytes": 4295880704,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-3-zonder-hostdecoder",
+      "emulator": "tablet",
+      "variant": "-feature -Vulkan,-HardwareDecoder (h264 in de gast in plaats van op de host)",
+      "begin": "2026-11-29T11:14:50Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4222353408,
+      "piek_bytes": 4296167424,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-4-gpu-guest",
+      "emulator": "tablet",
+      "variant": "-gpu guest (rendering in de gast)",
+      "begin": "2026-11-29T11:22:38Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4220698624,
+      "piek_bytes": 4297285632,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "direct_play",
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-5-sonde",
+      "emulator": "tablet",
+      "variant": "profiel ongewijzigd, met procesmeting (smaps) van qemu",
+      "begin": "2026-11-29T11:28:13Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4221579264,
+      "piek_bytes": 4296822784,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "direct_play",
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-6-arena2",
+      "emulator": "tablet",
+      "variant": "MALLOC_ARENA_MAX=2 voor het emulatorproces",
+      "begin": "2026-11-29T11:33:16Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4219473920,
+      "piek_bytes": 4295266304,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "direct_play",
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-7-1024x600",
+      "emulator": "tablet",
+      "variant": "scherm 1024x600 op 160 dpi (sw600dp, tabletindeling)",
+      "begin": "2026-11-29T11:38:18Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4169293824,
+      "piek_bytes": 4295495680,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-8-1024x600-gast1536",
+      "emulator": "tablet",
+      "variant": "scherm 1024x600 op 160 dpi en -memory 1536",
+      "begin": "2026-11-29T11:42:40Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4258770944,
+      "piek_bytes": 4296044544,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "tablet-9-ramsize1536",
+      "emulator": "tablet",
+      "variant": "hw.ramSize=1536M in config.ini en -memory 1536",
+      "begin": "2026-11-29T11:47:00Z",
+      "oom_kill": 1,
+      "max_anon_bytes": 4210036736,
+      "piek_bytes": 4297109504,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "direct_play",
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern",
+        "geheugen"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Killed"
+      ]
+    },
+    {
+      "proef": "telefoon-vergelijking",
+      "emulator": "telefoon",
+      "variant": "telefoon (pixel_6 720x1600, 280 dpi) als vergelijking, profiel ongewijzigd",
+      "begin": "2026-11-29T11:19:21Z",
+      "oom_kill": 0,
+      "max_anon_bytes": 4153868288,
+      "piek_bytes": 4295626752,
+      "validatie": "Sim-geslaagd",
+      "mislukte_stappen": [],
+      "fout": null,
+      "emu_log_slot": []
+    },
+    {
+      "proef": "p4-0-s-p40-70-tablet-4gib",
+      "emulator": "tablet",
+      "variant": "eindrun met de vastgelegde harnascode (profiel ongewijzigd)",
+      "begin": "2026-11-29T11:55:33Z",
+      "oom_kill": 0,
+      "max_anon_bytes": 3862470656,
+      "piek_bytes": 4295213056,
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+        "bladeren",
+        "hervatten",
+        "hervatpunt_bewaard",
+        "direct_play",
+        "transcode",
+        "ondertitel_voorkeur",
+        "ondertitel_extern"
+      ],
+      "fout": "RuntimeError: geen bestuurbare sessie van de app meer op de server",
+      "emu_log_slot": [
+        "Segmentation fault (core dumped)"
+      ]
+    }
+  ],
+  "metingen_sonde": {
+    "bron": "/proc/<pid>/smaps en status van qemu-system-x86_64 per 15 s (proef 5-9)",
+    "gastgeheugen_mib": 2560,
+    "qemu_heap_mib_ongeveer": 1400,
+    "threads": "250-297",
+    "hw_ramsize_effectief": "2560 in hardware-qemu.ini van tablet en telefoon, ook met -memory 1536 of hw.ramSize=1536M in config.ini",
+    "verloop": "anon ~2,7 GiB na het opstarten, ~3,6 GiB na het inloggen, ~4,0 GiB bij het afspelen; daarna OOM-kill (memory.events oom_kill=1) en 'Killed' in de emulatorlog"
+  },
+  "conclusie": "Binnen 4 GiB niet stabiel: in 9 van 9 diagnoseproeven een OOM-kill van qemu tijdens het afspelen; in de eindrun met de vastgelegde code geen OOM-kill (max. anon 3,86 GB) maar een segfault van de emulator op de seriepagina (zelfde symptoom als de eerdere sessieverliezen). De emulator legt voor dit systeemimage zelf 2560 MiB gastgeheugen vast (hardware-qemu.ini); met ~1,4 GiB qemu-heap blijft er onder 4 GiB geen ruimte. De telefoon blijft er met 4,15 GB anon net onder. Oorzaak in de gast (logcat) niet meetbaar: qemu is dood vóór het opruimen. Tablet blijft Sim-mislukt; 5 GiB is een afwijking van de 4 GiB-regel (stopregel van S-P40-70: besluit nodig)."
+}
