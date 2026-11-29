@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any
 
 from . import android, apk, bewijs
+from .emulator import AVDS, VRIJ_EXTRA_GIB
 from .scenario import GESLAAGD
 from .server import CORPUS, FILMS, SERIES, STOCK_12_4, WERK, TestServer, docker, run_wachtwoorden
 
@@ -90,7 +91,7 @@ def een_android_run(
     soort: str,
     apks: dict[str, Any],
     uitmap: Path,
-    gib: int,
+    gib: float,
     migratie_van: str | None = None,
     bediend: str = "fork",
     meet_rol: bool = False,
@@ -218,7 +219,8 @@ def android_cmd(a: argparse.Namespace) -> int:
         "onder stack.lock en gradle.lock, één tegelijk; per client een verse wegwerpserver (voor het harnas alleen op "
         "127.0.0.1) met een eigen Docker-netwerk (--internal, bridge zonder IPv4-adres op de host) waaraan alleen de "
         "server en de emulator hangen; testwachtwoorden per server willekeurig",
-        "geheugengrens": "4 GiB hard (--alleen-4gib)" if a.alleen_4gib else "4 GiB; na een OOM-kill één keer 5 GiB",
+        "geheugengrens": ("4 GiB hard (--alleen-4gib)" if a.alleen_4gib else "4 GiB; na een OOM-kill één keer 5 GiB")
+        + "; tablet: 5,5 GiB (besluit regisseur 2026-11-29) en alleen met 3 GiB extra vrij vóór de start",
         "resultaten": {},
         "niet_hier": bewijs.NIET_HIER,
     }
@@ -227,7 +229,8 @@ def android_cmd(a: argparse.Namespace) -> int:
             # Eerst binnen de plan-limiet van 4 GiB; bij een OOM-kill één keer opnieuw met 5 GiB (afwijking van het
             # plan, beide pogingen in het bewijs — zelfde beleid als jelly-leon B03-016). --alleen-4gib: harde grens.
             pogingen = []
-            for gib in (4,) if a.alleen_4gib else (4, 5):
+            eigen = AVDS[soort].get("geheugen_gib")  # tablet: besluit regisseur 2026-11-29, zie emulator.AVDS
+            for gib in (eigen,) if eigen else (4,) if a.alleen_4gib else (4, 5):
                 r = een_android_run(label, image, soort, apks, uitmap, gib, a.migratie_van, a.bediend,
                                     meet_rol=a.rolproef and soort == "telefoon")
                 pogingen.append(r)
@@ -239,6 +242,11 @@ def android_cmd(a: argparse.Namespace) -> int:
                     "binnen 4 GiB een OOM-kill van de emulator; herhaald met 5 GiB (afwijking van B03 §10.14)"
                 )
                 r["eerdere_poging_4gib"] = {k: pogingen[0].get(k) for k in ("oordeel", "geheugen", "fout")}
+            if eigen:
+                r["geheugen_afwijking"] = (
+                    f"{soort}: grens {eigen} GiB in plaats van 4 GiB (besluit regisseur 2026-11-29: het image "
+                    f"verhoogt hw.ramSize zelf naar 2560 MiB); start alleen met {eigen + VRIJ_EXTRA_GIB} GiB vrij"
+                )
             document["resultaten"].setdefault(label, {})[soort] = r
             log(
                 f"== {label} / {soort}: {r.get('oordeel', {}).get('validatie')} "

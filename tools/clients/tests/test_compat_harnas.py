@@ -1280,6 +1280,7 @@ def test_android_cmd_herhaalt_alleen_na_een_oom_kill_met_5_gib_en_bewaart_beide(
                 "stappen": {"hervatten": {"uitkomst": "geslaagd" if ok else "mislukt"}}}
 
     geschreven = {}
+    monkeypatch.delitem(cli.AVDS["tablet"], "geheugen_gib")  # het herhaalbeleid geldt voor profielen zonder eigen grens
     monkeypatch.setattr(cli.apk, "bereid_voor", lambda *a, **k: {})
     monkeypatch.setattr(cli, "een_android_run", nep_run)
     monkeypatch.setattr(cli, "image_herkomst", lambda img: {"image": img})
@@ -1404,14 +1405,61 @@ def test_android_cmd_met_alleen_4gib_herhaalt_niet_met_5_gib(monkeypatch, tmp_pa
     monkeypatch.setattr(cli, "corpus_herkomst", lambda: [])
     monkeypatch.setattr(cli.bewijs, "comprimeer_schermafdrukken", lambda m: [])
     monkeypatch.setattr(cli.bewijs, "schrijf", lambda pad, doc, geheimen=None: geschreven.update(doc))
-    a = SimpleNamespace(soorten="tablet", vergelijk_soorten="", uit=tmp_path / "b.json", image="jl",
+    a = SimpleNamespace(soorten="telefoon", vergelijk_soorten="", uit=tmp_path / "b.json", image="jl",
                         stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False, rolproef=False,
                         alleen_4gib=True)
     assert cli.android_cmd(a) == 0
-    assert aanroepen == [("jelly-leon", "tablet", 4)]
-    tablet = geschreven["resultaten"]["jelly-leon"]["tablet"]
+    assert aanroepen == [("jelly-leon", "telefoon", 4)]
+    tablet = geschreven["resultaten"]["jelly-leon"]["telefoon"]
     assert "geheugen_afwijking" not in tablet and "eerdere_poging_4gib" not in tablet
     assert geschreven["validatie"] == "Sim-mislukt" and geschreven["geheugengrens"].startswith("4 GiB hard")
+
+
+def test_tablet_draait_met_eigen_grens_van_5_5_gib_en_legt_de_afwijking_vast(monkeypatch, tmp_path):
+    """Besluit regisseur 2026-11-29: het image verhoogt hw.ramSize van de tablet zelf naar 2560 MiB; alleen de tablet
+    krijgt 5,5 GiB, één poging (geen 4/5-herhaling), en de afwijking staat in het bewijs."""
+    aanroepen, geschreven = [], {}
+
+    def nep_run(label, image, soort, apks, uitmap, gib, migratie_van=None, bediend="fork", meet_rol=False):
+        aanroepen.append((soort, gib))
+        return {"oordeel": {"validatie": "Sim-geslaagd", "mislukte_stappen": []}, "geheugen": {"oom_kill": 0},
+                "stappen": {}}
+
+    monkeypatch.setattr(cli.apk, "bereid_voor", lambda *a, **k: {})
+    monkeypatch.setattr(cli, "een_android_run", nep_run)
+    monkeypatch.setattr(cli, "image_herkomst", lambda img: {"image": img})
+    monkeypatch.setattr(cli, "corpus_herkomst", lambda: [])
+    monkeypatch.setattr(cli.bewijs, "comprimeer_schermafdrukken", lambda m: [])
+    monkeypatch.setattr(cli.bewijs, "schrijf", lambda pad, doc, geheimen=None: geschreven.update(doc))
+    a = SimpleNamespace(soorten="telefoon,tablet", vergelijk_soorten="", uit=tmp_path / "b.json", image="jl",
+                        stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False, rolproef=False,
+                        alleen_4gib=True)
+    assert cli.android_cmd(a) == 0
+    assert aanroepen == [("telefoon", 4), ("tablet", 5.5)]
+    res = geschreven["resultaten"]["jelly-leon"]
+    assert "5.5 GiB" in res["tablet"]["geheugen_afwijking"] and "8.5 GiB vrij" in res["tablet"]["geheugen_afwijking"]
+    assert "geheugen_afwijking" not in res["telefoon"]
+
+
+@pytest.mark.parametrize(("beschikbaar_kib", "start"), [(9 * 1024**2, True), (8 * 1024**2, False)])
+def test_emulator_met_eigen_grens_start_alleen_met_genoeg_vrij_geheugen(monkeypatch, tmp_path, beschikbaar_kib, start):
+    meminfo = tmp_path / "meminfo"
+    meminfo.write_text(f"MemTotal: 15000000 kB\nMemAvailable: {beschikbaar_kib} kB\n")
+    if start:
+        emulator.eis_vrij_geheugen(8.5, meminfo)
+    else:
+        with pytest.raises(RuntimeError, match="te weinig vrij geheugen"):
+            emulator.eis_vrij_geheugen(8.5, meminfo)
+    gezien = []
+    monkeypatch.setattr(emulator, "eis_vrij_geheugen", lambda gib: gezien.append(gib) or (_ for _ in ()).throw(
+        RuntimeError("stop")))
+    for soort in ("tablet", "telefoon"):
+        emu = emulator.Emulator(soort, tmp_path, avd_map=tmp_path, geheugen_gib=emulator.AVDS[soort].get(
+            "geheugen_gib", 4), netwerk=SimpleNamespace(ruim_verweesd=False))
+        monkeypatch.setattr(emulator, "maak_avd", lambda *a: (_ for _ in ()).throw(RuntimeError("avd")))
+        with pytest.raises(RuntimeError):
+            emu.start()
+    assert gezien == [8.5]  # alleen de tablet controleert vooraf; de telefoon (4 GiB) niet
 
 
 def test_cli_kent_alleen_4gib(monkeypatch):

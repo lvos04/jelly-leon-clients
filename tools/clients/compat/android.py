@@ -279,7 +279,7 @@ def run(
     apks: dict[str, Any],
     uitmap: Path,
     label: str,
-    geheugen_gib: int = 4,
+    geheugen_gib: float = 4,
     extra_stappen: dict[str, dict[str, Any]] | None = None,
     bediend: str = "fork",
     meet_rol: bool = False,

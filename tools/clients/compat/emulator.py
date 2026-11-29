@@ -48,14 +48,16 @@ AVDS: dict[str, dict[str, Any]] = {
         "app": "android",
         "config": {"hw.lcd.width": "720", "hw.lcd.height": "1600", "hw.lcd.density": "280"},
     },
-    # S-P40-70 (gemeten, BOUWVERIFICATIE_P4-0 §10): de emulator zet hw.ramSize voor dit image zelf op 2560 MiB
-    # (``-memory`` en hw.ramSize in config.ini veranderen dat niet); met ~1,4 GiB qemu-heap ligt de telefoon net onder
-    # de 4 GiB, de tablet erboven (OOM-kill bij het afspelen). Kleiner scherm, -gpu guest of zonder hostdecoder: idem.
+    # S-P40-70 (gemeten, BOUWVERIFICATIE_P4-0 §10): de emulator verhoogt hw.ramSize voor de tablet zelf naar 2560 MiB
+    # ("Increasing RAM size to 2560MB", ook met hw.ramSize=1536/2048 in config.ini, -memory 1536 of 160 dpi); met
+    # ~1,4 GiB qemu-heap valt de tablet bij het afspelen boven 4 GiB (OOM-kill). Besluit regisseur 2026-11-29: alleen
+    # voor de tablet een grens van 5,5 GiB, en alleen met minstens VRIJ_EXTRA_GIB extra vrij geheugen vóór de start.
     "tablet": {
         "image": "system-images;android-35;google_apis;x86_64",
         "apparaat": "pixel_tablet",
         "app": "android",
         "config": {"hw.lcd.width": "1280", "hw.lcd.height": "800", "hw.lcd.density": "213"},
+        "geheugen_gib": 5.5,
     },
     "tv": {"image": "system-images;android-34;android-tv;x86", "apparaat": "tv_720p", "app": "androidtv", "config": {}},
     "tv36": {
@@ -69,6 +71,7 @@ BOUNDS_RE = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
 # Gastregels die iets zeggen over geheugendruk of een afgebroken app (S-P40-70: oorzaak van de tablet-OOM zoeken).
 GAST_RE = re.compile(r"lowmemorykiller|lmkd|am_kill|am_low_memory|Out of memory|Killing \d+|ANR in|FATAL EXCEPTION")
 STAT_VELDEN = ("anon", "file", "shmem", "kernel")
+VRIJ_EXTRA_GIB = 3  # bij een profiel met eigen geheugengrens: zoveel bovenop die grens moet vóór de start vrij zijn
 
 
 @dataclass(frozen=True)
@@ -135,6 +138,14 @@ def kvm_groep() -> int:
     return os.stat("/dev/kvm").st_gid
 
 
+def eis_vrij_geheugen(gib: float, meminfo: Path = Path("/proc/meminfo")) -> None:
+    """Fail-closed: start niet als de host minder dan ``gib`` GiB beschikbaar heeft (MemAvailable)."""
+    regels = dict(r.split(":", 1) for r in meminfo.read_text().splitlines() if ":" in r)
+    vrij = int(regels["MemAvailable"].split()[0]) * 1024
+    if vrij < gib * 1024**3:
+        raise RuntimeError(f"te weinig vrij geheugen: {vrij / 1024**3:.1f} GiB beschikbaar, {gib} GiB vereist")
+
+
 def maak_avd(soort: str, avd_map: Path) -> str:
     """Maakt het AVD op de host (avdmanager heeft Java nodig, de container niet) in een eigen map buiten de repo."""
     a = AVDS[soort]
@@ -173,7 +184,7 @@ class Emulator:
         soort: str,
         apk_map: Path,
         avd_map: Path = WERK / "avd",
-        geheugen_gib: int = 4,
+        geheugen_gib: float = 4,
         netwerk: nw.Testnetwerk | None = None,
     ) -> None:
         self.soort = soort
@@ -203,6 +214,8 @@ class Emulator:
     def start(self) -> float:
         if self.netwerk is None:  # fail-closed: zonder eigen testnetwerk nooit starten (ook niet op het hostnetwerk)
             raise RuntimeError("geen testnetwerk: de emulator start alleen op het afgeschermde netwerk van de server")
+        if "geheugen_gib" in AVDS[self.soort]:
+            eis_vrij_geheugen(self.geheugen_gib + VRIJ_EXTRA_GIB)
         self.avd = maak_avd(self.soort, self.avd_map)
         if self.netwerk.ruim_verweesd:
             nw.ruim_verweesde_containers(CONTAINER_LABEL)  # alleen van een aantoonbaar beëindigd harnasproces
@@ -265,7 +278,8 @@ class Emulator:
                 "sh",
                 "-c",
                 f"{SDK}/emulator/emulator -avd {self.avd} -no-window -no-audio -no-boot-anim -no-snapshot "
-                "-wipe-data -gpu swiftshader_indirect -feature -Vulkan -memory 2048 -cores 4 -accel on "
+                f"-wipe-data -gpu {AVDS[self.soort].get('gpu', 'swiftshader_indirect')} -feature -Vulkan -memory 2048 "
+                "-cores 4 -accel on "
                 "-no-metrics > /tmp/emu.log 2>&1",
             ],
             check=True,
@@ -312,7 +326,7 @@ class Emulator:
 
     def geheugen(self) -> dict[str, Any]:
         basis = self._cgroup()
-        uit: dict[str, Any] = {"limiet_bytes": self.geheugen_gib * 1024**3}
+        uit: dict[str, Any] = {"limiet_bytes": int(self.geheugen_gib * 1024**3)}
         try:
             uit["piek_bytes"] = int((basis / "memory.peak").read_text().strip())
             events = dict(r.split() for r in (basis / "memory.events").read_text().splitlines())
