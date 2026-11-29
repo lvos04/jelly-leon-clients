@@ -292,6 +292,43 @@ def android_cmd(a: argparse.Namespace) -> int:
     return 0
 
 
+def overname_cmd(a: argparse.Namespace) -> int:
+    """JLT-70, emulatordeel: beide telefoon-apps (fork en officieel), elk op een verse werkkopie van de overdracht."""
+    from . import overname
+
+    try:
+        overdracht = overname.lees_overdracht(a.overname_overdracht, a.image, REPO)
+    except (OSError, ValueError) as fout:
+        print(f"overdracht geweigerd: {fout}", file=sys.stderr)
+        return 2
+    geheimen = [g["wachtwoord"] for g in overdracht["gebruikers"]]
+    apks = apk.bereid_voor(REPO, WERK / "apk", APK_CACHE)
+    document: dict[str, Any] = {
+        "schema": "jelly-leon-clients/p4-0-jlt70-overname/1",
+        "begin": bewijs.nu(),
+        "doel": "JLT-70 emulatordeel: een overgenomen gebruiker hervat in de telefoon-app op het punt uit de overname",
+        "server": image_herkomst(a.image),
+        "overdracht": {"schema": overname.SCHEMA, "gebruikers": [g["naam"] for g in overdracht["gebruikers"]]},
+        "marge_s": 10.0,
+        "resultaten": {},
+        "niet_hier": bewijs.NIET_HIER,
+    }
+    for bediend in ("fork", "officieel"):
+        with stack_slot(), bewijs.slot("gradle.lock", log):
+            r = overname.run(a.image, overdracht, apks, bediend)
+        document["resultaten"][bediend] = r
+        log(f"overname {bediend}: {r['oordeel']['validatie']} {r['oordeel']['mislukte_stappen']}")
+    document["eind"] = bewijs.nu()
+    document["validatie"] = (
+        "Sim-geslaagd"
+        if all(r["oordeel"]["validatie"] == "Sim-geslaagd" for r in document["resultaten"].values())
+        else "Sim-mislukt"
+    )
+    bewijs.schrijf(a.uit, document, geheimen=run_wachtwoorden() + geheimen)
+    log(f"bewijs geschreven: {a.uit} — {document['validatie']}")
+    return 0
+
+
 def hervatproef_cmd(a: argparse.Namespace) -> int:
     from . import hervatproef
 
@@ -406,6 +443,14 @@ def main(argv: list[str] | None = None) -> int:
         help="eerst de kijkgeschiedenis op deze oude server (bv. stock 10.11.11 op digest) zaaien en dezelfde "
         "datamap met de nieuwe image migreren (JLT-60, clientdeel)",
     )
+    pa.add_argument(
+        "--overname-overdracht",
+        type=Path,
+        metavar="CLIENTPROEF_JSON",
+        help="JLT-70: start de testserver op een werkkopie van de overgedragen datamap (clientproef.json van "
+        "proefrun.py --clientproef) en laat een overgenomen gebruiker in de telefoon hervatten, met de fork- en de "
+        "officiële app; --soorten, --vergelijk-soorten en --bediend gelden dan niet",
+    )
     pd = sub.add_parser("desktop", help="jellyfin-desktop 2.0.0 onder Xvfb tegen de jelly-leon-image")
     pd.add_argument("--image", required=True)
     pd.add_argument("--stock-image", default=STOCK_12_4)
@@ -449,6 +494,7 @@ def main(argv: list[str] | None = None) -> int:
         a.vergelijk_soorten = standaard if a.vergelijk_soorten is None else a.vergelijk_soorten
         if a.uit is None:
             naam = f"f5-s2-g-telefoon-{a.bediend}" if a.rolproef else "p4-0-jc3-android-emulator"
+            naam = "p4-0-s-p40-70-jlt70-overname" if a.overname_overdracht else naam
             a.uit = REPO / "docs/platform-v2/test-evidence" / f"{naam}.json"
         if a.rolproef and "telefoon" not in (a.soorten + "," + a.vergelijk_soorten).split(","):
             p.error("--rolproef vraagt een telefoonrun")
@@ -457,7 +503,7 @@ def main(argv: list[str] | None = None) -> int:
             return 2
     a.uit = a.uit.resolve()
     if a.opdracht == "android":
-        return android_cmd(a)
+        return overname_cmd(a) if a.overname_overdracht else android_cmd(a)
     if a.opdracht == "swiftfin":
         return swiftfin_cmd(a)
     if a.opdracht == "hervatproef":

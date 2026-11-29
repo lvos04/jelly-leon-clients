@@ -1307,10 +1307,10 @@ def test_emulator_alleen_binnen_gradle_lock(monkeypatch, tmp_path):
     gedeeld; dat is veilig omdat een emulator alleen binnen gradle.lock draait (machinebreed één tegelijk).
     De tv-segmentproef gebruikt een eigen AVD-map en houdt hetzelfde slot vast (test_compat_segmentproef)."""
     makers = {b.name for b in COMPAT.glob("*.py") if "Emulator(" in b.read_text(encoding="utf-8")}
-    assert makers == {"android.py", "hervatproef.py", "segmentproef.py"}
+    assert makers == {"android.py", "hervatproef.py", "overname.py", "segmentproef.py"}
     for bron in COMPAT.glob("*.py"):
         tekst = bron.read_text(encoding="utf-8")
-        for aanroep in ("android.run(", "hervatproef.herhaal("):
+        for aanroep in ("android.run(", "hervatproef.herhaal(", "overname.run("):
             assert aanroep not in tekst or bron.name == "cli.py", (bron.name, aanroep)
     actief: list[str] = []
 
@@ -1584,6 +1584,26 @@ def test_inloggen_met_een_verkeerd_wachtwoord_eindigt_als_niet_ingelogd():
     assert "startscherm niet bereikt" in uit["reden"]
     goed = android.inloggen_telefoon(_WebLoginEmu(juist="HetJuisteWachtwoord1"), "p", "u", "HetJuisteWachtwoord1")
     assert goed["uitkomst"] == sc.GESLAAGD  # tegenproef: dezelfde route slaagt met het juiste wachtwoord
+
+
+def test_inloggen_gaat_voorbij_de_gebruikerskeuze_van_een_overgenomen_server():
+    """JLT-70 (gemeten): na een overname toont de web-client gebruikerstegels en 'Manual Login' in plaats van velden."""
+
+    class Keuze(_WebLoginEmu):
+        handmatig = False
+
+        def dump(self):
+            if self.handmatig:
+                return super().dump()
+            return [emulator.Knoop("Manual Login", "", "android.widget.Button", "", (0, 0, 9, 9), False, True)]
+
+        def tik(self, k, wacht=1.0):
+            self.handmatig = self.handmatig or k.tekst == "Manual Login"
+
+    emu = Keuze(juist="HetJuisteWachtwoord1")
+    uit = android.inloggen_telefoon(emu, "p", "u", "HetJuisteWachtwoord1", gebruiker="Gast")
+    assert uit["uitkomst"] == sc.GESLAAGD and "gebruikerskeuze: Manual Login" in uit["stappen"]
+    assert emu.getypt[-2:] == ["Gast", "HetJuisteWachtwoord1"]
 
 
 def test_run_met_een_verkeerd_wachtwoord_faalt_zonder_afspeelpoging(monkeypatch, tmp_path):

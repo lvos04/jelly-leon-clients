@@ -49,16 +49,17 @@ def log(tekst: str) -> None:
 class Volger:
     """Peilt ``GET /Sessions`` voor de sessies van de kijker met de clientnaam van deze app."""
 
-    def __init__(self, jf: Jellyfin, client: str) -> None:
+    def __init__(self, jf: Jellyfin, client: str, gebruiker: str = KIJKER) -> None:
         self.jf = jf
         self.client = client.lower()
+        self.gebruiker = gebruiker
         self.gezien_ids: set[str] = set()
 
     def sessies(self) -> list[dict[str, Any]]:
         return [
             s
             for s in self.jf.sessies()
-            if s.get("UserName") == KIJKER and (s.get("Client") or "").lower() == self.client
+            if s.get("UserName") == self.gebruiker and (s.get("Client") or "").lower() == self.client
         ]
 
     def id(self) -> str:
@@ -145,7 +146,7 @@ def stap_uit(ok: bool, **gegevens: Any) -> dict[str, Any]:
 # --- inloggen -----------------------------------------------------------------------------------------------------
 
 
-def inloggen_telefoon(emu: Emulator, pakket: str, url: str, wachtwoord: str) -> dict[str, Any]:
+def inloggen_telefoon(emu: Emulator, pakket: str, url: str, wachtwoord: str, gebruiker: str = KIJKER) -> dict[str, Any]:
     emu.sh(f"monkey -p {pakket} -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1")
     stappen = []
     for _ in range(2):  # meldingentoestemming (API 33+) wegklikken als die verschijnt
@@ -162,14 +163,21 @@ def inloggen_telefoon(emu: Emulator, pakket: str, url: str, wachtwoord: str) -> 
     stappen.append("serveradres ingevuld (Connect to Server)")
     velden: list[Knoop] = []
     for _ in range(45):  # de webweergave laadt de web-client van de server (jelly-leon-web)
-        velden = [k for k in emu.dump() if "EditText" in k.klasse]
+        knopen = emu.dump()
+        velden = [k for k in knopen if "EditText" in k.klasse]
         if len(velden) >= 2:
             break
+        # Zichtbare gebruikers (zoals na een overname): eerst de gebruikerskeuze voorbij, zoals een gebruiker.
+        handmatig = zoek(knopen, r"^Manual Login$")
+        if handmatig:
+            emu.tik(handmatig)
+            if "gebruikerskeuze: Manual Login" not in stappen:
+                stappen.append("gebruikerskeuze: Manual Login")
         time.sleep(2)
     if len(velden) < 2:
         return stap_uit(False, reden=f"geen inlogvelden in de webweergave; scherm: {emu.teksten()}", stappen=stappen)
     emu.tik(velden[0])
-    emu.typ(KIJKER)
+    emu.typ(gebruiker)
     # Met Tab naar het wachtwoordveld: na het typen schuift het toetsenbord de pagina op
     # (oude coördinaten kloppen dan niet meer).
     emu.toets("KEYCODE_TAB")

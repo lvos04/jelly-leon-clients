@@ -488,10 +488,58 @@ jelly-leon:lokaal-86c608a65 --soorten telefoon,tv --vergelijk-soorten "" --allee
 'verder kijken', hervatten op 300 s, Direct Play, transcode, ondertitels): telefoon en tv **Sim-geslaagd**, binnen
 4 GiB zonder OOM-kill (max. anon telefoon 4,13 GB, tv 3,43 GB).
 
-### 10.5 Open na deze ronde
+### 10.5 Tablet met de eigen grens van 5,5 GiB (besluit regisseur 2026-11-29)
 
-- JLT-70 (bouwpunten 4 en 5): de Android-proef als overgenomen gebruiker met het overdrachtsbestand van S-P40-32,
-  met de fork-app en de officiële app. Volgt als afzonderlijk tweede bouwdeel; de rij JLT-70 komt daarbij.
-- Tablet binnen 4 GiB: besluit nodig (§10.2).
+Na §10.2 besloot de regisseur: alleen de tablet krijgt een grens van 5,5 GiB, en de run start alleen als er minstens
+8,5 GiB vrij is (`emulator.eis_vrij_geheugen`, fail-closed; de afwijking staat per run in `geheugen_afwijking`). In de
+eerste run met 5,5 GiB en `swiftshader_indirect` crashte de emulator met een segfault bij het bladeren (geen OOM-kill).
+Daarom rendert de tablet nu in de gast (`"gpu": "guest"` in `AVDS`; de andere profielen houden
+`swiftshader_indirect`, test `test_alleen_de_tablet_rendert_in_de_gast`).
+
+Reeks van 10 runs (`android --soorten tablet --vergelijk-soorten "" --alleen-4gib`, elk via `stackslot nice -n 10`;
+`test-evidence/p4-0-s-p40-70-tablet-5-5gib-reeks.json`):
+
+| Runs | Uitkomst |
+|---|---|
+| 1, 3, 5–10 | Sim-geslaagd, alle stappen; geen OOM-kill, max. anon 4,78–4,80 GB |
+| 2, 4 | Sim-mislukt: `Segmentation fault (core dumped)` van de emulator bij het bladeren naar de seriepagina; daarna geen sessie meer (max. anon 3,85 GB, geen OOM-kill) |
+
+**Uitkomst: 8 van 10, onder de drempel van 9: de tablet blijft Sim-mislukt.** De geheugengrens is niet meer de
+oorzaak. De gemeten oorzaak is een crash van de emulator zelf (qemu, emulator 37.2.13) op de seriepagina; die trad
+ook op met `swiftshader_indirect`, dus `-gpu guest` lost hem niet op. Een gastlog na de crash is er niet: qemu leeft
+dan niet meer, en alleen de staart van de emulatorlog staat in het bewijs.
+
+### 10.6 JLT-70, emulatordeel: hervatten na de overname
+
+`client_compat.py android --image jelly-leon:lokaal-86c608a65 --overname-overdracht <map>/clientproef.json`
+(`compat/overname.py`). Invoer is de privéoverdracht van S-P40-32 (`proefrun.py --modus synthetisch --clientproef` in
+jelly-leon `24cb7b85cc`, 59/59 controles; een wegwerp-Emby-testcontainer en een synthetische testbibliotheek).
+
+- Vóór de serverstart: schema `jelly-leon/clientproef/1` met precies de bekende velden, `verwacht_ticks` een positief
+  geheel getal, het JSON-bestand en de pakketmap alleen voor de eigenaar (0600/0700), `config/` en `media/` echte
+  mappen zonder koppelingen, het pakket buiten de repo, en de image in de overdracht gelijk aan `--image`. Anders
+  exitcode 2 en geen server.
+- Per app (fork en officieel) een verse werkkopie van `config/` op `/config`, `media/` alleen-lezen op `/data/media`
+  en een lege `/cache`; het pakket zelf wordt niet beschreven. Daarna eerst via de API: elke overgenomen gebruiker meldt
+  zich aan en zijn hervatpunt is exact `verwacht_ticks` (en niet gezien). Pas dan start de telefoon-emulator (4 GiB),
+  logt een gewone overgenomen gebruiker in met zijn wegwerpwachtwoord en hervat met de eigen knop van de app
+  (`beoordeel_hervatten`, ± 10 s zoals de hervatproef). De wachtwoorden gaan mee in de bewijscontrole.
+- Gemeten (`test-evidence/p4-0-s-p40-70-jlt70-overname.json`): API 5/5 exact. Gebruiker Anna, `Pioneer One S01E03`
+  (synthetisch testbestand met die naam), verwacht 28,38 s: **fork-app 28,37 s (−0,01 s), officiële app 27,53 s
+  (−0,85 s), beide Sim-geslaagd**; geen OOM-kill, netwerkafscherming aangetoond.
+- De eerste poging was Sim-mislukt: de overgenomen server toont gebruikerstegels en de app vond geen inlogvelden.
+  `inloggen_telefoon` tikt nu eerst op *Manual Login* (test
+  `test_inloggen_gaat_voorbij_de_gebruikerskeuze_van_een_overgenomen_server`); de poging staat onder `eerdere_poging`.
+- Negatieve tests (`tests/test_overname.py`): opgeslagen 0 of een hervatpunt dat 7 ticks afwijkt, ongeldige ticks
+  (0, negatief, bool, tekst, kommagetal), een verkeerd wachtwoord via de API en in de app, en een ongeldige
+  overdracht (image, schema, extra veld, rechten, koppeling, in de repo) laten de proef falen.
+- Het overdrachtspakket is na de run verwijderd; alleen meetuitkomsten zijn bewaard.
+- Bij het maken van het pakket startte de Jelly Leon-container eerst niet (geen antwoord binnen 300 s). Met
+  `umask 022` lukte het wel: de nieuwe image weigert een `/config` die voor de groep schrijfbaar is (zelfde oorzaak als in
+  `server.py`). Dit is een vervolgpunt voor de proefrun in jelly-leon.
+
+### 10.7 Open na deze ronde
+
+- Tablet: niet stabiel, ook niet met 5,5 GiB (§10.5); de segfault van de emulator op de seriepagina is open.
 - Echte apparaten (D15) NIET GEVALIDEERD (hardware), Swiftfin NIET GEVALIDEERD (Mac/Xcode), echte NAS NIET
   GEVALIDEERD (echte NAS).

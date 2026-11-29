@@ -175,6 +175,10 @@ class TestServer:
             uit += ["-v", f"{pad}:{doel}:ro"]
         return uit
 
+    def vul_datamap(self) -> None:
+        """Inhoud van de lege datamap vóór de start (``overname.OvernameServer``: een werkkopie van een overdracht)."""
+        self.schrijf_logconfig()
+
     def schrijf_logconfig(self) -> None:
         if self.log_afspeelprofiel:
             # De /bin/sh-entrypoint kan omgevingsvariabelen met punten in de loggernaam wegfilteren.
@@ -195,7 +199,7 @@ class TestServer:
             shutil.rmtree(self.map, ignore_errors=True)
             for sub in ("config", "cache"):
                 (self.map / sub).mkdir(parents=True, exist_ok=True)
-            self.schrijf_logconfig()
+            self.vul_datamap()
             # Vaste modus, los van de umask: nieuwere Jelly Leon-images weigeren een voor de groep schrijfbare /config.
             for pad in (self.map, *self.map.rglob("*")):
                 pad.chmod(0o755 if pad.is_dir() else 0o644)

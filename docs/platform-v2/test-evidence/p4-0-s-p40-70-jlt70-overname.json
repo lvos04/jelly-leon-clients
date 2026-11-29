@@ -1,0 +1,520 @@
+{
+ "schema": "jelly-leon-clients/p4-0-jlt70-overname/1",
+ "begin": "2026-11-29T13:52:00Z",
+ "doel": "JLT-70 emulatordeel: een overgenomen gebruiker hervat in de telefoon-app op het punt uit de overname",
+ "server": {
+  "image": "jelly-leon:lokaal-86c608a65",
+  "image_id": "sha256:d618f0104978af8480c14adf62141f273a760b191a367a4aaa562f171395d8bc",
+  "version": "12.4.0-jl.2",
+  "revision": "86c608a6518a5d8a731439b99ab96227fbba1b65",
+  "web_revisie": "01863388fda759f4ff00212eca21f88a37dd31b6",
+  "name": "docker.io/jellyfin/jellyfin:12.4"
+ },
+ "overdracht": {
+  "schema": "jelly-leon/clientproef/1",
+  "gebruikers": [
+   "jlbeheer",
+   "Anna",
+   "Bram",
+   "Kim",
+   "Gast"
+  ],
+  "herkomst": {
+   "bron": "jelly-leon tools/emby-overname/e2e/proefrun.py --modus synthetisch --clientproef (S-P40-32), lokaal, wegwerp-Emby-testcontainer en synthetische testbibliotheek",
+   "jelly_leon_commit": "24cb7b85cc",
+   "proefrun": {
+    "controles": 59,
+    "geslaagd": 59,
+    "mislukt": 0
+   }
+  }
+ },
+ "marge_s": 10.0,
+ "resultaten": {
+  "fork": {
+   "bediend": "fork",
+   "client": "android 2.7.3-jl.1 (fork, org.jellyfin.mobile.jellyleon)",
+   "emulator": "telefoon",
+   "stappen": {
+    "server_hervatpunt": {
+     "uitkomst": "geslaagd",
+     "gebruikers": [
+      {
+       "naam": "jlbeheer",
+       "verwacht_ticks": 205230007,
+       "beheerder": true,
+       "user_id": "02636bdc326347cf8f33d52268ac0fcb",
+       "server_ticks": 205230007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Anna",
+       "verwacht_ticks": 283800007,
+       "beheerder": false,
+       "user_id": "718f2f66f91043a2b218e9fe37af22ea",
+       "server_ticks": 283800007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Bram",
+       "verwacht_ticks": 189000007,
+       "beheerder": false,
+       "user_id": "380d26a7e40c4201ae5cb6eac0ebdc8b",
+       "server_ticks": 189000007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Kim",
+       "verwacht_ticks": 90000007,
+       "beheerder": false,
+       "user_id": "8bd6e9ca8d7045fea6f35651caf3348b",
+       "server_ticks": 90000007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Gast",
+       "verwacht_ticks": 720368007,
+       "beheerder": false,
+       "user_id": "a29c4c999df4478384a9c33e67f0434e",
+       "server_ticks": 720368007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      }
+     ]
+    },
+    "naast_officieel": {
+     "uitkomst": "geslaagd",
+     "pakketten": [
+      "org.jellyfin.mobile",
+      "org.jellyfin.mobile.jellyleon"
+     ],
+     "installatie": {
+      "officieel": "Performing Streamed Install\nSuccess",
+      "fork": "Performing Streamed Install\nSuccess"
+     }
+    },
+    "inloggen": {
+     "uitkomst": "geslaagd",
+     "stappen": [
+      "serveradres ingevuld (Connect to Server)",
+      "gebruikerskeuze: Manual Login",
+      "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+     ],
+     "gebruiker": "Anna"
+    },
+    "hervatten": {
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 28.3800007,
+     "eerste_positie_s": 28.38,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 28.37,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.0,
+     "posities_s": [
+      28.38,
+      28.42,
+      29.42,
+      30.42,
+      31.42,
+      32.42,
+      33.42,
+      34.42
+     ],
+     "meldingen": [
+      [
+       0.01,
+       28.38,
+       "ac8a6cd9"
+      ],
+      [
+       1.02,
+       28.42,
+       "ac8a6cd9"
+      ],
+      [
+       2.03,
+       29.42,
+       "ac8a6cd9"
+      ],
+      [
+       3.04,
+       30.42,
+       "ac8a6cd9"
+      ],
+      [
+       4.04,
+       31.42,
+       "ac8a6cd9"
+      ],
+      [
+       5.06,
+       32.42,
+       "ac8a6cd9"
+      ],
+      [
+       6.07,
+       33.42,
+       "ac8a6cd9"
+      ],
+      [
+       7.08,
+       34.42,
+       "ac8a6cd9"
+      ]
+     ],
+     "eerst_een_melding_op_0": false,
+     "item": "Pioneer One S01E03",
+     "verwacht_ticks": 283800007
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 7 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "geheugen": {
+     "uitkomst": "geslaagd"
+    }
+   },
+   "server": {
+    "versie": "12.4.0",
+    "image_id": "sha256:d618f0104978af8480c14adf62141f273a760b191a367a4aaa562f171395d8bc"
+   },
+   "geheugen": {
+    "limiet_bytes": 4294967296,
+    "piek_bytes": 4295487488,
+    "oom": 0,
+    "oom_kill": 0,
+    "stat_max_bytes": {
+     "anon": 3925016576,
+     "file": 815284224,
+     "kernel": 36859904,
+     "shmem": 4096
+    }
+   },
+   "oordeel": {
+    "validatie": "Sim-geslaagd",
+    "mislukte_stappen": [],
+    "niet_aanwezig": []
+   }
+  },
+  "officieel": {
+   "bediend": "officieel",
+   "client": "android 2.7.3 (officieel, org.jellyfin.mobile)",
+   "emulator": "telefoon",
+   "stappen": {
+    "server_hervatpunt": {
+     "uitkomst": "geslaagd",
+     "gebruikers": [
+      {
+       "naam": "jlbeheer",
+       "verwacht_ticks": 205230007,
+       "beheerder": true,
+       "user_id": "02636bdc326347cf8f33d52268ac0fcb",
+       "server_ticks": 205230007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Anna",
+       "verwacht_ticks": 283800007,
+       "beheerder": false,
+       "user_id": "718f2f66f91043a2b218e9fe37af22ea",
+       "server_ticks": 283800007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Bram",
+       "verwacht_ticks": 189000007,
+       "beheerder": false,
+       "user_id": "380d26a7e40c4201ae5cb6eac0ebdc8b",
+       "server_ticks": 189000007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Kim",
+       "verwacht_ticks": 90000007,
+       "beheerder": false,
+       "user_id": "8bd6e9ca8d7045fea6f35651caf3348b",
+       "server_ticks": 90000007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      },
+      {
+       "naam": "Gast",
+       "verwacht_ticks": 720368007,
+       "beheerder": false,
+       "user_id": "a29c4c999df4478384a9c33e67f0434e",
+       "server_ticks": 720368007,
+       "gezien": false,
+       "uitkomst": "geslaagd"
+      }
+     ]
+    },
+    "naast_officieel": {
+     "uitkomst": "geslaagd",
+     "pakketten": [
+      "org.jellyfin.mobile",
+      "org.jellyfin.mobile.jellyleon"
+     ],
+     "installatie": {
+      "officieel": "Performing Streamed Install\nSuccess",
+      "fork": "Performing Streamed Install\nSuccess"
+     }
+    },
+    "inloggen": {
+     "uitkomst": "geslaagd",
+     "stappen": [
+      "serveradres ingevuld (Connect to Server)",
+      "gebruikerskeuze: Manual Login",
+      "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+     ],
+     "gebruiker": "Anna"
+    },
+    "hervatten": {
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 28.3800007,
+     "eerste_positie_s": 28.55,
+     "eerste_melding_na_s": 1.02,
+     "geschatte_startpositie_s": 27.53,
+     "afwijking_s": -0.85,
+     "opgelopen_s": 7.0,
+     "posities_s": [
+      28.55,
+      29.55,
+      30.55,
+      31.55,
+      32.55,
+      33.55,
+      34.55,
+      35.55
+     ],
+     "meldingen": [
+      [
+       0.01,
+       0.0,
+       "3b11dd68"
+      ],
+      [
+       1.02,
+       28.55,
+       "3b11dd68"
+      ],
+      [
+       2.03,
+       29.55,
+       "3b11dd68"
+      ],
+      [
+       3.04,
+       30.55,
+       "3b11dd68"
+      ],
+      [
+       4.05,
+       31.55,
+       "3b11dd68"
+      ],
+      [
+       5.06,
+       32.55,
+       "3b11dd68"
+      ],
+      [
+       6.07,
+       33.55,
+       "3b11dd68"
+      ],
+      [
+       7.08,
+       34.55,
+       "3b11dd68"
+      ],
+      [
+       8.09,
+       35.55,
+       "3b11dd68"
+      ]
+     ],
+     "eerst_een_melding_op_0": true,
+     "item": "Pioneer One S01E03",
+     "verwacht_ticks": 283800007
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 7 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "geheugen": {
+     "uitkomst": "geslaagd"
+    }
+   },
+   "server": {
+    "versie": "12.4.0",
+    "image_id": "sha256:d618f0104978af8480c14adf62141f273a760b191a367a4aaa562f171395d8bc"
+   },
+   "geheugen": {
+    "limiet_bytes": 4294967296,
+    "piek_bytes": 4295720960,
+    "oom": 0,
+    "oom_kill": 0,
+    "stat_max_bytes": {
+     "anon": 3918704640,
+     "file": 1141698560,
+     "kernel": 31948800,
+     "shmem": 4096
+    }
+   },
+   "oordeel": {
+    "validatie": "Sim-geslaagd",
+    "mislukte_stappen": [],
+    "niet_aanwezig": []
+   }
+  }
+ },
+ "niet_hier": [
+  {
+   "client": "Swiftfin 1.6.1 (iOS/tvOS), Safari, Apple TV",
+   "rol": "stock-native / fork-app",
+   "status": "NIET GEVALIDEERD (Mac/Xcode)",
+   "reden": "geen Mac/Xcode; statische herbeoordeling in ADR-0009"
+  },
+  {
+   "client": "echte telefoons, tablets, tv's, Chromecast, DLNA",
+   "rol": "alle",
+   "status": "NIET GEVALIDEERD (hardware)",
+   "reden": "geen echte apparaten; D15 onbekend (JLT-69)"
+  }
+ ],
+ "eind": "2026-11-29T13:55:15Z",
+ "validatie": "Sim-geslaagd",
+ "eerdere_poging": {
+  "validatie": "Sim-mislukt",
+  "oorzaak": "de overgenomen server toont gebruikerstegels; de app vond geen inlogvelden. Hersteld in inloggen_telefoon (eerst 'Manual Login').",
+  "inloggen": {
+   "fork": "geen inlogvelden in de webweergave; scherm: ['ca341872dc70', '#', 'Please sign in', 'Anna', 'Bram', 'Gast', 'Kim', 'Manual Login', 'Use Quick Connect', 'Forgot ",
+   "officieel": "geen inlogvelden in de webweergave; scherm: ['1052e95e0571', '#', 'Please sign in', 'Anna', 'Bram', 'Gast', 'Kim', 'Manual Login', 'Use Quick Connect', 'Forgot "
+  }
+ }
+}
