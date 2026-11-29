@@ -1462,6 +1462,13 @@ def test_emulator_met_eigen_grens_start_alleen_met_genoeg_vrij_geheugen(monkeypa
     assert gezien == [8.5]  # alleen de tablet controleert vooraf; de telefoon (4 GiB) niet
 
 
+def test_alleen_de_tablet_rendert_in_de_gast():
+    """t55-1: segfault van de emulator met swiftshader_indirect op de tablet (5,5 GiB, geen OOM)."""
+    assert {s: p.get("gpu", "swiftshader_indirect") for s, p in emulator.AVDS.items()} == {
+        "telefoon": "swiftshader_indirect", "tablet": "guest", "tv": "swiftshader_indirect",
+        "tv36": "swiftshader_indirect"}
+
+
 def test_cli_kent_alleen_4gib(monkeypatch):
     gezien = {}
     monkeypatch.setattr(cli.Path, "exists", lambda self: True)

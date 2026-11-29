@@ -52,12 +52,15 @@ AVDS: dict[str, dict[str, Any]] = {
     # ("Increasing RAM size to 2560MB", ook met hw.ramSize=1536/2048 in config.ini, -memory 1536 of 160 dpi); met
     # ~1,4 GiB qemu-heap valt de tablet bij het afspelen boven 4 GiB (OOM-kill). Besluit regisseur 2026-11-29: alleen
     # voor de tablet een grens van 5,5 GiB, en alleen met minstens VRIJ_EXTRA_GIB extra vrij geheugen vóór de start.
+    # Met swiftshader_indirect crashte de emulator bij 5,5 GiB met een segfault tijdens het bladeren (run t55-1, geen
+    # OOM); daarom rendert de tablet in de gast (besluit regisseur 2026-11-29).
     "tablet": {
         "image": "system-images;android-35;google_apis;x86_64",
         "apparaat": "pixel_tablet",
         "app": "android",
         "config": {"hw.lcd.width": "1280", "hw.lcd.height": "800", "hw.lcd.density": "213"},
         "geheugen_gib": 5.5,
+        "gpu": "guest",
     },
     "tv": {"image": "system-images;android-34;android-tv;x86", "apparaat": "tv_720p", "app": "androidtv", "config": {}},
     "tv36": {
