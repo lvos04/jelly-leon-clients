@@ -24,6 +24,7 @@ import re
 import secrets
 import shlex
 import subprocess
+import threading
 import time
 import xml.etree.ElementTree as ET  # noqa: S405 - uiautomator-dump uit de eigen wegwerpemulator
 from dataclasses import dataclass
@@ -47,6 +48,9 @@ AVDS: dict[str, dict[str, Any]] = {
         "app": "android",
         "config": {"hw.lcd.width": "720", "hw.lcd.height": "1600", "hw.lcd.density": "280"},
     },
+    # S-P40-70 (gemeten, BOUWVERIFICATIE_P4-0 §10): de emulator zet hw.ramSize voor dit image zelf op 2560 MiB
+    # (``-memory`` en hw.ramSize in config.ini veranderen dat niet); met ~1,4 GiB qemu-heap ligt de telefoon net onder
+    # de 4 GiB, de tablet erboven (OOM-kill bij het afspelen). Kleiner scherm, -gpu guest of zonder hostdecoder: idem.
     "tablet": {
         "image": "system-images;android-35;google_apis;x86_64",
         "apparaat": "pixel_tablet",
@@ -62,6 +66,9 @@ AVDS: dict[str, dict[str, Any]] = {
     },
 }
 BOUNDS_RE = re.compile(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]")
+# Gastregels die iets zeggen over geheugendruk of een afgebroken app (S-P40-70: oorzaak van de tablet-OOM zoeken).
+GAST_RE = re.compile(r"lowmemorykiller|lmkd|am_kill|am_low_memory|Out of memory|Killing \d+|ANR in|FATAL EXCEPTION")
+STAT_VELDEN = ("anon", "file", "shmem", "kernel")
 
 
 @dataclass(frozen=True)
@@ -178,6 +185,8 @@ class Emulator:
         self.cid = ""
         self.afscherming: dict[str, Any] = {}
         self.naam = f"{NAAM_VOORVOEGSEL}{secrets.token_hex(6)}"
+        self.stat_max: dict[str, int] = {}
+        self._klaar = threading.Event()
 
     def adb(self, *args: str, timeout: float = 120) -> subprocess.CompletedProcess[str]:
         return subprocess.run(
@@ -240,6 +249,7 @@ class Emulator:
             "infinity",
         ).stdout.strip()
         self.afscherming = nw.eis_afscherming(self.naam, self.netwerk)
+        threading.Thread(target=self._meet_stat, daemon=True).start()
         # Eerst de adb-server (maakt /tmp/.android/adbkey): de emulator zet die sleutel bij het starten in het image;
         # zonder dit blijft het Android TV-image (ro.adb.secure) op 'unauthorized' (gemeten in jelly-leon B03-016).
         self.adb("start-server")
@@ -284,19 +294,59 @@ class Emulator:
         m = re.search(r"versionName=(\S+)", self.sh(f"dumpsys package {pakket}"))
         return m.group(1) if m else ""
 
+    def _cgroup(self) -> Path:
+        return Path(f"/sys/fs/cgroup/system.slice/docker-{self.cid}.scope")
+
+    def _stat(self) -> dict[str, int]:
+        regels = (r.split() for r in (self._cgroup() / "memory.stat").read_text().splitlines())
+        return {k: int(v) for k, v in regels if k in STAT_VELDEN}
+
+    def _meet_stat(self) -> None:
+        # memory.peak telt de paginacache mee (staat bij elke run op de limiet); anon/shmem is wat niet terug kan.
+        while not self._klaar.wait(5):
+            try:
+                for k, v in self._stat().items():
+                    self.stat_max[k] = max(v, self.stat_max.get(k, 0))
+            except OSError:
+                return
+
     def geheugen(self) -> dict[str, Any]:
-        basis = Path(f"/sys/fs/cgroup/system.slice/docker-{self.cid}.scope")
+        basis = self._cgroup()
         uit: dict[str, Any] = {"limiet_bytes": self.geheugen_gib * 1024**3}
         try:
             uit["piek_bytes"] = int((basis / "memory.peak").read_text().strip())
             events = dict(r.split() for r in (basis / "memory.events").read_text().splitlines())
             uit["oom"] = int(events.get("oom", 0))
             uit["oom_kill"] = int(events.get("oom_kill", 0))
+            uit["stat_max_bytes"] = dict(sorted(self.stat_max.items()))
         except OSError as fout:
             uit["fout"] = str(fout)
         return uit
 
+    def gastlog(self) -> dict[str, Any]:
+        """Vóór het opruimen: gastgeheugen en gefilterde logcat (leeft de emulator niet meer, dan het slot van de
+        emulatorlog). Alleen regels over geheugendruk of afgebroken apps, nooit de volledige logcat."""
+        try:
+            meminfo = self.sh("cat /proc/meminfo", timeout=20)
+            logcat = self.adb("logcat", "-d", "-b", "main,system,events", timeout=60).stdout
+        except subprocess.TimeoutExpired:
+            meminfo, logcat = "", ""
+        uit: dict[str, Any] = {
+            "meminfo_kib": {r.split(":")[0]: int(r.split()[1]) for r in meminfo.splitlines()
+                            if r.split(":")[0] in ("MemTotal", "MemAvailable", "SwapTotal", "SwapFree")},
+            "logcat": [r[:300] for r in logcat.splitlines() if GAST_RE.search(r)][-40:],
+        }
+        hw = self.avd_map / f"{self.avd}.avd" / "hardware-qemu.ini"
+        if hw.exists():  # wat de emulator werkelijk koos (kan afwijken van config.ini en -memory)
+            uit["hw_ramsize_mib"] = next((r.split("=")[1].strip() for r in hw.read_text().splitlines()
+                                          if r.split("=")[0].strip() == "hw.ramSize"), None)
+        if not meminfo:
+            emu_log = docker("exec", self.naam, "tail", "-20", "/tmp/emu.log", check=False).stdout  # noqa: S108
+            uit["emu_log"] = [r[:300] for r in emu_log.splitlines()]
+        return uit
+
     def stop(self) -> None:
+        self._klaar.set()
         docker("rm", "-f", self.naam, check=False)
 
     # --- UI ---------------------------------------------------------------------------------------------------

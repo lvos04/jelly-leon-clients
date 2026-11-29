@@ -135,7 +135,7 @@ def test_ontbrekende_stockmeting_maakt_het_rolbewijs_onvolledig(monkeypatch, tmp
     monkeypatch.setattr(cli, "een_android_run", run)
     args = SimpleNamespace(soorten="telefoon", vergelijk_soorten="telefoon", image="jl", stock_image="stock",
                            uit=tmp_path / "rol.json", migratie_van=None, bediend="officieel", rolproef=True,
-                           aanvullen=False)
+                           aanvullen=False, alleen_4gib=False)
     assert cli.android_cmd(args) == 0  # exit 0 betekent dat het bewijs is geschreven
     document = json.loads(args.uit.read_text())
     assert document["samenvatting"]["jelly-leon/telefoon"] == "Sim-geslaagd"

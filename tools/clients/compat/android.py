@@ -308,6 +308,10 @@ def run(
     except Exception as fout:  # noqa: BLE001 - elke harnas- of emulatorfout eerlijk in het bewijs, nooit stil
         res["fout"] = f"{type(fout).__name__}: {str(fout)[:600]}"
     finally:
+        try:
+            res["gast"] = emu.gastlog()  # diagnose (S-P40-70), telt niet mee in het oordeel
+        except Exception as fout:  # noqa: BLE001 - een mislukte diagnose mag het opruimen niet tegenhouden
+            res["gast"] = {"fout": f"{type(fout).__name__}: {str(fout)[:200]}"}
         res["geheugen"] = emu.geheugen()
         res["netwerkafscherming"] = emu.afscherming or {"uitkomst": sc.MISLUKT, "reden": "niet gemeten"}
         emu.stop()

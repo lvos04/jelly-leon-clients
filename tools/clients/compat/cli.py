@@ -14,11 +14,14 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
+from contextlib import AbstractContextManager, nullcontext
 from pathlib import Path
 from typing import Any
 
 from . import android, apk, bewijs
+from .scenario import GESLAAGD
 from .server import CORPUS, FILMS, SERIES, STOCK_12_4, WERK, TestServer, docker, run_wachtwoorden
 
 REPO = Path(__file__).resolve().parents[3]
@@ -27,6 +30,12 @@ APK_CACHE = REPO.parent / ".lokaal" / "jelly-leon-b03-016" / "apk"  # alleen lez
 
 def log(tekst: str) -> None:
     android.log(tekst)
+
+
+def stack_slot() -> AbstractContextManager[float]:
+    """stack.lock, behalve onder ``stackslot`` (STACKSLOT gezet): dat houdt al een stacklot vast, en slot 1 is
+    stack.lock zelf — opnieuw nemen zou op het eigen slot wachten (zelfde regel als segmentproef)."""
+    return nullcontext(0.0) if os.environ.get("STACKSLOT") else bewijs.slot("stack.lock", log)
 
 
 def corpus_herkomst() -> list[dict[str, Any]]:
@@ -86,7 +95,7 @@ def een_android_run(
     bediend: str = "fork",
     meet_rol: bool = False,
 ) -> dict[str, Any]:
-    with bewijs.slot("stack.lock", log) as w1, bewijs.slot("gradle.lock", log) as w2:
+    with stack_slot() as w1, bewijs.slot("gradle.lock", log) as w2:
         log(f"== {label} / {soort} ({gib} GiB; wachttijd sloten {w1 + w2} s)")
         server = TestServer(image, log_afspeelprofiel=meet_rol)
         try:
@@ -209,15 +218,16 @@ def android_cmd(a: argparse.Namespace) -> int:
         "onder stack.lock en gradle.lock, één tegelijk; per client een verse wegwerpserver (voor het harnas alleen op "
         "127.0.0.1) met een eigen Docker-netwerk (--internal, bridge zonder IPv4-adres op de host) waaraan alleen de "
         "server en de emulator hangen; testwachtwoorden per server willekeurig",
+        "geheugengrens": "4 GiB hard (--alleen-4gib)" if a.alleen_4gib else "4 GiB; na een OOM-kill één keer 5 GiB",
         "resultaten": {},
         "niet_hier": bewijs.NIET_HIER,
     }
     for label, image, lijst in servers:
         for soort in lijst:
             # Eerst binnen de plan-limiet van 4 GiB; bij een OOM-kill één keer opnieuw met 5 GiB (afwijking van het
-            # plan, beide pogingen in het bewijs — zelfde beleid als jelly-leon B03-016).
+            # plan, beide pogingen in het bewijs — zelfde beleid als jelly-leon B03-016). --alleen-4gib: harde grens.
             pogingen = []
-            for gib in (4, 5):
+            for gib in (4,) if a.alleen_4gib else (4, 5):
                 r = een_android_run(label, image, soort, apks, uitmap, gib, a.migratie_van, a.bediend,
                                     meet_rol=a.rolproef and soort == "telefoon")
                 pogingen.append(r)
@@ -286,7 +296,7 @@ def hervatproef_cmd(a: argparse.Namespace) -> int:
         "resultaten": {},
     }
     for label, image in (("jelly-leon", a.image), ("stock", a.stock_image)):
-        with bewijs.slot("stack.lock", log), bewijs.slot("gradle.lock", log):
+        with stack_slot(), bewijs.slot("gradle.lock", log):
             server = TestServer(image).start()
             try:
                 server.inrichten()
@@ -296,9 +306,26 @@ def hervatproef_cmd(a: argparse.Namespace) -> int:
         r = document["resultaten"][label]
         log(f"hervatproef {label}: {r.get('geslaagd')}/{r.get('n')}")
     document["eind"] = bewijs.nu()
+    document["afwijkingen"] = hervat_afwijkingen(document["resultaten"])
+    document["validatie"] = "Sim-mislukt" if document["afwijkingen"] else "Sim-geslaagd"
     bewijs.schrijf(a.uit, document, geheimen=run_wachtwoorden())
-    log(f"bewijs geschreven: {a.uit}")
+    log(f"bewijs geschreven: {a.uit} — {document['validatie']}")
     return 0
+
+
+def hervat_afwijkingen(resultaten: dict[str, Any]) -> list[str]:
+    """Wat de hervatproef op Sim-mislukt zet: per server niet elke gevraagde poging geslaagd, geen gemeten
+    geheugen of een OOM-kill, of de netwerkafscherming niet aangetoond (fail-closed, zoals android.run)."""
+    uit = []
+    for label in ("jelly-leon", "stock"):
+        r = resultaten.get(label) or {}
+        if not r.get("n") or r.get("geslaagd") != r.get("n"):
+            uit.append(f"{label}: {r.get('geslaagd')}/{r.get('n')} pogingen geslaagd")
+        if (r.get("geheugen") or {}).get("oom_kill", 1):
+            uit.append(f"{label}: OOM-kill of geen geheugenmeting")
+        if (r.get("netwerkafscherming") or {}).get("uitkomst") != GESLAAGD:
+            uit.append(f"{label}: netwerkafscherming niet aangetoond")
+    return uit
 
 
 def swiftfin_cmd(a: argparse.Namespace) -> int:
@@ -358,6 +385,11 @@ def main(argv: list[str] | None = None) -> int:
         "--aanvullen",
         action="store_true",
         help="resultaten toevoegen aan een bestaand bewijs (een vervangen resultaat blijft zichtbaar)",
+    )
+    pa.add_argument(
+        "--alleen-4gib",
+        action="store_true",
+        help="harde geheugengrens van 4 GiB: na een OOM-kill geen herhaling met 5 GiB (de run blijft Sim-mislukt)",
     )
     pa.add_argument(
         "--migratie-van",

@@ -935,7 +935,8 @@ def test_android_bewijs_met_een_wachtwoord_van_de_run_wordt_niet_geschreven(monk
     monkeypatch.setattr(cli, "corpus_herkomst", lambda: [])
     monkeypatch.setattr(cli.bewijs, "comprimeer_schermafdrukken", lambda m: [])
     a = SimpleNamespace(soorten="telefoon", vergelijk_soorten="", uit=tmp_path / "b.json", image="jl",
-                        stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False, rolproef=False)
+                        stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False, rolproef=False,
+                        alleen_4gib=False)
     with pytest.raises(ValueError, match="wachtwoord"):
         cli.android_cmd(a)
     assert not (tmp_path / "b.json").exists()
@@ -1287,7 +1288,7 @@ def test_android_cmd_herhaalt_alleen_na_een_oom_kill_met_5_gib_en_bewaart_beide(
     monkeypatch.setattr(cli.bewijs, "schrijf", lambda pad, doc, geheimen=None: geschreven.update(doc))
     a = SimpleNamespace(soorten="telefoon,tablet", vergelijk_soorten="telefoon", uit=tmp_path / "b.json",
                         image="jl", stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False,
-                        rolproef=False)
+                        rolproef=False, alleen_4gib=False)
     assert cli.android_cmd(a) == 0
     assert aanroepen == [("jelly-leon", "telefoon", 4), ("jelly-leon", "tablet", 4), ("jelly-leon", "tablet", 5),
                          ("stock", "telefoon", 4)]
@@ -1386,3 +1387,227 @@ def test_een_android_run_neemt_stack_en_gradle_lock(monkeypatch, tmp_path):
     monkeypatch.setattr(cli.android, "run", lambda *a, **k: {"oordeel": {"validatie": "Sim-geslaagd"}})
     r = cli.een_android_run("jelly-leon", "img", "telefoon", {}, tmp_path, 4)
     assert sloten == ["stack.lock", "gradle.lock"] and r["server"]["versie"] == "12.4.0"
+
+
+def test_android_cmd_met_alleen_4gib_herhaalt_niet_met_5_gib(monkeypatch, tmp_path):
+    """S-P40-70 bouwpunt 2: met --alleen-4gib geen stille verhoging van de grens; de OOM-run blijft Sim-mislukt."""
+    aanroepen, geschreven = [], {}
+
+    def nep_run(label, image, soort, apks, uitmap, gib, migratie_van=None, bediend="fork", meet_rol=False):
+        aanroepen.append((label, soort, gib))
+        return {"oordeel": {"validatie": "Sim-mislukt", "mislukte_stappen": ["geheugen"]},
+                "geheugen": {"oom_kill": 1}, "stappen": {}}
+
+    monkeypatch.setattr(cli.apk, "bereid_voor", lambda *a, **k: {})
+    monkeypatch.setattr(cli, "een_android_run", nep_run)
+    monkeypatch.setattr(cli, "image_herkomst", lambda img: {"image": img})
+    monkeypatch.setattr(cli, "corpus_herkomst", lambda: [])
+    monkeypatch.setattr(cli.bewijs, "comprimeer_schermafdrukken", lambda m: [])
+    monkeypatch.setattr(cli.bewijs, "schrijf", lambda pad, doc, geheimen=None: geschreven.update(doc))
+    a = SimpleNamespace(soorten="tablet", vergelijk_soorten="", uit=tmp_path / "b.json", image="jl",
+                        stock_image="stock", migratie_van=None, bediend="fork", aanvullen=False, rolproef=False,
+                        alleen_4gib=True)
+    assert cli.android_cmd(a) == 0
+    assert aanroepen == [("jelly-leon", "tablet", 4)]
+    tablet = geschreven["resultaten"]["jelly-leon"]["tablet"]
+    assert "geheugen_afwijking" not in tablet and "eerdere_poging_4gib" not in tablet
+    assert geschreven["validatie"] == "Sim-mislukt" and geschreven["geheugengrens"].startswith("4 GiB hard")
+
+
+def test_cli_kent_alleen_4gib(monkeypatch):
+    gezien = {}
+    monkeypatch.setattr(cli.Path, "exists", lambda self: True)
+    monkeypatch.setattr(cli, "android_cmd", lambda a: gezien.setdefault("a", a) and 0)
+    cli.main(["android", "--image", "x", "--soorten", "tablet", "--vergelijk-soorten", "", "--alleen-4gib"])
+    assert gezien["a"].alleen_4gib is True and gezien["a"].vergelijk_soorten == ""
+
+
+def test_onder_stackslot_neemt_het_harnas_stack_lock_niet_opnieuw(monkeypatch, tmp_path):
+    """stackslot houdt al een stacklot vast (slot 1 = stack.lock): opnieuw nemen zou op zichzelf wachten. gradle.lock
+    blijft verplicht voor de emulator (ADR-0011 besluit 15)."""
+    sloten = []
+
+    @contextlib.contextmanager
+    def nep_slot(naam, log=None):
+        sloten.append(naam)
+        yield 0.0
+
+    class NepServer:
+        def __init__(self, image, **k):
+            self.info = {}
+
+        def start(self):
+            return self
+
+        def inrichten(self):
+            return {}
+
+        def image_id(self):
+            return ""
+
+        def verwijder(self):
+            pass
+
+    monkeypatch.setattr(cli.bewijs, "slot", nep_slot)
+    monkeypatch.setattr(cli, "TestServer", NepServer)
+    monkeypatch.setattr(cli.android, "run", lambda *a, **k: {})
+    monkeypatch.setenv("STACKSLOT", "1")
+    cli.een_android_run("jelly-leon", "img", "tablet", {}, tmp_path, 4)
+    assert sloten == ["gradle.lock"]
+    monkeypatch.delenv("STACKSLOT")
+    sloten.clear()
+    cli.een_android_run("jelly-leon", "img", "tablet", {}, tmp_path, 4)
+    assert sloten == ["stack.lock", "gradle.lock"]
+
+
+_HERVAT_OK = {"geslaagd": 5, "n": 5, "geheugen": {"oom_kill": 0}, "netwerkafscherming": {"uitkomst": "geslaagd"}}
+
+
+@pytest.mark.parametrize(("stock", "fout"), [
+    ({}, None),
+    ({"geslaagd": 4}, "4/5"),
+    ({"geslaagd": 0, "n": 0}, "0/0"),  # niets gevraagd of niets gedaan is nooit geslaagd
+    ({"geheugen": {"oom_kill": 1}}, "OOM-kill"),
+    ({"geheugen": {"fout": "geen cgroup"}}, "geen geheugenmeting"),  # fail-closed
+    ({"netwerkafscherming": {"uitkomst": "mislukt"}}, "netwerkafscherming"),
+])
+def test_hervatproef_heeft_een_documentbreed_oordeel(stock, fout):
+    afw = cli.hervat_afwijkingen({"jelly-leon": dict(_HERVAT_OK), "stock": {**_HERVAT_OK, **stock}})
+    if fout is None:
+        assert afw == []
+    else:
+        assert len(afw) == 1 and afw[0].startswith("stock:") and fout in afw[0]
+    assert cli.hervat_afwijkingen({"jelly-leon": dict(_HERVAT_OK)}) == ["stock: None/None pogingen geslaagd",
+                                                                       "stock: OOM-kill of geen geheugenmeting",
+                                                                       "stock: netwerkafscherming niet aangetoond"]
+
+
+class _WebLoginEmu:
+    """Telefoon-app met de web-client: het startscherm verschijnt alleen na het juiste wachtwoord."""
+
+    soort = "telefoon"
+    afscherming = {"uitkomst": "geslaagd"}
+
+    def __init__(self, juist: str) -> None:
+        self.juist, self.getypt, self.gestopt = juist, [], False
+        self.netwerk = None
+
+    def sh(self, opdracht, timeout=120):
+        return ""
+
+    def _veld(self, n):
+        return emulator.Knoop("", f"veld{n}", "android.widget.EditText", "", (0, n * 10, 10, n * 10 + 9), False, True)
+
+    def dump(self):
+        return [self._veld(0), self._veld(1)]
+
+    def wacht_op(self, patroon, timeout=60, klasse=None):
+        if klasse == "EditText":
+            return self._veld(0)
+        if patroon == android.THUIS:
+            ok = self.juist in self.getypt
+            return emulator.Knoop("My Media", "", "TextView", "", (0, 0, 1, 1), False, True) if ok else None
+        return None
+
+    def tik(self, k, wacht=1.0):
+        pass
+
+    def typ(self, tekst):
+        self.getypt.append(tekst)
+
+    def toets(self, *codes, wacht=0.4):
+        pass
+
+    def teksten(self, knopen=None):
+        return ["Sign In", "Invalid username or password."]
+
+
+def test_inloggen_met_een_verkeerd_wachtwoord_eindigt_als_niet_ingelogd():
+    emu = _WebLoginEmu(juist="HetJuisteWachtwoord1")
+    uit = android.inloggen_telefoon(emu, "p", "http://testserver:8096", "eenVerkeerdWachtwoord")
+    assert uit["uitkomst"] == sc.MISLUKT and uit["stappen"][-1] == "niet ingelogd"
+    assert "startscherm niet bereikt" in uit["reden"]
+    goed = android.inloggen_telefoon(_WebLoginEmu(juist="HetJuisteWachtwoord1"), "p", "u", "HetJuisteWachtwoord1")
+    assert goed["uitkomst"] == sc.GESLAAGD  # tegenproef: dezelfde route slaagt met het juiste wachtwoord
+
+
+def test_run_met_een_verkeerd_wachtwoord_faalt_zonder_afspeelpoging(monkeypatch, tmp_path):
+    """S-P40-70 negatieve test: de app krijgt een ander wachtwoord dan de server accepteert; het scenario eindigt als
+    'niet ingelogd', er wordt niets afgespeeld en de run is Sim-mislukt."""
+    s = server.TestServer("img", werk=tmp_path)
+    s.poort, s.items = 41234, SimpleNamespace()
+    s.jf = SimpleNamespace(toon=lambda *a, **k: pytest.fail("afspeelpoging na een mislukte aanmelding"))
+
+    class Emu(_WebLoginEmu):
+        def __init__(self, *a, **k):
+            super().__init__(juist="NietHetWachtwoordVanDeRun9")
+
+        def start(self):
+            return 1.0
+
+        def installeer(self, pad):
+            return "Success"
+
+        def pakketten(self, voorvoegsel):
+            return [apk.FORK["android"]["pakket"], apk.OFFICIEEL["android"]["pakket"]]
+
+        def pakketversie(self, pakket):
+            return "2.7.3"
+
+        def schermafdruk(self, pad):
+            pass
+
+        def gastlog(self):
+            return {}
+
+        def geheugen(self):
+            return {"oom_kill": 0}
+
+        def stop(self):
+            self.gestopt = True
+
+    monkeypatch.setattr(android, "Emulator", Emu)
+    monkeypatch.setattr(android.time, "sleep", lambda s: None)
+    monkeypatch.setattr(android, "Volger", lambda jf, client: SimpleNamespace(
+        bestuurbaar=lambda *a: pytest.fail("geen sessie zoeken zonder aanmelding")))
+    fork = {"bestand": "f.apk", "sha256": "1" * 64, "pakket": apk.FORK["android"]["pakket"],
+            "versionName": "2.7.3-jl.1", "certificaat": "CN=test", "pad": str(tmp_path / "f.apk")}
+    off = {"bestand": "o.apk", "sha256": "2" * 64, "pakket": apk.OFFICIEEL["android"]["pakket"],
+           "versionName": "2.7.3", "pad": str(tmp_path / "o.apk")}
+    res = android.run(s, "telefoon", {"android": {"fork": fork, "officieel": off}}, tmp_path, "jelly-leon")
+    assert res["stappen"]["inloggen"]["uitkomst"] == sc.MISLUKT
+    assert res["stappen"]["inloggen"]["stappen"][-1] == "niet ingelogd"
+    assert set(res["stappen"]) == {"naast_officieel", "inloggen"}  # geen bladeren, hervatten of afspelen
+    assert res["oordeel"]["validatie"] == "Sim-mislukt" and "inloggen" in res["oordeel"]["mislukte_stappen"]
+
+
+def test_emulator_meet_anon_en_shmem_en_filtert_de_gastlog(monkeypatch, tmp_path):
+    """S-P40-70 bouwpunt 1: de geheugenmeting bewaart het hoogste niet-terugwinbare deel (anon/shmem) naast de piek met
+    paginacache; de gastlog bevat alleen regels over geheugendruk of afgebroken apps."""
+    cg = tmp_path / "cg"
+    cg.mkdir()
+    (cg / "memory.peak").write_text("4294967296\n")
+    (cg / "memory.events").write_text("low 0\nhigh 0\nmax 3\noom 1\noom_kill 1\n")
+    (cg / "memory.stat").write_text("anon 3000000000\nfile 1000\nkernel 50\nshmem 2147483648\nsock 1\n")
+    e = emulator.Emulator("tablet", tmp_path, avd_map=tmp_path)
+    e.avd = "jlc-jc3-tablet"
+    (tmp_path / "jlc-jc3-tablet.avd").mkdir()
+    (tmp_path / "jlc-jc3-tablet.avd" / "hardware-qemu.ini").write_text("hw.cpu.ncore = 4\nhw.ramSize = 2560\n")
+    monkeypatch.setattr(e, "_cgroup", lambda: cg)
+    for k, v in e._stat().items():
+        e.stat_max[k] = v
+    g = e.geheugen()
+    assert (g["oom_kill"], g["piek_bytes"]) == (1, 4294967296)
+    assert g["stat_max_bytes"] == {"anon": 3000000000, "file": 1000, "kernel": 50, "shmem": 2147483648}
+    logcat = ("11-29 I ActivityManager: Start proc 123:org.jellyfin.mobile.jellyleon\n"
+              "11-29 I lowmemorykiller: Kill 'com.google.android.gms' (4321), uid 10100, oom_score_adj 900\n"
+              "11-29 I am_kill : [0,999,org.jellyfin.mobile.jellyleon,0,lmk]\n"
+              "11-29 D WebView: password=geheim\n")
+    monkeypatch.setattr(e, "sh", lambda opdracht, timeout=120: "MemTotal: 2030000 kB\nMemAvailable: 90000 kB\n"
+                        "Cached: 5 kB\n")
+    monkeypatch.setattr(e, "adb", lambda *a, **k: SimpleNamespace(stdout=logcat))
+    gast = e.gastlog()
+    assert gast["meminfo_kib"] == {"MemTotal": 2030000, "MemAvailable": 90000} and gast["hw_ramsize_mib"] == "2560"
+    assert len(gast["logcat"]) == 2 and not any("password" in r for r in gast["logcat"])
+    assert "emu_log" not in gast
+
