@@ -16,6 +16,9 @@ veiligste stand ("Zonder besluit" in §3), nooit automatisch het advies.
 - **BG-01:** MediaGuard omzetten naar `Authorization: MediaBrowser Token=…` (Δ-MG-AUTH); EnableLegacyAuthorization blijft uit;
   derden-apps eerst testen.
 - **BG-02:** geen release meer op 10.11.11; eerste Jelly Leon-release op 12.x; P4-0 als eigen fase (eigen rij op blad Fasen).
+- **BG-07 (2026-11-29, keuzemenu, optie b):** strikt na elkaar binnen 4 CPU's en 4 GiB; de batchmodules blijven op de NAS
+  uit tot er een NAS-meting is (JLT-66 op de NAS in P6, en S-G2-50 herhaald met 2 gelijktijdige transcodes). De lokaal
+  gemeten piek (JLT-66, S-G1-40, ontwikkelmachine met iGPU) is 1,07 GB en 1,59 kernen; dat is geen NAS-waarde.
 - **BG-32:** Intro Skipper alleen als ongewijzigde vergelijkingsbasis in een testcontainer; externe segmentdatabases uit;
   bestaande segmenten uit de huidige installatie eenmalig als hint (met voorbeeld vooraf).
 - **BG-34:** de gebruiker (of een aangewezen persoon) labelt de echte afleveringen; de bouwer levert een eenvoudig labelscherm.
@@ -57,7 +60,6 @@ veiligste stand ("Zonder besluit" in §3), nooit automatisch het advies.
 | P4-0 (overname) | **BG-22** — Bazarr-vertaler en Jellyfin-ondertiteldownloaders | Bazarr-vertaler niet voor NL; Jellyfin-downloaders niet installeren |
 | vóór golf 1 | **BG-03** — Wat is een kinderprofiel? | automatisch voorstellen, beheerder bevestigt |
 | vóór golf 1 | **BG-04** — Waar voer je de MediaGuard-sleutel in? | in Jelly Leon zelf, alleen leesrechten |
-| na golf 1 | **BG-07** — Resources van de jelly-leon-app | eerst meten; batch alleen binnen het gemeten budget |
 | golf 2 | **BG-16** — Kijkgedrag van gezinsleden en een fijnere kijklog | opt-in, standaard uit; fijnere log uit |
 | golf 2 | **BG-27** — A310 voor live kijken terwijl MediaGuard encodeert; meten | ja, binnen een grens; jij pauzeert MediaGuard zelf voor de meting |
 | golf 2 | **BG-33** — Wie mag tijdcodes corrigeren; schaduwmodus | beheerders + aangewezen volwassenen; eerst schaduwmodus |
@@ -87,7 +89,7 @@ veiligste stand ("Zonder besluit" in §3), nooit automatisch het advies.
 | vóór P5 | **BG-18** — Vertaalmotor en licentie van het vertaalmodel | OPUS-MT in een aparte app `mt`, standaard uit; LLM alleen Apache-2.0/MIT |
 | P5 | **BG-20** — Automatisch vertalen en publiceren | beide uit; 72 uur wachten op MediaGuard/Bazarr |
 
-Genomen: BG-01, BG-02, BG-32, BG-34, BG-37, BG-38. Open: 32 besluiten.
+Genomen: BG-01, BG-02, BG-07, BG-32, BG-34, BG-37, BG-38. Open: 31 besluiten.
 
 ### 2.1 Open punten over Emby (geen BG-ID; bestaande Excel-rijen en B03-015)
 
@@ -110,7 +112,7 @@ Genomen: BG-01, BG-02, BG-32, BG-34, BG-37, BG-38. Open: 32 besluiten.
 | BG-04 | Waar voer je de MediaGuard-sleutel in? | in Jelly Leon zelf, alleen leesrechten | vóór golf 1 | open |
 | BG-05 | Mag de Hub MediaGuard laten herstellen of zoeken? | ja, via een contractwijziging en goedkeuring per actie | vóór golf 3 (anders deeplinks) | open |
 | BG-06 | Optionele lokale modellen: welke apps, wie maakt wat | één producent per soort; voorlopig geen embeddings | vóór P5 | open |
-| BG-07 | Resources van de jelly-leon-app | eerst meten; batch alleen binnen het gemeten budget | na golf 1 | open |
+| BG-07 | Resources van de jelly-leon-app | eerst meten; batch alleen binnen het gemeten budget | na golf 1 | genomen (2026-11-29, optie b) |
 | BG-08 | Swiftfin (iPhone/iPad/Apple TV) | geen eigen patches in v1 | vóór golf 4 | open |
 | BG-09 | Watch Together met mensen buiten huis | nu alleen thuis; later VPN voor eigen apparaten | vóór B03-027 (golf 3) | open |
 | BG-10 | Watch Together op Android TV en Swiftfin | volgmodus (± 2 s), geen grote clientpatch | golf 3 | open |
@@ -210,6 +212,7 @@ Leon (eigenaar van de media-metadata). Alle model-apps standaard uit, zonder GPU
 **Raakt.** Δ-CONTRACT-MODEL, Δ-CONTRACT-MT, Δ-ZK-2; B03-038, B03-044, B03-059, B03-079.
 
 #### BG-07 — Resources van de jelly-leon-app
+**Genomen (2026-11-29, keuzemenu):** optie (b): strikt na elkaar binnen 4 CPU's / 4 GiB; de batchmodules op de NAS uit tot er een NAS-meting is. Lokaal gemeten piek (JLT-66, ontwikkelmachine): 1,07 GB en 1,59 kernen; geen NAS-waarde.
 **Vraag.** Jelly Leon draait nu met 4 CPU's en 4 GiB. Opgeteld vragen de batchmodules (ondertitels, kwaliteit, segmenten)
 plus live-transcodes mogelijk meer (geschat 4,4–5,5 GB; niet gemeten). Hoeveel RAM heeft de NAS?
 **Opties.** (a) resources ophogen als de batchmodules aan staan; (b) strikt na elkaar binnen 4 CPU's / 4 GiB; (c) batch
