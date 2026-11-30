@@ -1,6 +1,6 @@
 # F5-S2 (g) — rolherkenning op de Android-telefoon
 
-**28 november 2026 · Unit-getest. Telefoonemulator NIET GEDRAAID (geen KVM).**
+**28 november 2026 · Unit-getest. Telefoonemulator toen NIET GEDRAAID (geen KVM); later wel gedraaid, zie de aanvulling van 30 november 2026 hieronder.**
 De officiële Android-app en de fork melden dezelfde clientnaam. Bij de bronproef gaf alleen de fork de booleaanse
 bouwmarker door. Daarmee kan de serverweb de onderzochte webweergaven onderscheiden. Voor de server zelf en voor
 ongemarkeerde builds met dezelfde versie blijft de herkomst onzeker. [Herkenningsvoorstel in ADR-0011](../../adr/ADR-0011-clientcompatibiliteit-12x.md#voorstel-f5-s2-g--rolherkenning-op-de-android-telefoon)
@@ -67,3 +67,7 @@ bediende APK. Een ontbrekende meting maakt de proef onvolledig.
 
 **NIET GEVALIDEERD (hardware): echte telefoons.** De live koppeling tussen NativeShell, serversessie en het
 geposte afspeelprofiel wacht op de telefoonemulator. Gate golf 1 en de review van S-P40-70 staan nog open.
+
+## Aanvulling 30 november 2026
+
+De review van S-G2-38 draaide de telefoonemulator wel (KVM): officiële app en fork, elk op Jelly Leon en op stock 12.4, geven de verwachte webrol en de native rol `stock-native`; de sessie meldt geen `DeviceProfile`. Sim-getest. Echte telefoons: NIET GEVALIDEERD (hardware). De tabelrij `DeviceProfile` hierboven beschrijft de stand van 28 november. Besluit: ADR-0011.

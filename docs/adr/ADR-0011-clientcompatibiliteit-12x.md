@@ -128,7 +128,9 @@
     `local.properties` …; mapnamen zonder hoofdlettergevoeligheid) dat de fork in een clientmap trackt, ook als het in
     PATCHES.md staat; een buildbestand dat de fork van upstream verwijdert, telt niet.
 
-## Voorstel F5-S2 (g) — rolherkenning op de Android-telefoon
+## Besluit F5-S2 (g) — rolherkenning op de Android-telefoon
+
+**Status: Aanvaard (2026-11-30, herstel gate golf 2, G2-09).** Besloten is de herkenning hieronder. Gemeten: unittest met de NativeShell uit de gepinde officiële APK en de forkbron (S-G2-38), en daarna de telefoonemulator (KVM) in de review van S-G2-38 (`.lokaal/ketens/S-G2-38/RAPPORT-R-CLAUDE.md`; de meetbestanden staan buiten de repo). In die proef geven de officiële app en de fork, elk op Jelly Leon en op stock 12.4, de verwachte webrol (officiële app: marker ontbreekt; fork: marker `waar`; de fork wordt niet als officieel herkend) en beide de native rol `stock-native`. Het native afspeelprofiel is in beide apps gelijk en de sessie meldt geen `DeviceProfile`: herkenning kan alleen via de marker in de webweergave. Validatie: Sim-getest; echte telefoons NIET GEVALIDEERD (hardware). Niet opgelost en bewust zo besloten: een ongemarkeerde build met versie `2.7.3` krijgt de officiële webrol en dus het upstreamprofiel (veilige kant, opt-in per apparaat, BG-26). Drie kleine harnaspunten (R-TECH-1 tot en met 3) blijven VERSIE 2.
 
 Voor de gepinde officiële Android-app 2.7.3 en de fork met JLC-0005 stelt het harnas de **webrol** vast in de
 bestuurbare sessie met clientnaam `Jellyfin for Android`. De NativeShell moet bij een aanroep van
@@ -147,7 +149,7 @@ Voor de officiële webrol en bij twijfel geldt het upstreamprofiel. Profieladvie
 
 Voor de aparte native afspeelsessie geldt de rol **stock-native**. Het harnas vraagt daarvoor een sessie die het
 proefitem speelt met dezelfde clientnaam en versie, met `SupportsMediaControl=false`, én het geposte native
-profiel `Jellyfin for Android`. Dit voorstel is unit-getest. De telefoonemulator moet het nog bevestigen.
+profiel `Jellyfin for Android`. De telefoonemulator heeft dit bevestigd (zie de status hierboven).
 [Proefrapport F5-S2 (g)](../platform-v2/test-evidence/f5-s2-g-rolherkenning-android.md)
 
 ## Gevolgen
