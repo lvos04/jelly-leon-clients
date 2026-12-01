@@ -554,7 +554,7 @@ ontwikkelmachine te bouwen en te testen is, dus er is geen nieuwe JLC-patch en h
 `01863388fd`, image-ID `sha256:bb9b6ff6…`, de stand van S-G2-55). Stock: `jellyfin/jellyfin:12.4@sha256:fea863d0…`, gelijk aan de
 digest van de forkbasis (besluit regisseur 28-11: telt als baseline). Fork-APK's: ongetekende release-builds van
 `android/` en `androidtv/` op HEAD (sinds `13186ccf` geen wijziging in die mappen), ondertekend met de wegwerpsleutel van
-het harnas. Emulator- en protocolruns rechtstreeks (het harnas neemt `stack.lock` en `gradle.lock` zelf), met `nice -n 10`; desktop via `stackslot`. Een eerste desktoprun zonder `stackslot` bleef op `stack.lock` wachten en is afgebroken (exit 143); de gemeten desktoprun is de tweede, via `stackslot`. Uitvoer in de ketenmap.
+het harnas. Emulator- en protocolruns via `stackslot nice -n 10`; het desktopdeel rechtstreeks met `nice -n 10`, zonder `stackslot` (het harnas neemt `stack.lock` zelf). Een eerste desktoprun via `stackslot` bleef op `stack.lock` wachten en is afgebroken (exit 143); de gemeten desktoprun is de tweede, zonder `stackslot`. Uitvoer in de ketenmap.
 
 ### 11.1 Matrix (bewijs in `test-evidence/p4-s-g3-32-*.json`)
 
@@ -594,7 +594,7 @@ Leon geslaagd en elke mislukte stap op stock ook; zie 11.2 voor het oordeel.
 
 `make release-apks`, `make android-bouw` en `make androidtv-bouw` (onder `gradle.lock`): BUILD SUCCESSFUL, `app_identiteit.py
 bouwmap` 0 gelijke identiteitswaarden. Desktop: `desktop_bouw.sh` 62/62, `ctest` 1/1. Het desktopdeel van `client_compat.py`
-wacht in deze opzet op `stack.lock`; de gemeten run ging via `stackslot`, de eerste poging zonder `stackslot` is afgebroken.
+wacht onder `stackslot` voor altijd op `stack.lock`; de gemeten run ging zonder `stackslot`, de eerste poging via `stackslot` is afgebroken.
 Vervolgpunt voor het harnas: `desktop.py:443` neemt `stack.lock` en negeert `STACKSLOT` (cli.py en segmentproef.py slaan het slot onder
 `stackslot` wel over).
 
