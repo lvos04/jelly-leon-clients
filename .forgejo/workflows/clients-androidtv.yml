@@ -8,7 +8,10 @@
 name: Clients / Android TV
 
 on:
+  # Zware build: bij een push alleen op main, hotfix-* en tags; op ccr en taakbranches via PR of workflow_dispatch.
   push:
+    branches: [main, "hotfix-*"]
+    tags: ["v*"]
     paths:
       - "androidtv/**"
       - ".forgejo/workflows/clients-androidtv.yml"
@@ -35,9 +38,10 @@ defaults:
   run:
     shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
 
+# Een nieuwere push of PR-update annuleert de achterhaalde run; niet op main, hotfix-*, tags of een handmatige run.
 concurrency:
-  group: clients-androidtv-${{ inputs.ref || github.ref }}
-  cancel-in-progress: true
+  group: clients-androidtv-${{ github.event_name }}-${{ inputs.ref || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/hotfix-') }}
 
 jobs:
   bouwen-en-testen:
