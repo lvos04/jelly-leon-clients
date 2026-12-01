@@ -21,7 +21,7 @@ ondertekende distributie; er is geen `VERSION`.
 - Forkregels (`clients-forkregels.yml`, bij elke push): `ruff check --config tools/clients/ruff.toml tools/clients`
   (`make lint`), `python -m pytest -q tools/clients/tests` (`make test`), `python tools/clients/check_clients.py`,
   `python tools/clients/app_identiteit.py bron` (samen `make check`), `make actionlint`.
-- Android en Android TV (alleen bij wijziging in de eigen map): in de map `sh ./gradlew --no-daemon --max-workers=2 assembleDebug test`
+- Android en Android TV (bij wijziging in de eigen map; zie CI-belasting): in de map `sh ./gradlew --no-daemon --max-workers=2 assembleDebug test`
   plus de `process...ReleaseResources`-taken, daarna `app_identiteit.py bouwmap` en `vergelijk`. Lokaal: `make android-bouw`,
   `make androidtv-bouw` (JDK 21, `ANDROID_HOME`).
 - Desktop: `cmake -S desktop -B <bouwmap> -G Ninja -DCMAKE_BUILD_TYPE=Debug -DUSE_STATIC_MPVQT=ON`, `cmake --build`, `ctest --output-on-failure`.
@@ -49,3 +49,16 @@ Gradle-bouw en tests van android en androidtv, de desktop-bouw (`make desktop-bo
 - `make opruimen` bevat `docker image prune -f`: nooit draaien (projectregel: geen prune).
 - Upstream-sync gebeurt via syncbranches (`clients-upstream-sync*.yml`); geen directe wijziging in upstream-mappen buiten het patchregister.
 - Tokens in de syncworkflows zijn geheimen: nooit tonen.
+
+## CI-belasting
+
+- `[skip ci]` in de commitmelding alleen bij commits zonder code- of configwijziging (alleen notities of docs die
+  geen job leest). Raakt een commit code, workflows, manifesten, `tools/`, `docs/platform-v2/` of een clientmap, dan
+  nooit `[skip ci]`.
+- De zware workflows (Android, Android TV, Desktop) starten bij een push alleen op `main`, `hotfix-*` en tags; altijd
+  bij een PR, `workflow_dispatch`, de wekelijkse upstream-sync en een aanroep met `ref`. Op `ccr-*` en taakbranches
+  draaien bij een push alleen Forkregels en Compat.
+- Afvinkroute: definitief afvinken op ccr vereist de volledige set via
+  `.lokaal/forgejo/ci.sh start jelly-leon-clients ccr-c133d7a0-kuz1cv clients-android.yml clients-androidtv.yml clients-desktop.yml clients-compat.yml clients-forkregels.yml`
+  en daarna `VOLLEDIG=1 .lokaal/forgejo/ci.sh wacht jelly-leon-clients <getoonde tip-sha>` (rc=0), of de groene PR.
+  Een handmatige run wordt nooit door een push geannuleerd.

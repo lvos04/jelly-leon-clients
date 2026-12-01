@@ -1,11 +1,16 @@
 # Jelly Leon clients — forkregels: basislijn ↔ subtree-commits, geen gitlinks, patchregister, beschermde
 # licentiebestanden (tools/clients/check_clients.py), tests van de fork-tooling en actionlint.
-# Draait op elke push; ook aanroepbaar voor een syncbranch (input `ref`).
+# Draait op elke push (alleen .lokaal/** uitgezonderd); ook aanroepbaar voor een syncbranch (input `ref`).
 name: Clients / Forkregels
 
 on:
   push:
+    paths-ignore:
+      # Alleen .lokaal/**: check_clients.py scant de hele boom (git ls-tree -r), en tests lezen docs/platform-v2 en de clientmappen.
+      - ".lokaal/**"
   pull_request:
+    paths-ignore:
+      - ".lokaal/**"
   workflow_dispatch:
   workflow_call:
     inputs:
@@ -23,9 +28,10 @@ defaults:
   run:
     shell: env -u FORGEJO_TOKEN -u GITHUB_TOKEN -u GITEA_TOKEN -u ACTIONS_RUNTIME_TOKEN bash --noprofile --norc -eo pipefail {0}
 
+# Een nieuwere push of PR-update annuleert de achterhaalde run; niet op main, hotfix-*, tags of een handmatige run.
 concurrency:
-  group: clients-forkregels-${{ inputs.ref || github.ref }}
-  cancel-in-progress: true
+  group: clients-forkregels-${{ github.event_name }}-${{ inputs.ref || github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name != 'workflow_dispatch' && !startsWith(github.ref, 'refs/tags/') && github.ref != 'refs/heads/main' && !startsWith(github.ref, 'refs/heads/hotfix-') }}
 
 jobs:
   forkregels:
