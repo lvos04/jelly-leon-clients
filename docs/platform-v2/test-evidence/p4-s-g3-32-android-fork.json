@@ -1,0 +1,2785 @@
+{
+ "schema": "jelly-leon-clients/p4-0-jc3-android/1",
+ "bediend": "fork",
+ "begin": "2026-12-01T11:57:30Z",
+ "doel": "JC3 / P4-0: fork-apps android 2.7.3 en androidtv 0.19.10 (eigen applicationId) tegen de Jelly Leon 12.x-server, met stock 12.x op dezelfde upstream-digest als controlegroep",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:lokaal-2efe3214f",
+   "image_id": "sha256:bb9b6ff625324d333b3354ba773e33df18fd72ad339f20b8be284865feaf8133",
+   "version": "12.4.0-jl.2",
+   "revision": "2efe3214f7322f2a221ee94b29b9b73b0de6560b",
+   "web_revisie": "01863388fda759f4ff00212eca21f88a37dd31b6",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "corpus": [
+  {
+   "in_container": "/media/films/hero/hero.mp4",
+   "corpus": "bron/blender/hero/hero.mp4",
+   "sha256": "1a2d85e9a0303c1c0eb320b2b755705551a5344b3c60dc3ced8166d93d329800"
+  },
+  {
+   "in_container": "/media/films/tears_of_steel/tears_of_steel_1080p.mov",
+   "corpus": "bron/blender/tos/uitgepakt/tears_of_steel_1080p.mov",
+   "sha256": "99486359be7e3681168a0fe94e1cbb0284c48b57b2a3ce7df4fa75e185987a15"
+  },
+  {
+   "in_container": "/media/films/tears_of_steel/tears_of_steel_1080p.nl.srt",
+   "corpus": "bron/blender/tos/subs/TOS-nl.srt",
+   "sha256": "1146fe8a924306d680d9b7c82cf652e56e9f1ed28c81142fa477daee04b45b58"
+  },
+  {
+   "in_container": "/media/films/tears_of_steel/tears_of_steel_1080p.en.srt",
+   "corpus": "bron/blender/tos/subs/TOS-en.srt",
+   "sha256": "ce9578f6fe098a5821045a38884b229160f9e7ba27890448a92f5be330c6e6fe"
+  },
+  {
+   "in_container": "/media/films/sintel-60s-referentie/sintel-60s-referentie.mkv",
+   "corpus": "afgeleid/kwaliteit/sintel-60s-referentie.mkv",
+   "sha256": "33c02db9818f00fb8a917838c0f6b52ee33b85b9ca9ea415bd5516805c5182dd"
+  },
+  {
+   "in_container": "/media/films/sintel-30s-mpeg2-ac3/sintel-30s-mpeg2-ac3.ts",
+   "corpus": "afgeleid/formaten/sintel-30s-mpeg2-ac3.ts",
+   "sha256": "557e50fc57e243719840040ab75fc5e35c4f15c130ac8a7055390e10249c3a22"
+  },
+  {
+   "in_container": "/media/films/sintel-30s-mpeg4-mp3/sintel-30s-mpeg4-mp3.avi",
+   "corpus": "afgeleid/formaten/sintel-30s-mpeg4-mp3.avi",
+   "sha256": "e62acbffa14d64b293dde32642a44e1f03df769e19d6a8d8e5529fec37840e31"
+  },
+  {
+   "in_container": "/media/series/B03 Testserie/Season 01/B03 Testserie S01E01.mkv",
+   "corpus": "afgeleid/series/B03 Testserie/Season 01/B03 Testserie S01E01.mkv",
+   "sha256": "82bd39fca7138322012481ed586a616961ebf12b4143111e9b75d22907aaa278"
+  },
+  {
+   "in_container": "/media/series/B03 Testserie/Season 01/B03 Testserie S01E02.mkv",
+   "corpus": "afgeleid/series/B03 Testserie/Season 01/B03 Testserie S01E02.mkv",
+   "sha256": "6a475eaf012618398c962d2ecdad2ebbe1d351df1282922964626152ad539414"
+  },
+  {
+   "in_container": "/media/series/B03 Testserie/Season 01/B03 Testserie S01E03.mkv",
+   "corpus": "afgeleid/series/B03 Testserie/Season 01/B03 Testserie S01E03.mkv",
+   "sha256": "98a94625bfb0cd633d0ef5e50152e5d11cddc6a2338a5b05622cccc4073e1cad"
+  },
+  {
+   "in_container": "/media/series/B03 Testserie/Season 02/B03 Testserie S02E01.mkv",
+   "corpus": "afgeleid/series/B03 Testserie/Season 02/B03 Testserie S02E01.mkv",
+   "sha256": "b94dde9038a9f15e897fe001c5d1853288090f9474cec3d65b87a8d0d48fb1aa"
+  },
+  {
+   "in_container": "/media/series/B03 Testserie/Season 02/B03 Testserie S02E02.mkv",
+   "corpus": "afgeleid/series/B03 Testserie/Season 02/B03 Testserie S02E02.mkv",
+   "sha256": "8643c8b6d6c65facd7c6ceac1ba90b06245cb07b194ef83afc1f7b80520499b3"
+  }
+ ],
+ "apks": {
+  "android": {
+   "fork": {
+    "bestand": "jellyfin-android-v2.7.3-jl.1-libre-release-testsleutel.apk",
+    "sha256": "ddd6c720dcc2d735e7e5cebe8f532f3546b09848b642acaef5371763c92f2da7",
+    "pakket": "org.jellyfin.mobile.jellyleon",
+    "versionName": "2.7.3-jl.1"
+   },
+   "officieel": {
+    "bestand": "jellyfin-android-v2.7.3-libre-release.apk",
+    "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f",
+    "pakket": "org.jellyfin.mobile",
+    "versionName": "2.7.3"
+   }
+  },
+  "androidtv": {
+   "fork": {
+    "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+    "sha256": "1bfd7c6fd941eadcd27c748dedc4d6e4b5c247ef9b49c31533a19b967a5db7a6",
+    "pakket": "org.jellyfin.androidtv.jellyleon",
+    "versionName": "0.19.10-jl.1"
+   },
+   "officieel": {
+    "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+    "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+    "pakket": "org.jellyfin.androidtv",
+    "versionName": "0.19.10"
+   }
+  }
+ },
+ "regels": "emulator in een container met --device /dev/kvm, 4 GiB (geheugen = swap), --cap-drop ALL, headless, onder stack.lock en gradle.lock, één tegelijk; per client een verse wegwerpserver (voor het harnas alleen op 127.0.0.1) met een eigen Docker-netwerk (--internal, bridge zonder IPv4-adres op de host) waaraan alleen de server en de emulator hangen; testwachtwoorden per server willekeurig",
+ "geheugengrens": "4 GiB hard (--alleen-4gib); tablet: 5,5 GiB (besluit regisseur 2026-11-29) en alleen met 3 GiB extra vrij vóór de start",
+ "resultaten": {
+  "jelly-leon": {
+   "telefoon": {
+    "client": "android 2.7.3-jl.1 (fork, org.jellyfin.mobile.jellyleon)",
+    "bediend": "fork",
+    "emulator": "telefoon",
+    "systeemimage": "system-images;android-35;google_apis;x86_64",
+    "apparaat": "pixel_6",
+    "scherm": {
+     "hw.lcd.width": "720",
+     "hw.lcd.height": "1600",
+     "hw.lcd.density": "280"
+    },
+    "apk": {
+     "bestand": "jellyfin-android-v2.7.3-jl.1-libre-release-testsleutel.apk",
+     "sha256": "ddd6c720dcc2d735e7e5cebe8f532f3546b09848b642acaef5371763c92f2da7",
+     "pakket": "org.jellyfin.mobile.jellyleon",
+     "versionName": "2.7.3-jl.1",
+     "certificaat": "CN=Jelly Leon emulatortest"
+    },
+    "officiele_apk": {
+     "bestand": "jellyfin-android-v2.7.3-libre-release.apk",
+     "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f",
+     "pakket": "org.jellyfin.mobile",
+     "versionName": "2.7.3"
+    },
+    "stappen": {
+     "naast_officieel": {
+      "uitkomst": "geslaagd",
+      "pakketten": [
+       "org.jellyfin.mobile",
+       "org.jellyfin.mobile.jellyleon"
+      ],
+      "versies": {
+       "org.jellyfin.mobile": "2.7.3",
+       "org.jellyfin.mobile.jellyleon": "2.7.3-jl.1"
+      },
+      "installatie": {
+       "officieel": "Performing Streamed Install\nSuccess",
+       "fork": "Performing Streamed Install\nSuccess"
+      }
+     },
+     "inloggen": {
+      "uitkomst": "geslaagd",
+      "stappen": [
+       "serveradres ingevuld (Connect to Server)",
+       "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+      ],
+      "sessie": {
+       "client": "Jellyfin for Android",
+       "versie": "2.7.3-jl.1",
+       "apparaat": "sdk_gphone64_x86_64"
+      }
+     },
+     "bladeren": {
+      "uitkomst": "geslaagd",
+      "gezien": {
+       "films_tegel": true,
+       "series_tegel": true,
+       "verder_kijken_rij": true,
+       "hervatitem_op_startscherm": true,
+       "films_in_bibliotheek": [
+        "hero",
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "serie_pagina": {
+        "ok": true,
+        "seizoenen": [
+         "Season 1",
+         "Season 1",
+         "Season 1",
+         "Season 2",
+         "Season 2",
+         "Season 2"
+        ],
+        "tv_telling": false
+       }
+      },
+      "verwacht_films": [
+       "hero",
+       "sintel-30s-mpeg2-ac3",
+       "sintel-30s-mpeg4-mp3",
+       "sintel-60s-referentie",
+       "tears_of_steel"
+      ]
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 300.0,
+      "eerste_positie_s": 300.02,
+      "eerste_melding_na_s": 1.03,
+      "geschatte_startpositie_s": 298.99,
+      "afwijking_s": -1.01,
+      "opgelopen_s": 6.0,
+      "posities_s": [
+       300.02,
+       301.02,
+       302.02,
+       303.02,
+       304.02,
+       305.02,
+       306.02
+      ],
+      "meldingen": [
+       [
+        0.02,
+        0.0,
+        "a1663776"
+       ],
+       [
+        1.03,
+        300.02,
+        "a1663776"
+       ],
+       [
+        2.04,
+        301.02,
+        "a1663776"
+       ],
+       [
+        3.05,
+        302.02,
+        "a1663776"
+       ],
+       [
+        4.06,
+        303.02,
+        "a1663776"
+       ],
+       [
+        5.08,
+        304.02,
+        "a1663776"
+       ],
+       [
+        6.09,
+        305.02,
+        "a1663776"
+       ],
+       [
+        7.1,
+        306.02,
+        "a1663776"
+       ]
+      ],
+      "eerst_een_melding_op_0": true,
+      "knop": "Resume"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 307.21,
+      "laatste_gemelde_positie_s": 306.02,
+      "tolerantie_s": 15.0
+     },
+     "direct_play": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 6.0,
+      "posities_s": [
+       0.01,
+       1.01,
+       2.01,
+       3.01,
+       4.01,
+       5.01,
+       6.01
+      ],
+      "transcode": null,
+      "client": "Jellyfin for Android",
+      "versie": "2.7.3-jl.1",
+      "item": "hero"
+     },
+     "transcode": {
+      "uitkomst": "geslaagd",
+      "methode": "Transcode",
+      "opgelopen_s": 6.0,
+      "posities_s": [
+       0.08,
+       1.08,
+       2.08,
+       3.08,
+       4.08,
+       5.08,
+       6.08
+      ],
+      "transcode": {
+       "VideoCodec": "h264",
+       "AudioCodec": "mp3",
+       "Container": "ts",
+       "IsVideoDirect": false,
+       "IsAudioDirect": true,
+       "TranscodeReasons": [
+        "ContainerNotSupported",
+        "VideoCodecNotSupported",
+        "AudioCodecNotSupported"
+       ],
+       "HardwareAccelerationType": "none"
+      },
+      "client": "Jellyfin for Android",
+      "versie": "2.7.3-jl.1",
+      "item": "sintel-30s-mpeg4-mp3",
+      "pogingen": [
+       {
+        "item": "sintel-30s-mpeg4-mp3",
+        "methode": "Transcode",
+        "uitkomst": "geslaagd",
+        "reden": null
+       }
+      ]
+     },
+     "ondertitel_voorkeur": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 2,
+      "gemeld": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "nl_spoor": 2,
+      "server_standaard": 2,
+      "item": "sintel-60s-referentie",
+      "afspeelmethode": "DirectPlay"
+     },
+     "ondertitel_extern": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 1,
+      "gemeld": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "route": "PlayNow met subtitleStreamIndex"
+     },
+     "ondertitel_wisselen_op_afstand": {
+      "uitkomst": "mislukt",
+      "verwacht_index": 0,
+      "gemeld": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "reden": "client meldde het verwachte ondertitelspoor niet",
+      "informatief": true
+     },
+     "skip_segmenten": {
+      "uitkomst": "niet_aanwezig",
+      "aantallen": {
+       "B03 Testserie S01E01": 0,
+       "B03 Testserie S01E02": 0,
+       "B03 Testserie S01E03": 0,
+       "B03 Testserie S02E01": 0,
+       "B03 Testserie S02E02": 0
+      },
+      "reden": "capability_unavailable: de server levert geen mediasegmenten (Jellyfin 12.4 heeft geen ingebouwde segmentprovider en de Jelly Leon-plugin 12.4.0-jl.0 implementeert er geen; F6 volgt in P4) — skipknoppen niet beproefd"
+     }
+    },
+    "boot_s": 30.2,
+    "bestuurbare_sessies_gezien": 1,
+    "gast": {
+     "meminfo_kib": {
+      "MemTotal": 2531960,
+      "MemAvailable": 1077388,
+      "SwapTotal": 1898964,
+      "SwapFree": 1419988
+     },
+     "logcat": [
+      "12-01 11:58:42.322   178   178 I lowmemorykiller: Using psi monitors for memory pressure detection",
+      "12-01 11:58:42.323   178   178 I lowmemorykiller: Process polling is supported",
+      "12-01 11:58:42.323   178   178 I lowmemorykiller: Process reaper initialized with 2 threads in the pool",
+      "12-01 11:59:00.306   597   633 I ActivityManager: Connection with lmkd established",
+      "12-01 11:59:00.306   178   178 I lowmemorykiller: lmkd data connection established",
+      "12-01 11:59:03.797   597  1074 I am_low_memory: 3",
+      "12-01 11:59:05.113   178   178 I lowmemorykiller: lmkd data connection established",
+      "12-01 11:59:05.118   178   178 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+      "12-01 11:59:05.118   178   178 I lowmemorykiller: lmkd data connection dropped",
+      "12-01 11:59:05.118   178   178 I lowmemorykiller: closing lmkd data connection",
+      "12-01 11:59:13.365   597   656 I ActivityManager: Killing 1436:com.google.android.ext.services/u0a189 (adj 0): change com.google.android.ext.services",
+      "12-01 11:59:13.366   597   656 I am_kill : [0,1436,com.google.android.ext.services,0,change com.google.android.ext.services,83280]",
+      "12-01 11:59:13.670   597   656 I ActivityManager: Killing 2159:com.google.android.devicelockcontroller/u0a191 (adj 100): change com.google.android.devicelockcontroller",
+      "12-01 11:59:13.671   597   656 I am_kill : [0,2159,com.google.android.devicelockcontroller,100,change com.google.android.devicelockcontroller,102596]",
+      "12-01 11:59:13.692   597   656 I ActivityManager: Killing 3068:com.android.nfc/1027 (adj 905): change com.android.nfc",
+      "12-01 11:59:13.692   597   656 I am_kill : [0,3068,com.android.nfc,905,change com.android.nfc,79032]",
+      "12-01 11:59:13.954   597   656 I ActivityManager: Killing 2592:com.google.android.settings.intelligence/u0a140 (adj 0): change com.google.android.settings.intelligence",
+      "12-01 11:59:13.954   597   656 I am_kill : [0,2592,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence,97236]",
+      "12-01 11:59:14.166   597   656 I ActivityManager: Killing 3138:com.google.android.healthconnect.controller/u0a194 (adj 0): change com.google.android.healthconnect.controller",
+      "12-01 11:59:14.166   597   656 I am_kill : [0,3138,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,82776]"
+     ],
+     "hw_ramsize_mib": "2560"
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4295647232,
+     "oom": 0,
+     "oom_kill": 0,
+     "stat_max_bytes": {
+      "anon": 4136521728,
+      "file": 874283008,
+      "kernel": 42274816,
+      "shmem": 4096
+     }
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": [
+      "skip_segmenten"
+     ]
+    },
+    "server": {
+     "versie": "12.4.0",
+     "product": "Jellyfin Server",
+     "image_id": "sha256:bb9b6ff625324d333b3354ba773e33df18fd72ad339f20b8be284865feaf8133",
+     "inrichting": {
+      "scan_s": 7.2,
+      "items": 10,
+      "kijkgeschiedenis": {
+       "hervatpunt": {
+        "item": "tears_of_steel",
+        "positie_s": 300.0
+       },
+       "gezien": {
+        "item": "hero",
+        "aantal": 2
+       },
+       "favoriet": {
+        "item": "sintel-60s-referentie"
+       },
+       "controle_na_zaaien": {
+        "hervatlijst": [
+         "tears_of_steel"
+        ],
+        "hervat_ticks": 3000000000,
+        "gezien_aantal": 2,
+        "favoriet": true
+       }
+      }
+     }
+    }
+   },
+   "tv": {
+    "client": "androidtv 0.19.10-jl.1 (fork, org.jellyfin.androidtv.jellyleon)",
+    "bediend": "fork",
+    "emulator": "tv",
+    "systeemimage": "system-images;android-34;android-tv;x86",
+    "apparaat": "tv_720p",
+    "scherm": "standaard",
+    "apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+     "sha256": "1bfd7c6fd941eadcd27c748dedc4d6e4b5c247ef9b49c31533a19b967a5db7a6",
+     "pakket": "org.jellyfin.androidtv.jellyleon",
+     "versionName": "0.19.10-jl.1",
+     "certificaat": "CN=Jelly Leon emulatortest"
+    },
+    "officiele_apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+     "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+     "pakket": "org.jellyfin.androidtv",
+     "versionName": "0.19.10"
+    },
+    "stappen": {
+     "naast_officieel": {
+      "uitkomst": "geslaagd",
+      "pakketten": [
+       "org.jellyfin.androidtv",
+       "org.jellyfin.androidtv.jellyleon"
+      ],
+      "versies": {
+       "org.jellyfin.androidtv": "0.19.10",
+       "org.jellyfin.androidtv.jellyleon": "0.19.10-jl.1"
+      },
+      "installatie": {
+       "officieel": "Performing Streamed Install\nSuccess",
+       "fork": "Performing Streamed Install\nSuccess"
+      }
+     },
+     "inloggen": {
+      "uitkomst": "geslaagd",
+      "stappen": [
+       "serveradres ingevuld",
+       "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+      ],
+      "sessie": {
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10-jl.1",
+       "apparaat": "AOSP TV on x86"
+      }
+     },
+     "bladeren": {
+      "uitkomst": "geslaagd",
+      "gezien": {
+       "films_tegel": true,
+       "series_tegel": true,
+       "verder_kijken_rij": true,
+       "hervatitem_op_startscherm": true,
+       "statusregel": "Showing All items from 'Films' sorted by Name",
+       "teller": "1 | 5",
+       "serie_pagina": {
+        "ok": true,
+        "seizoenen": [],
+        "tv_telling": true
+       }
+      },
+      "verwacht_films": [
+       "hero",
+       "sintel-30s-mpeg2-ac3",
+       "sintel-30s-mpeg4-mp3",
+       "sintel-60s-referentie",
+       "tears_of_steel"
+      ]
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 300.0,
+      "eerste_positie_s": 300.0,
+      "eerste_melding_na_s": 0.01,
+      "geschatte_startpositie_s": 299.99,
+      "afwijking_s": -0.01,
+      "opgelopen_s": 6.62,
+      "posities_s": [
+       300.0,
+       301.0,
+       302.0,
+       303.0,
+       303.62,
+       304.62,
+       305.62,
+       306.62
+      ],
+      "meldingen": [
+       [
+        0.01,
+        300.0,
+        "522485e0"
+       ],
+       [
+        1.03,
+        300.0,
+        "522485e0"
+       ],
+       [
+        2.04,
+        301.0,
+        "522485e0"
+       ],
+       [
+        3.05,
+        302.0,
+        "522485e0"
+       ],
+       [
+        4.06,
+        303.0,
+        "522485e0"
+       ],
+       [
+        5.08,
+        303.62,
+        "522485e0"
+       ],
+       [
+        6.09,
+        304.62,
+        "522485e0"
+       ],
+       [
+        7.1,
+        305.62,
+        "522485e0"
+       ],
+       [
+        8.11,
+        306.62,
+        "522485e0"
+       ]
+      ],
+      "eerst_een_melding_op_0": false,
+      "knop": "Resume from 5:00"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 307.96,
+      "laatste_gemelde_positie_s": 306.62,
+      "tolerantie_s": 15.0
+     },
+     "direct_play": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 6.76,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       2.76,
+       3.76,
+       4.76,
+       5.76,
+       6.76
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "hero"
+     },
+     "transcode": {
+      "uitkomst": "geslaagd",
+      "methode": "Transcode",
+      "opgelopen_s": 6.93,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       2.92,
+       3.92,
+       4.92,
+       5.93,
+       6.93
+      ],
+      "transcode": {
+       "VideoCodec": "h264",
+       "AudioCodec": "mp3",
+       "Container": "ts",
+       "IsVideoDirect": false,
+       "IsAudioDirect": true,
+       "TranscodeReasons": [
+        "ContainerNotSupported",
+        "VideoCodecNotSupported",
+        "AudioCodecNotSupported"
+       ],
+       "HardwareAccelerationType": "none"
+      },
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "sintel-30s-mpeg4-mp3",
+      "pogingen": [
+       {
+        "item": "sintel-30s-mpeg4-mp3",
+        "methode": "Transcode",
+        "uitkomst": "geslaagd",
+        "reden": null
+       }
+      ]
+     },
+     "ondertitel_voorkeur": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 2,
+      "gemeld": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "nl_spoor": 2,
+      "server_standaard": 2,
+      "item": "sintel-60s-referentie",
+      "afspeelmethode": "DirectPlay"
+     },
+     "ondertitel_extern": {
+      "uitkomst": "geslaagd",
+      "route": "SetSubtitleStreamIndex tijdens het afspelen (EN, daarna NL)",
+      "naar_en": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 0,
+       "gemeld": [
+        0
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "naar_nl": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 1,
+       "gemeld": [
+        1
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "bij_start": 0
+     },
+     "skip_segmenten": {
+      "uitkomst": "niet_aanwezig",
+      "aantallen": {
+       "B03 Testserie S01E01": 0,
+       "B03 Testserie S01E02": 0,
+       "B03 Testserie S01E03": 0,
+       "B03 Testserie S02E01": 0,
+       "B03 Testserie S02E02": 0
+      },
+      "reden": "capability_unavailable: de server levert geen mediasegmenten (Jellyfin 12.4 heeft geen ingebouwde segmentprovider en de Jelly Leon-plugin 12.4.0-jl.0 implementeert er geen; F6 volgt in P4) — skipknoppen niet beproefd"
+     }
+    },
+    "boot_s": 26.3,
+    "bestuurbare_sessies_gezien": 1,
+    "gast": {
+     "meminfo_kib": {
+      "MemTotal": 2021092,
+      "MemAvailable": 948076,
+      "SwapTotal": 1515812,
+      "SwapFree": 1409060
+     },
+     "logcat": [
+      "12-01 12:03:07.037   154   154 I lowmemorykiller: lmkd data connection established",
+      "12-01 12:03:07.037   512   544 I ActivityManager: Connection with lmkd established",
+      "12-01 12:03:11.437   512   580 I am_low_memory: 4",
+      "12-01 12:03:13.506   512   565 I ActivityManager: Killing 2137:com.android.intentresolver/u0a64 (adj 0): change com.android.intentresolver",
+      "12-01 12:03:13.506   512   565 I am_kill : [0,2137,com.android.intentresolver,0,change com.android.intentresolver]"
+     ],
+     "hw_ramsize_mib": "2048"
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4295036928,
+     "oom": 0,
+     "oom_kill": 0,
+     "stat_max_bytes": {
+      "anon": 3400671232,
+      "file": 1491263488,
+      "kernel": 38305792,
+      "shmem": 4096
+     }
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": [
+      "skip_segmenten"
+     ]
+    },
+    "server": {
+     "versie": "12.4.0",
+     "product": "Jellyfin Server",
+     "image_id": "sha256:bb9b6ff625324d333b3354ba773e33df18fd72ad339f20b8be284865feaf8133",
+     "inrichting": {
+      "scan_s": 7.2,
+      "items": 10,
+      "kijkgeschiedenis": {
+       "hervatpunt": {
+        "item": "tears_of_steel",
+        "positie_s": 300.0
+       },
+       "gezien": {
+        "item": "hero",
+        "aantal": 2
+       },
+       "favoriet": {
+        "item": "sintel-60s-referentie"
+       },
+       "controle_na_zaaien": {
+        "hervatlijst": [
+         "tears_of_steel"
+        ],
+        "hervat_ticks": 3000000000,
+        "gezien_aantal": 2,
+        "favoriet": true
+       }
+      }
+     }
+    }
+   },
+   "tv36": {
+    "client": "androidtv 0.19.10-jl.1 (fork, org.jellyfin.androidtv.jellyleon)",
+    "bediend": "fork",
+    "emulator": "tv36",
+    "systeemimage": "system-images;android-36;android-tv;x86_64",
+    "apparaat": "tv_720p",
+    "scherm": "standaard",
+    "apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+     "sha256": "1bfd7c6fd941eadcd27c748dedc4d6e4b5c247ef9b49c31533a19b967a5db7a6",
+     "pakket": "org.jellyfin.androidtv.jellyleon",
+     "versionName": "0.19.10-jl.1",
+     "certificaat": "CN=Jelly Leon emulatortest"
+    },
+    "officiele_apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+     "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+     "pakket": "org.jellyfin.androidtv",
+     "versionName": "0.19.10"
+    },
+    "stappen": {
+     "naast_officieel": {
+      "uitkomst": "geslaagd",
+      "pakketten": [
+       "org.jellyfin.androidtv",
+       "org.jellyfin.androidtv.jellyleon"
+      ],
+      "versies": {
+       "org.jellyfin.androidtv": "0.19.10",
+       "org.jellyfin.androidtv.jellyleon": "0.19.10-jl.1"
+      },
+      "installatie": {
+       "officieel": "Performing Streamed Install\nSuccess",
+       "fork": "Performing Streamed Install\nSuccess"
+      }
+     },
+     "inloggen": {
+      "uitkomst": "geslaagd",
+      "stappen": [
+       "serveradres ingevuld",
+       "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+      ],
+      "sessie": {
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10-jl.1",
+       "apparaat": "sdk_google_atv64_x86_64"
+      }
+     },
+     "bladeren": {
+      "uitkomst": "geslaagd",
+      "gezien": {
+       "films_tegel": true,
+       "series_tegel": true,
+       "verder_kijken_rij": true,
+       "hervatitem_op_startscherm": true,
+       "statusregel": "Showing All items from 'Films' sorted by Name",
+       "teller": "1 | 5",
+       "serie_pagina": {
+        "ok": true,
+        "seizoenen": [],
+        "tv_telling": true
+       }
+      },
+      "verwacht_films": [
+       "hero",
+       "sintel-30s-mpeg2-ac3",
+       "sintel-30s-mpeg4-mp3",
+       "sintel-60s-referentie",
+       "tears_of_steel"
+      ]
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 300.0,
+      "eerste_positie_s": 300.0,
+      "eerste_melding_na_s": 0.01,
+      "geschatte_startpositie_s": 299.99,
+      "afwijking_s": -0.01,
+      "opgelopen_s": 6.57,
+      "posities_s": [
+       300.0,
+       301.0,
+       302.0,
+       302.57,
+       303.57,
+       304.57,
+       305.57,
+       306.57
+      ],
+      "meldingen": [
+       [
+        0.01,
+        300.0,
+        "f30424dd"
+       ],
+       [
+        1.03,
+        300.0,
+        "f30424dd"
+       ],
+       [
+        2.04,
+        301.0,
+        "f30424dd"
+       ],
+       [
+        3.05,
+        302.0,
+        "f30424dd"
+       ],
+       [
+        4.06,
+        302.57,
+        "f30424dd"
+       ],
+       [
+        5.08,
+        303.57,
+        "f30424dd"
+       ],
+       [
+        6.1,
+        304.57,
+        "f30424dd"
+       ],
+       [
+        7.11,
+        305.57,
+        "f30424dd"
+       ],
+       [
+        8.12,
+        306.57,
+        "f30424dd"
+       ]
+      ],
+      "eerst_een_melding_op_0": false,
+      "knop": "Resume from 5:00"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 308.02,
+      "laatste_gemelde_positie_s": 306.57,
+      "tolerantie_s": 15.0
+     },
+     "direct_play": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 6.8,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       2.81,
+       3.81,
+       4.81,
+       5.8,
+       6.8
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "hero"
+     },
+     "transcode": {
+      "uitkomst": "geslaagd",
+      "methode": "Transcode",
+      "opgelopen_s": 6.02,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       3.02,
+       4.02,
+       5.02,
+       6.02
+      ],
+      "transcode": {
+       "VideoCodec": "h264",
+       "AudioCodec": "mp3",
+       "Container": "ts",
+       "IsVideoDirect": false,
+       "IsAudioDirect": true,
+       "TranscodeReasons": [
+        "ContainerNotSupported",
+        "VideoCodecNotSupported",
+        "AudioCodecNotSupported"
+       ],
+       "HardwareAccelerationType": "none"
+      },
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "sintel-30s-mpeg4-mp3",
+      "pogingen": [
+       {
+        "item": "sintel-30s-mpeg4-mp3",
+        "methode": "Transcode",
+        "uitkomst": "geslaagd",
+        "reden": null
+       }
+      ]
+     },
+     "ondertitel_voorkeur": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 2,
+      "gemeld": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "nl_spoor": 2,
+      "server_standaard": 2,
+      "item": "sintel-60s-referentie",
+      "afspeelmethode": "DirectPlay"
+     },
+     "ondertitel_extern": {
+      "uitkomst": "geslaagd",
+      "route": "SetSubtitleStreamIndex tijdens het afspelen (EN, daarna NL)",
+      "naar_en": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 0,
+       "gemeld": [
+        0
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "naar_nl": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 1,
+       "gemeld": [
+        1
+       ],
+       "eerst_gemeld_na_s": 3.03
+      },
+      "bij_start": 0
+     },
+     "skip_segmenten": {
+      "uitkomst": "niet_aanwezig",
+      "aantallen": {
+       "B03 Testserie S01E01": 0,
+       "B03 Testserie S01E02": 0,
+       "B03 Testserie S01E03": 0,
+       "B03 Testserie S02E01": 0,
+       "B03 Testserie S02E02": 0
+      },
+      "reden": "capability_unavailable: de server levert geen mediasegmenten (Jellyfin 12.4 heeft geen ingebouwde segmentprovider en de Jelly Leon-plugin 12.4.0-jl.0 implementeert er geen; F6 volgt in P4) — skipknoppen niet beproefd"
+     }
+    },
+    "boot_s": 27.6,
+    "bestuurbare_sessies_gezien": 1,
+    "gast": {
+     "meminfo_kib": {
+      "MemTotal": 2018816,
+      "MemAvailable": 947068,
+      "SwapTotal": 1514108,
+      "SwapFree": 1260156
+     },
+     "logcat": [
+      "12-01 12:05:54.796   664   697 I ActivityManager: Connection with lmkd established",
+      "12-01 12:05:57.552   664   749 I am_low_memory: 3",
+      "12-01 12:05:58.019   224   224 I lowmemorykiller: lmkd data connection established",
+      "12-01 12:05:58.022   224   224 E lmkd    : memevent failed to attach bpf program to android_vendor_lmk/android_trigger_vendor_lmk_kill tracepoint: No such file or directory",
+      "12-01 12:05:58.022   224   224 I lowmemorykiller: Failed to register android_vendor_kill memevents",
+      "12-01 12:05:58.022   224   224 E lmkd    : memevent failed to attach bpf program to kmem/mm_calculate_totalreserve_pages tracepoint: No such file or directory",
+      "12-01 12:05:58.022   224   224 I lowmemorykiller: update_zoneinfo memevents are not supported",
+      "12-01 12:05:58.022   224   224 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+      "12-01 12:05:58.022   224   224 I lowmemorykiller: lmkd data connection dropped",
+      "12-01 12:05:58.022   224   224 I lowmemorykiller: closing lmkd data connection",
+      "12-01 12:05:59.676   664   720 I ActivityManager: Killing 1322:com.google.android.ext.services/u0a69 (adj 0): change com.google.android.ext.services",
+      "12-01 12:05:59.676   664   720 I am_kill : [0,1322,com.google.android.ext.services,0,change com.google.android.ext.services,107728]",
+      "12-01 12:06:00.473   664   720 I ActivityManager: Killing 2157:com.android.nfc/1027 (adj 0): change com.android.nfc",
+      "12-01 12:06:00.473   664   720 I am_kill : [0,2157,com.android.nfc,0,change com.android.nfc,102480]",
+      "12-01 12:06:01.068   664   720 I ActivityManager: Killing 2456:com.google.android.healthconnect.controller/u0a85 (adj 905): change com.google.android.healthconnect.controller",
+      "12-01 12:06:01.068   664   720 I am_kill : [0,2456,com.google.android.healthconnect.controller,905,change com.google.android.healthconnect.controller,109904]",
+      "12-01 12:06:01.169   664   720 I ActivityManager: Killing 2475:com.google.android.nfc/1027 (adj 905): change com.google.android.nfc",
+      "12-01 12:06:01.169   664   720 I am_kill : [0,2475,com.google.android.nfc,905,change com.google.android.nfc,106704]"
+     ],
+     "hw_ramsize_mib": "2048"
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4294983680,
+     "oom": 0,
+     "oom_kill": 0,
+     "stat_max_bytes": {
+      "anon": 3422224384,
+      "file": 1197457408,
+      "kernel": 39165952,
+      "shmem": 4096
+     }
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": [
+      "skip_segmenten"
+     ]
+    },
+    "server": {
+     "versie": "12.4.0",
+     "product": "Jellyfin Server",
+     "image_id": "sha256:bb9b6ff625324d333b3354ba773e33df18fd72ad339f20b8be284865feaf8133",
+     "inrichting": {
+      "scan_s": 7.2,
+      "items": 10,
+      "kijkgeschiedenis": {
+       "hervatpunt": {
+        "item": "tears_of_steel",
+        "positie_s": 300.0
+       },
+       "gezien": {
+        "item": "hero",
+        "aantal": 2
+       },
+       "favoriet": {
+        "item": "sintel-60s-referentie"
+       },
+       "controle_na_zaaien": {
+        "hervatlijst": [
+         "tears_of_steel"
+        ],
+        "hervat_ticks": 3000000000,
+        "gezien_aantal": 2,
+        "favoriet": true
+       }
+      }
+     }
+    }
+   }
+  },
+  "stock": {
+   "telefoon": {
+    "client": "android 2.7.3-jl.1 (fork, org.jellyfin.mobile.jellyleon)",
+    "bediend": "fork",
+    "emulator": "telefoon",
+    "systeemimage": "system-images;android-35;google_apis;x86_64",
+    "apparaat": "pixel_6",
+    "scherm": {
+     "hw.lcd.width": "720",
+     "hw.lcd.height": "1600",
+     "hw.lcd.density": "280"
+    },
+    "apk": {
+     "bestand": "jellyfin-android-v2.7.3-jl.1-libre-release-testsleutel.apk",
+     "sha256": "ddd6c720dcc2d735e7e5cebe8f532f3546b09848b642acaef5371763c92f2da7",
+     "pakket": "org.jellyfin.mobile.jellyleon",
+     "versionName": "2.7.3-jl.1",
+     "certificaat": "CN=Jelly Leon emulatortest"
+    },
+    "officiele_apk": {
+     "bestand": "jellyfin-android-v2.7.3-libre-release.apk",
+     "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f",
+     "pakket": "org.jellyfin.mobile",
+     "versionName": "2.7.3"
+    },
+    "stappen": {
+     "naast_officieel": {
+      "uitkomst": "geslaagd",
+      "pakketten": [
+       "org.jellyfin.mobile",
+       "org.jellyfin.mobile.jellyleon"
+      ],
+      "versies": {
+       "org.jellyfin.mobile": "2.7.3",
+       "org.jellyfin.mobile.jellyleon": "2.7.3-jl.1"
+      },
+      "installatie": {
+       "officieel": "Performing Streamed Install\nSuccess",
+       "fork": "Performing Streamed Install\nSuccess"
+      }
+     },
+     "inloggen": {
+      "uitkomst": "geslaagd",
+      "stappen": [
+       "serveradres ingevuld (Connect to Server)",
+       "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+      ],
+      "sessie": {
+       "client": "Jellyfin for Android",
+       "versie": "2.7.3-jl.1",
+       "apparaat": "sdk_gphone64_x86_64"
+      }
+     },
+     "bladeren": {
+      "uitkomst": "geslaagd",
+      "gezien": {
+       "films_tegel": true,
+       "series_tegel": true,
+       "verder_kijken_rij": true,
+       "hervatitem_op_startscherm": true,
+       "films_in_bibliotheek": [
+        "hero",
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "serie_pagina": {
+        "ok": true,
+        "seizoenen": [
+         "Season 1",
+         "Season 1",
+         "Season 1",
+         "Season 2",
+         "Season 2",
+         "Season 2"
+        ],
+        "tv_telling": false
+       }
+      },
+      "verwacht_films": [
+       "hero",
+       "sintel-30s-mpeg2-ac3",
+       "sintel-30s-mpeg4-mp3",
+       "sintel-60s-referentie",
+       "tears_of_steel"
+      ]
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 300.0,
+      "eerste_positie_s": 300.0,
+      "eerste_melding_na_s": 0.01,
+      "geschatte_startpositie_s": 299.99,
+      "afwijking_s": -0.01,
+      "opgelopen_s": 6.0,
+      "posities_s": [
+       300.0,
+       300.02,
+       301.02,
+       302.02,
+       303.02,
+       304.02,
+       305.02,
+       306.02
+      ],
+      "meldingen": [
+       [
+        0.01,
+        300.0,
+        "fa3bfd0f"
+       ],
+       [
+        1.02,
+        300.02,
+        "fa3bfd0f"
+       ],
+       [
+        2.03,
+        301.02,
+        "fa3bfd0f"
+       ],
+       [
+        3.05,
+        302.02,
+        "fa3bfd0f"
+       ],
+       [
+        4.05,
+        303.02,
+        "fa3bfd0f"
+       ],
+       [
+        5.06,
+        304.02,
+        "fa3bfd0f"
+       ],
+       [
+        6.07,
+        305.02,
+        "fa3bfd0f"
+       ],
+       [
+        7.08,
+        306.02,
+        "fa3bfd0f"
+       ]
+      ],
+      "eerst_een_melding_op_0": false,
+      "knop": "Resume"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 306.99,
+      "laatste_gemelde_positie_s": 306.02,
+      "tolerantie_s": 15.0
+     },
+     "direct_play": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 6.0,
+      "posities_s": [
+       0.0,
+       0.01,
+       1.01,
+       2.01,
+       3.01,
+       4.01,
+       5.01,
+       6.01
+      ],
+      "transcode": null,
+      "client": "Jellyfin for Android",
+      "versie": "2.7.3-jl.1",
+      "item": "hero"
+     },
+     "transcode": {
+      "uitkomst": "geslaagd",
+      "methode": "Transcode",
+      "opgelopen_s": 6.0,
+      "posities_s": [
+       0.08,
+       1.08,
+       2.08,
+       3.08,
+       4.08,
+       5.08,
+       6.08
+      ],
+      "transcode": {
+       "VideoCodec": "h264",
+       "AudioCodec": "mp3",
+       "Container": "ts",
+       "IsVideoDirect": false,
+       "IsAudioDirect": true,
+       "TranscodeReasons": [
+        "ContainerNotSupported",
+        "VideoCodecNotSupported",
+        "AudioCodecNotSupported"
+       ],
+       "HardwareAccelerationType": "none"
+      },
+      "client": "Jellyfin for Android",
+      "versie": "2.7.3-jl.1",
+      "item": "sintel-30s-mpeg4-mp3",
+      "pogingen": [
+       {
+        "item": "sintel-30s-mpeg4-mp3",
+        "methode": "Transcode",
+        "uitkomst": "geslaagd",
+        "reden": null
+       }
+      ]
+     },
+     "ondertitel_voorkeur": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 2,
+      "gemeld": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "nl_spoor": 2,
+      "server_standaard": 2,
+      "item": "sintel-60s-referentie",
+      "afspeelmethode": "DirectPlay"
+     },
+     "ondertitel_extern": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 1,
+      "gemeld": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "route": "PlayNow met subtitleStreamIndex"
+     },
+     "ondertitel_wisselen_op_afstand": {
+      "uitkomst": "mislukt",
+      "verwacht_index": 0,
+      "gemeld": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "reden": "client meldde het verwachte ondertitelspoor niet",
+      "informatief": true
+     },
+     "skip_segmenten": {
+      "uitkomst": "niet_aanwezig",
+      "aantallen": {
+       "B03 Testserie S01E01": 0,
+       "B03 Testserie S01E02": 0,
+       "B03 Testserie S01E03": 0,
+       "B03 Testserie S02E01": 0,
+       "B03 Testserie S02E02": 0
+      },
+      "reden": "capability_unavailable: de server levert geen mediasegmenten (Jellyfin 12.4 heeft geen ingebouwde segmentprovider en de Jelly Leon-plugin 12.4.0-jl.0 implementeert er geen; F6 volgt in P4) — skipknoppen niet beproefd"
+     }
+    },
+    "boot_s": 25.6,
+    "bestuurbare_sessies_gezien": 1,
+    "gast": {
+     "meminfo_kib": {
+      "MemTotal": 2531956,
+      "MemAvailable": 1087808,
+      "SwapTotal": 1898960,
+      "SwapFree": 1403856
+     },
+     "logcat": [
+      "12-01 12:08:41.818   182   182 I lowmemorykiller: lmkd data connection established",
+      "12-01 12:08:41.822   182   182 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+      "12-01 12:08:41.822   182   182 I lowmemorykiller: lmkd data connection dropped",
+      "12-01 12:08:41.822   182   182 I lowmemorykiller: closing lmkd data connection",
+      "12-01 12:08:47.835   182   182 I lowmemorykiller: Kill 'com.android.cellbroadcastreceiver' (1656), uid 10108, oom_score_adj 985 to free 99012kB rss, 4096kB swap; reason: low watermark is breached",
+      "12-01 12:08:47.839   182   182 I lowmemorykiller: Kill 'com.google.android.cellbroadcastreceiver' (1501), uid 10198, oom_score_adj 975 to free 107716kB rss, 4480kB swap; reason: low watermark is breached",
+      "12-01 12:08:47.847   182   182 I lowmemorykiller: Kill 'com.android.managedprovisioning' (1935), uid 10102, oom_score_adj 965 to free 102980kB rss, 5248kB swap; reason: low watermark is breached",
+      "12-01 12:08:47.851   182   182 I lowmemorykiller: Kill 'com.android.externalstorage' (2023), uid 10104, oom_score_adj 955 to free 102212kB rss, 3584kB swap; reason: low watermark is breached",
+      "12-01 12:08:47.866   182   187 W lowmemorykiller: Failed to open /proc/1656/task; errno=2: process pid(1656) might have died",
+      "12-01 12:08:47.866   182   187 E lowmemorykiller: process_mrelease 1656 failed: No such process",
+      "12-01 12:08:47.867   182   186 W lowmemorykiller: Failed to open /proc/1501/task; errno=2: process pid(1501) might have died",
+      "12-01 12:08:47.867   182   186 E lowmemorykiller: process_mrelease 1501 failed: No such process",
+      "12-01 12:08:47.977   182   182 I lowmemorykiller: Kill 'com.google.android.documentsui' (2069), uid 10096, oom_score_adj 945 to free 118596kB rss, 2816kB swap; reason: low watermark is breached",
+      "12-01 12:08:47.997   182   182 I lowmemorykiller: Kill 'com.android.printspooler' (1640), uid 10126, oom_score_adj 935 to free 100676kB rss, 4608kB swap; reason: low watermark is breached",
+      "12-01 12:08:48.002   182   187 W lowmemorykiller: Failed to open /proc/2069/task; errno=2: process pid(2069) might have died",
+      "12-01 12:08:48.002   182   187 E lowmemorykiller: process_mrelease 2069 failed: No such process",
+      "12-01 12:08:48.009   182   186 E lowmemorykiller: process_mrelease 1640 failed: No such process",
+      "12-01 12:08:48.012   182   182 I lowmemorykiller: Kill 'com.android.settings' (1179), uid 1000, oom_score_adj 925 to free 162212kB rss, 3840kB swap; reason: low watermark is breached",
+      "12-01 12:08:48.163   182   182 I lowmemorykiller: Kill 'com.google.android.googlesdksetup' (1710), uid 10171, oom_score_adj 915 to free 98116kB rss, 20096kB swap; reason: low watermark is breached",
+      "12-01 12:08:48.173   182   182 I lowmemorykiller: Kill 'com.android.keychain' (1775), uid 1000, oom_score_adj 905 to free 82372kB rss, 19968kB swap; reason: low watermark is breached",
+      "12-01 12:08:48.190   182   187 E lowmemorykiller: process_mrelease 1775 failed: No such process",
+      "12-01 12:08:48.190   182   186 E lowmemorykiller: process_mrelease 1710 failed: No such process",
+      "12-01 12:08:50.499   597   650 I ActivityManager: Killing 1460:com.google.android.ext.services/u0a196 (adj 100): change com.google.android.ext.services",
+      "12-01 12:08:50.499   597   650 I am_kill : [0,1460,com.google.android.ext.services,100,change com.google.android.ext.services,87620]",
+      "12-01 12:08:51.069   597   650 I ActivityManager: Killing 2280:com.google.android.settings.intelligence/u0a140 (adj 0): change com.google.android.settings.intelligence",
+      "12-01 12:08:51.069   597   650 I am_kill : [0,2280,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence,107716]",
+      "12-01 12:08:51.151   597   650 I ActivityManager: Killing 2143:com.google.android.devicelockcontroller/u0a186 (adj 100): change com.google.android.devicelockcontroller",
+      "12-01 12:08:51.151   597   650 I am_kill : [0,2143,com.google.android.devicelockcontroller,100,change com.google.android.devicelockcontroller,105348]",
+      "12-01 12:08:51.236   597   650 I ActivityManager: Killing 3116:com.android.nfc/1027 (adj 0): change com.android.nfc",
+      "12-01 12:08:51.236   597   650 I am_kill : [0,3116,com.android.nfc,0,change com.android.nfc,82840]",
+      "12-01 12:08:51.944   597   650 I ActivityManager: Killing 3233:com.google.android.healthconnect.controller/u0a202 (adj 0): change com.google.android.healthconnect.controller",
+      "12-01 12:08:51.945   597   650 I am_kill : [0,3233,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,83172]"
+     ],
+     "hw_ramsize_mib": "2560"
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4296003584,
+     "oom": 0,
+     "oom_kill": 0,
+     "stat_max_bytes": {
+      "anon": 4136374272,
+      "file": 862855168,
+      "kernel": 40800256,
+      "shmem": 4096
+     }
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": [
+      "skip_segmenten"
+     ]
+    },
+    "server": {
+     "versie": "12.4.0",
+     "product": "Jellyfin Server",
+     "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+     "inrichting": {
+      "scan_s": 7.2,
+      "items": 10,
+      "kijkgeschiedenis": {
+       "hervatpunt": {
+        "item": "tears_of_steel",
+        "positie_s": 300.0
+       },
+       "gezien": {
+        "item": "hero",
+        "aantal": 2
+       },
+       "favoriet": {
+        "item": "sintel-60s-referentie"
+       },
+       "controle_na_zaaien": {
+        "hervatlijst": [
+         "tears_of_steel"
+        ],
+        "hervat_ticks": 3000000000,
+        "gezien_aantal": 2,
+        "favoriet": true
+       }
+      }
+     }
+    }
+   },
+   "tv": {
+    "client": "androidtv 0.19.10-jl.1 (fork, org.jellyfin.androidtv.jellyleon)",
+    "bediend": "fork",
+    "emulator": "tv",
+    "systeemimage": "system-images;android-34;android-tv;x86",
+    "apparaat": "tv_720p",
+    "scherm": "standaard",
+    "apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+     "sha256": "1bfd7c6fd941eadcd27c748dedc4d6e4b5c247ef9b49c31533a19b967a5db7a6",
+     "pakket": "org.jellyfin.androidtv.jellyleon",
+     "versionName": "0.19.10-jl.1",
+     "certificaat": "CN=Jelly Leon emulatortest"
+    },
+    "officiele_apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+     "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+     "pakket": "org.jellyfin.androidtv",
+     "versionName": "0.19.10"
+    },
+    "stappen": {
+     "naast_officieel": {
+      "uitkomst": "geslaagd",
+      "pakketten": [
+       "org.jellyfin.androidtv",
+       "org.jellyfin.androidtv.jellyleon"
+      ],
+      "versies": {
+       "org.jellyfin.androidtv": "0.19.10",
+       "org.jellyfin.androidtv.jellyleon": "0.19.10-jl.1"
+      },
+      "installatie": {
+       "officieel": "Performing Streamed Install\nSuccess",
+       "fork": "Performing Streamed Install\nSuccess"
+      }
+     },
+     "inloggen": {
+      "uitkomst": "geslaagd",
+      "stappen": [
+       "serveradres ingevuld",
+       "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+      ],
+      "sessie": {
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10-jl.1",
+       "apparaat": "AOSP TV on x86"
+      }
+     },
+     "bladeren": {
+      "uitkomst": "geslaagd",
+      "gezien": {
+       "films_tegel": true,
+       "series_tegel": true,
+       "verder_kijken_rij": true,
+       "hervatitem_op_startscherm": true,
+       "statusregel": "Showing All items from 'Films' sorted by Name",
+       "teller": "1 | 5",
+       "serie_pagina": {
+        "ok": true,
+        "seizoenen": [],
+        "tv_telling": true
+       }
+      },
+      "verwacht_films": [
+       "hero",
+       "sintel-30s-mpeg2-ac3",
+       "sintel-30s-mpeg4-mp3",
+       "sintel-60s-referentie",
+       "tears_of_steel"
+      ]
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 300.0,
+      "eerste_positie_s": 300.0,
+      "eerste_melding_na_s": 0.01,
+      "geschatte_startpositie_s": 299.99,
+      "afwijking_s": -0.01,
+      "opgelopen_s": 6.68,
+      "posities_s": [
+       300.0,
+       301.0,
+       302.0,
+       302.68,
+       303.68,
+       304.68,
+       305.68,
+       306.68
+      ],
+      "meldingen": [
+       [
+        0.01,
+        300.0,
+        "b82cdc20"
+       ],
+       [
+        1.02,
+        300.0,
+        "b82cdc20"
+       ],
+       [
+        2.03,
+        301.0,
+        "b82cdc20"
+       ],
+       [
+        3.04,
+        302.0,
+        "b82cdc20"
+       ],
+       [
+        4.05,
+        302.68,
+        "b82cdc20"
+       ],
+       [
+        5.06,
+        303.68,
+        "b82cdc20"
+       ],
+       [
+        6.07,
+        304.68,
+        "b82cdc20"
+       ],
+       [
+        7.08,
+        305.68,
+        "b82cdc20"
+       ],
+       [
+        8.09,
+        306.68,
+        "b82cdc20"
+       ]
+      ],
+      "eerst_een_melding_op_0": false,
+      "knop": "Resume from 5:00"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 308.01,
+      "laatste_gemelde_positie_s": 306.68,
+      "tolerantie_s": 15.0
+     },
+     "direct_play": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 6.71,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       2.7,
+       3.7,
+       4.7,
+       5.71,
+       6.71
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "hero"
+     },
+     "transcode": {
+      "uitkomst": "geslaagd",
+      "methode": "Transcode",
+      "opgelopen_s": 6.01,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       3.02,
+       4.01,
+       5.01,
+       6.01
+      ],
+      "transcode": {
+       "VideoCodec": "h264",
+       "AudioCodec": "mp3",
+       "Container": "ts",
+       "IsVideoDirect": false,
+       "IsAudioDirect": true,
+       "TranscodeReasons": [
+        "ContainerNotSupported",
+        "VideoCodecNotSupported",
+        "AudioCodecNotSupported"
+       ],
+       "HardwareAccelerationType": "none"
+      },
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "sintel-30s-mpeg4-mp3",
+      "pogingen": [
+       {
+        "item": "sintel-30s-mpeg4-mp3",
+        "methode": "Transcode",
+        "uitkomst": "geslaagd",
+        "reden": null
+       }
+      ]
+     },
+     "ondertitel_voorkeur": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 2,
+      "gemeld": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "nl_spoor": 2,
+      "server_standaard": 2,
+      "item": "sintel-60s-referentie",
+      "afspeelmethode": "DirectPlay"
+     },
+     "ondertitel_extern": {
+      "uitkomst": "geslaagd",
+      "route": "SetSubtitleStreamIndex tijdens het afspelen (EN, daarna NL)",
+      "naar_en": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 0,
+       "gemeld": [
+        0
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "naar_nl": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 1,
+       "gemeld": [
+        1
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "bij_start": 0
+     },
+     "skip_segmenten": {
+      "uitkomst": "niet_aanwezig",
+      "aantallen": {
+       "B03 Testserie S01E01": 0,
+       "B03 Testserie S01E02": 0,
+       "B03 Testserie S01E03": 0,
+       "B03 Testserie S02E01": 0,
+       "B03 Testserie S02E02": 0
+      },
+      "reden": "capability_unavailable: de server levert geen mediasegmenten (Jellyfin 12.4 heeft geen ingebouwde segmentprovider en de Jelly Leon-plugin 12.4.0-jl.0 implementeert er geen; F6 volgt in P4) — skipknoppen niet beproefd"
+     }
+    },
+    "boot_s": 25.2,
+    "bestuurbare_sessies_gezien": 1,
+    "gast": {
+     "meminfo_kib": {
+      "MemTotal": 2021092,
+      "MemAvailable": 999176,
+      "SwapTotal": 1515812,
+      "SwapFree": 1295140
+     },
+     "logcat": [
+      "12-01 12:11:25.461   511   545 I ActivityManager: Connection with lmkd established",
+      "12-01 12:11:25.461   151   151 I lowmemorykiller: lmkd data connection established",
+      "12-01 12:11:29.721   511   951 I am_low_memory: 4",
+      "12-01 12:11:31.581   511   566 I ActivityManager: Killing 2130:com.android.intentresolver/u0a63 (adj 905): change com.android.intentresolver",
+      "12-01 12:11:31.581   511   566 I am_kill : [0,2130,com.android.intentresolver,905,change com.android.intentresolver]"
+     ],
+     "hw_ramsize_mib": "2048"
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4275675136,
+     "oom": 0,
+     "oom_kill": 0,
+     "stat_max_bytes": {
+      "anon": 3421032448,
+      "file": 1197309952,
+      "kernel": 34725888,
+      "shmem": 4096
+     }
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": [
+      "skip_segmenten"
+     ]
+    },
+    "server": {
+     "versie": "12.4.0",
+     "product": "Jellyfin Server",
+     "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+     "inrichting": {
+      "scan_s": 7.2,
+      "items": 10,
+      "kijkgeschiedenis": {
+       "hervatpunt": {
+        "item": "tears_of_steel",
+        "positie_s": 300.0
+       },
+       "gezien": {
+        "item": "hero",
+        "aantal": 2
+       },
+       "favoriet": {
+        "item": "sintel-60s-referentie"
+       },
+       "controle_na_zaaien": {
+        "hervatlijst": [
+         "tears_of_steel"
+        ],
+        "hervat_ticks": 3000000000,
+        "gezien_aantal": 2,
+        "favoriet": true
+       }
+      }
+     }
+    }
+   },
+   "tv36": {
+    "client": "androidtv 0.19.10-jl.1 (fork, org.jellyfin.androidtv.jellyleon)",
+    "bediend": "fork",
+    "emulator": "tv36",
+    "systeemimage": "system-images;android-36;android-tv;x86_64",
+    "apparaat": "tv_720p",
+    "scherm": "standaard",
+    "apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+     "sha256": "1bfd7c6fd941eadcd27c748dedc4d6e4b5c247ef9b49c31533a19b967a5db7a6",
+     "pakket": "org.jellyfin.androidtv.jellyleon",
+     "versionName": "0.19.10-jl.1",
+     "certificaat": "CN=Jelly Leon emulatortest"
+    },
+    "officiele_apk": {
+     "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+     "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+     "pakket": "org.jellyfin.androidtv",
+     "versionName": "0.19.10"
+    },
+    "stappen": {
+     "naast_officieel": {
+      "uitkomst": "geslaagd",
+      "pakketten": [
+       "org.jellyfin.androidtv",
+       "org.jellyfin.androidtv.jellyleon"
+      ],
+      "versies": {
+       "org.jellyfin.androidtv": "0.19.10",
+       "org.jellyfin.androidtv.jellyleon": "0.19.10-jl.1"
+      },
+      "installatie": {
+       "officieel": "Performing Streamed Install\nSuccess",
+       "fork": "Performing Streamed Install\nSuccess"
+      }
+     },
+     "inloggen": {
+      "uitkomst": "geslaagd",
+      "stappen": [
+       "serveradres ingevuld",
+       "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+      ],
+      "sessie": {
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10-jl.1",
+       "apparaat": "sdk_google_atv64_x86_64"
+      }
+     },
+     "bladeren": {
+      "uitkomst": "geslaagd",
+      "gezien": {
+       "films_tegel": true,
+       "series_tegel": true,
+       "verder_kijken_rij": true,
+       "hervatitem_op_startscherm": true,
+       "statusregel": "Showing All items from 'Films' sorted by Name",
+       "teller": "1 | 5",
+       "serie_pagina": {
+        "ok": true,
+        "seizoenen": [],
+        "tv_telling": true
+       }
+      },
+      "verwacht_films": [
+       "hero",
+       "sintel-30s-mpeg2-ac3",
+       "sintel-30s-mpeg4-mp3",
+       "sintel-60s-referentie",
+       "tears_of_steel"
+      ]
+     },
+     "hervatten": {
+      "uitkomst": "mislukt",
+      "hervatpunt_s": 300.0,
+      "eerste_positie_s": 300.0,
+      "eerste_melding_na_s": 0.01,
+      "geschatte_startpositie_s": 299.99,
+      "afwijking_s": -0.01,
+      "opgelopen_s": 8.6,
+      "posities_s": [
+       2.0,
+       302.59,
+       303.59,
+       304.59,
+       305.6,
+       306.6,
+       307.6,
+       308.6
+      ],
+      "meldingen": [
+       [
+        0.01,
+        300.0,
+        "e2d1f6f7"
+       ],
+       [
+        1.02,
+        0.0,
+        "e2d1f6f7"
+       ],
+       [
+        2.03,
+        1.0,
+        "e2d1f6f7"
+       ],
+       [
+        3.04,
+        2.0,
+        "e2d1f6f7"
+       ],
+       [
+        4.05,
+        302.59,
+        "e2d1f6f7"
+       ],
+       [
+        5.06,
+        303.59,
+        "e2d1f6f7"
+       ],
+       [
+        6.07,
+        304.59,
+        "e2d1f6f7"
+       ],
+       [
+        7.08,
+        305.6,
+        "e2d1f6f7"
+       ],
+       [
+        8.09,
+        306.6,
+        "e2d1f6f7"
+       ],
+       [
+        9.1,
+        307.6,
+        "e2d1f6f7"
+       ],
+       [
+        10.1,
+        308.6,
+        "e2d1f6f7"
+       ]
+      ],
+      "eerst_een_melding_op_0": false,
+      "reden": "positie liep niet op (opgelopen 8.6 s)",
+      "knop": "Resume from 5:00"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 309.98,
+      "laatste_gemelde_positie_s": 308.6,
+      "tolerantie_s": 15.0
+     },
+     "direct_play": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 6.73,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       2.73,
+       3.73,
+       4.73,
+       5.73,
+       6.73
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "hero"
+     },
+     "transcode": {
+      "uitkomst": "geslaagd",
+      "methode": "Transcode",
+      "opgelopen_s": 6.02,
+      "posities_s": [
+       0.0,
+       1.0,
+       2.0,
+       3.02,
+       4.02,
+       5.02,
+       6.02
+      ],
+      "transcode": {
+       "VideoCodec": "h264",
+       "AudioCodec": "mp3",
+       "Container": "ts",
+       "IsVideoDirect": false,
+       "IsAudioDirect": true,
+       "TranscodeReasons": [
+        "ContainerNotSupported",
+        "VideoCodecNotSupported",
+        "AudioCodecNotSupported"
+       ],
+       "HardwareAccelerationType": "none"
+      },
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1",
+      "item": "sintel-30s-mpeg4-mp3",
+      "pogingen": [
+       {
+        "item": "sintel-30s-mpeg4-mp3",
+        "methode": "Transcode",
+        "uitkomst": "geslaagd",
+        "reden": null
+       }
+      ]
+     },
+     "ondertitel_voorkeur": {
+      "uitkomst": "geslaagd",
+      "verwacht_index": 2,
+      "gemeld": [
+       2,
+       2,
+       2,
+       2,
+       2,
+       2
+      ],
+      "eerst_gemeld_na_s": 1.02,
+      "nl_spoor": 2,
+      "server_standaard": 2,
+      "item": "sintel-60s-referentie",
+      "afspeelmethode": "DirectPlay"
+     },
+     "ondertitel_extern": {
+      "uitkomst": "geslaagd",
+      "route": "SetSubtitleStreamIndex tijdens het afspelen (EN, daarna NL)",
+      "naar_en": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 0,
+       "gemeld": [
+        0
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "naar_nl": {
+       "uitkomst": "geslaagd",
+       "verwacht_index": 1,
+       "gemeld": [
+        1
+       ],
+       "eerst_gemeld_na_s": 3.04
+      },
+      "bij_start": 0
+     },
+     "skip_segmenten": {
+      "uitkomst": "niet_aanwezig",
+      "aantallen": {
+       "B03 Testserie S01E01": 0,
+       "B03 Testserie S01E02": 0,
+       "B03 Testserie S01E03": 0,
+       "B03 Testserie S02E01": 0,
+       "B03 Testserie S02E02": 0
+      },
+      "reden": "capability_unavailable: de server levert geen mediasegmenten (Jellyfin 12.4 heeft geen ingebouwde segmentprovider en de Jelly Leon-plugin 12.4.0-jl.0 implementeert er geen; F6 volgt in P4) — skipknoppen niet beproefd"
+     }
+    },
+    "boot_s": 27.2,
+    "bestuurbare_sessies_gezien": 1,
+    "gast": {
+     "meminfo_kib": {
+      "MemTotal": 2018820,
+      "MemAvailable": 957640,
+      "SwapTotal": 1514108,
+      "SwapFree": 1268264
+     },
+     "logcat": [
+      "12-01 12:14:11.880   660   697 I ActivityManager: Connection with lmkd established",
+      "12-01 12:14:14.730   660  1120 I am_low_memory: 3",
+      "12-01 12:14:15.200   234   234 I lowmemorykiller: lmkd data connection established",
+      "12-01 12:14:15.201   234   234 E lmkd    : memevent failed to attach bpf program to android_vendor_lmk/android_trigger_vendor_lmk_kill tracepoint: No such file or directory",
+      "12-01 12:14:15.201   234   234 I lowmemorykiller: Failed to register android_vendor_kill memevents",
+      "12-01 12:14:15.201   234   234 E lmkd    : memevent failed to attach bpf program to kmem/mm_calculate_totalreserve_pages tracepoint: No such file or directory",
+      "12-01 12:14:15.201   234   234 I lowmemorykiller: update_zoneinfo memevents are not supported",
+      "12-01 12:14:15.201   234   234 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+      "12-01 12:14:15.202   234   234 I lowmemorykiller: lmkd data connection dropped",
+      "12-01 12:14:15.202   234   234 I lowmemorykiller: closing lmkd data connection",
+      "12-01 12:14:16.718   660   721 I ActivityManager: Killing 1321:com.google.android.ext.services/u0a72 (adj 905): change com.google.android.ext.services",
+      "12-01 12:14:16.718   660   721 I am_kill : [0,1321,com.google.android.ext.services,905,change com.google.android.ext.services,108360]",
+      "12-01 12:14:17.192   660   721 I ActivityManager: Killing 2082:com.android.nfc/1027 (adj 0): change com.android.nfc",
+      "12-01 12:14:17.193   660   721 I am_kill : [0,2082,com.android.nfc,0,change com.android.nfc,102728]",
+      "12-01 12:14:17.847   660   721 I ActivityManager: Killing 2397:com.google.android.healthconnect.controller/u0a73 (adj 0): change com.google.android.healthconnect.controller",
+      "12-01 12:14:17.847   660   721 I am_kill : [0,2397,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,110024]",
+      "12-01 12:14:17.874   660   721 I ActivityManager: Killing 2439:com.google.android.nfc/1027 (adj 0): change com.google.android.nfc",
+      "12-01 12:14:17.874   660   721 I am_kill : [0,2439,com.google.android.nfc,0,change com.google.android.nfc,106952]",
+      "12-01 12:14:19.129   234   234 I lowmemorykiller: Kill 'com.android.keychain' (1481), uid 1000, oom_score_adj 975 to free 105800kB rss, 256kB swap; reason: low watermark is breached",
+      "12-01 12:14:19.157   234   243 E lowmemorykiller: process_mrelease 1481 failed: No such process",
+      "12-01 12:14:19.161   234   234 I lowmemorykiller: Kill 'com.android.externalstorage' (1850), uid 10028, oom_score_adj 965 to free 103752kB rss, 1408kB swap; reason: low watermark is breached",
+      "12-01 12:14:19.191   234   234 I lowmemorykiller: Kill 'com.google.android.photopicker' (1820), uid 10070, oom_score_adj 965 to free 107464kB rss, 1664kB swap; reason: low watermark is breached",
+      "12-01 12:14:19.221   234   243 W lowmemorykiller: Failed to open /proc/1820/task; errno=2: process pid(1820) might have died",
+      "12-01 12:14:19.221   234   243 E lowmemorykiller: process_mrelease 1820 failed: No such process"
+     ],
+     "hw_ramsize_mib": "2048"
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4294995968,
+     "oom": 0,
+     "oom_kill": 0,
+     "stat_max_bytes": {
+      "anon": 3424800768,
+      "file": 1112543232,
+      "kernel": 37937152,
+      "shmem": 4096
+     }
+    },
+    "netwerkafscherming": {
+     "uitkomst": "geslaagd",
+     "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+     "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+     "controle_luisteraar_vanaf_host": "bereikt",
+     "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+     "ipv6_in_container": "alleen lo",
+     "controle_testserver": "bereikt",
+     "host_adres_in_testnetwerk": false,
+     "pogingen": [
+      {
+       "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+       "bereikt": false,
+       "uitkomst": "Connection refused"
+      },
+      {
+       "doel": "hostadres 1 (netwerkinterface)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "hostadres 2 (Docker-bridge)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 3 (Docker-bridge, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      },
+      {
+       "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+       "bereikt": false,
+       "uitkomst": "Network is unreachable"
+      }
+     ],
+     "verbindingen_bij_luisteraar": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-mislukt",
+     "mislukte_stappen": [
+      "hervatten"
+     ],
+     "niet_aanwezig": [
+      "skip_segmenten"
+     ]
+    },
+    "server": {
+     "versie": "12.4.0",
+     "product": "Jellyfin Server",
+     "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+     "inrichting": {
+      "scan_s": 7.2,
+      "items": 10,
+      "kijkgeschiedenis": {
+       "hervatpunt": {
+        "item": "tears_of_steel",
+        "positie_s": 300.0
+       },
+       "gezien": {
+        "item": "hero",
+        "aantal": 2
+       },
+       "favoriet": {
+        "item": "sintel-60s-referentie"
+       },
+       "controle_na_zaaien": {
+        "hervatlijst": [
+         "tears_of_steel"
+        ],
+        "hervat_ticks": 3000000000,
+        "gezien_aantal": 2,
+        "favoriet": true
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "niet_hier": [
+  {
+   "client": "Swiftfin 1.6.1 (iOS/tvOS), Safari, Apple TV",
+   "rol": "stock-native / fork-app",
+   "status": "NIET GEVALIDEERD (Mac/Xcode)",
+   "reden": "geen Mac/Xcode; statische herbeoordeling in ADR-0009"
+  },
+  {
+   "client": "echte telefoons, tablets, tv's, Chromecast, DLNA",
+   "rol": "alle",
+   "status": "NIET GEVALIDEERD (hardware)",
+   "reden": "geen echte apparaten; D15 onbekend (JLT-69)"
+  }
+ ],
+ "vergelijking_met_stock": {
+  "telefoon": [
+   {
+    "stap": "bladeren",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "direct_play",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "hervatpunt_bewaard",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "hervatten",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "inloggen",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "naast_officieel",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_extern",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_voorkeur",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_wisselen_op_afstand",
+    "jelly_leon": "mislukt",
+    "stock": "mislukt",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "skip_segmenten",
+    "jelly_leon": "niet_aanwezig",
+    "stock": "niet_aanwezig",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "transcode",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   }
+  ],
+  "tv": [
+   {
+    "stap": "bladeren",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "direct_play",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "hervatpunt_bewaard",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "hervatten",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "inloggen",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "naast_officieel",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_extern",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_voorkeur",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "skip_segmenten",
+    "jelly_leon": "niet_aanwezig",
+    "stock": "niet_aanwezig",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "transcode",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   }
+  ],
+  "tv36": [
+   {
+    "stap": "bladeren",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "direct_play",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "hervatpunt_bewaard",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "hervatten",
+    "jelly_leon": "geslaagd",
+    "stock": "mislukt",
+    "regressie": false,
+    "gelijk": false
+   },
+   {
+    "stap": "inloggen",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "naast_officieel",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_extern",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "ondertitel_voorkeur",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "skip_segmenten",
+    "jelly_leon": "niet_aanwezig",
+    "stock": "niet_aanwezig",
+    "regressie": false,
+    "gelijk": true
+   },
+   {
+    "stap": "transcode",
+    "jelly_leon": "geslaagd",
+    "stock": "geslaagd",
+    "regressie": false,
+    "gelijk": true
+   }
+  ]
+ },
+ "regressies": [],
+ "schermafdrukken": [
+  "jelly-leon-telefoon-bladeren.jpg",
+  "jelly-leon-telefoon-direct_play.jpg",
+  "jelly-leon-telefoon-hervatten.jpg",
+  "jelly-leon-telefoon-ondertitel-extern.jpg",
+  "jelly-leon-telefoon-ondertitel-voorkeur.jpg",
+  "jelly-leon-telefoon-startscherm.jpg",
+  "jelly-leon-telefoon-transcode.jpg",
+  "jelly-leon-tv-bladeren.jpg",
+  "jelly-leon-tv-direct_play.jpg",
+  "jelly-leon-tv-hervatten.jpg",
+  "jelly-leon-tv-ondertitel-extern.jpg",
+  "jelly-leon-tv-ondertitel-voorkeur.jpg",
+  "jelly-leon-tv-startscherm.jpg",
+  "jelly-leon-tv-transcode.jpg",
+  "jelly-leon-tv36-bladeren.jpg",
+  "jelly-leon-tv36-direct_play.jpg",
+  "jelly-leon-tv36-hervatten.jpg",
+  "jelly-leon-tv36-ondertitel-extern.jpg",
+  "jelly-leon-tv36-ondertitel-voorkeur.jpg",
+  "jelly-leon-tv36-startscherm.jpg",
+  "jelly-leon-tv36-transcode.jpg"
+ ],
+ "eind": "2026-12-01T12:16:18Z",
+ "samenvatting": {
+  "jelly-leon/telefoon": "Sim-geslaagd",
+  "jelly-leon/tv": "Sim-geslaagd",
+  "jelly-leon/tv36": "Sim-geslaagd",
+  "stock/telefoon": "Sim-geslaagd",
+  "stock/tv": "Sim-geslaagd",
+  "stock/tv36": "Sim-mislukt"
+ },
+ "validatie": "Sim-geslaagd",
+ "vervangen_mislukt": []
+}

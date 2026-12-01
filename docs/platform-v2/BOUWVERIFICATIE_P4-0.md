@@ -543,3 +543,68 @@ jelly-leon `24cb7b85cc`, 59/59 controles; een wegwerp-Emby-testcontainer en een 
 - Tablet: niet stabiel, ook niet met 5,5 GiB (§10.5); de segfault van de emulator op de seriepagina is open.
 - Echte apparaten (D15) NIET GEVALIDEERD (hardware), Swiftfin NIET GEVALIDEERD (Mac/Xcode), echte NAS NIET
   GEVALIDEERD (echte NAS).
+
+## 11. Matrix op de golf-2-image (S-G3-32, B03-003, 2026-12-01)
+
+Doel: ondertitels, hervatten en afspelen opnieuw meten tegen de jelly-leon-image van de stand na golf 2, met stock 12.4
+als controlegroep (T-JLC-COMPAT). Er is geen clientcode gewijzigd: er is geen gat gevonden dat op de
+ontwikkelmachine te bouwen en te testen is, dus er is geen nieuwe JLC-patch en het patchregister is ongewijzigd.
+
+**Servers.** Jelly Leon: `jelly-leon:lokaal-2efe3214f` (12.4.0-jl.2, jelly-leon `2efe3214f7`, jelly-leon-web
+`01863388fd`, image-ID `sha256:bb9b6ff6…`, de stand van S-G2-55). Stock: `jellyfin/jellyfin:12.4@sha256:fea863d0…`, gelijk aan de
+digest van de forkbasis (besluit regisseur 28-11: telt als baseline). Fork-APK's: ongetekende release-builds van
+`android/` en `androidtv/` op HEAD (sinds `13186ccf` geen wijziging in die mappen), ondertekend met de wegwerpsleutel van
+het harnas. Alle runs via `stackslot nice -n 10` (het desktopdeel rechtstreeks, zie onder), uitvoer in de ketenmap.
+
+### 11.1 Matrix (bewijs in `test-evidence/p4-s-g3-32-*.json`)
+
+| Client | Proef | Jelly Leon (golf 2) | Stock 12.4 | Bewijs |
+|---|---|---|---|---|
+| Android-telefoon, fork-app | inloggen, bladeren, hervatten (300 s), hervatpunt bewaard, Direct Play, transcode, ondertitels voorkeur en extern | Sim-geslaagd | Sim-geslaagd | `android-fork` |
+| Android TV (API 34), fork-app | idem | Sim-geslaagd | Sim-geslaagd | `android-fork` |
+| Android TV (API 36), fork-app | idem | Sim-geslaagd | **Sim-mislukt** (stap `hervatten`: de speler meldde na 1 s positie 0, daarna het hervatpunt) | `android-fork` |
+| Telefoon en tv, officiële app (rol stock-native, JLT-63) | idem | Sim-geslaagd | Sim-geslaagd | `android-officieel` |
+| Hervatproef tv, fork-app, n = 5 | elke poging telt | 5/5 | 5/5 | `hervatproef-tv-fork` |
+| Hervatproef tv, officiële app, n = 5 | elke poging telt | 5/5 | 5/5 | `hervatproef-tv-officieel` |
+| Hervatproef tv API 36, fork-app, n = 5 | elke poging telt | 5/5 | 5/5 | `hervatproef-tv36-fork` |
+| Desktop 2.0.0 (62/62, `ctest` 1/1) onder Xvfb | inloggen, bladeren, hervatten, Direct Play, transcode, ondertitels | Sim-geslaagd | Sim-geslaagd | `desktop` |
+| Swiftfin 1.6.1, serverkant van het protocol | zie §4 | Sim-geslaagd | Sim-geslaagd | `swiftfin-protocol` |
+| Tv-segmenten (F6-S1) fork-app, module aan, uit en stock | skipknop, hervatten | Sim-geslaagd (module aan en uit, 4/4 over twee runs) | Sim-geslaagd (2/2) | `tv-segmenten`, `tv-segmenten-herhaling` |
+| Tv-segmenten, officiële app | idem | 3 van 4 geslaagd (module aan en uit, twee runs) | 1 van 2 geslaagd | idem |
+| Tablet (5,5 GiB-grens, S-P40-70) | alle stappen | **1 van 3** Sim-geslaagd | niet gemeten | `tablet-1`, `-2`, `-3` |
+
+Per run: geen OOM-kill, netwerkafscherming aangetoond. Elke mislukte stap op Jelly Leon is in een herhaling op Jelly
+Leon geslaagd en elke mislukte stap op stock ook; zie 11.2 voor het oordeel.
+
+### 11.2 Afwijkingen, eerlijk gemeld
+
+- **Stock, tv API 36, `hervatten` Sim-mislukt (1 run).** Op Jelly Leon geslaagd; de herhaalproef (n = 5) is 5/5 op beide
+  servers. Geen serverregressie; het is hetzelfde patroon als ADR-0011 besluit 13 (de speler meldt kort 0).
+- **Officiële tv-app, tv-segmenten, `hervatten` (hervatpunt 60 s).** Run 1 mislukte op Jelly Leon met de module uit
+  (eerste melding 1,0 s, daarna vanaf het hervatpunt), run 2 mislukte op stock (module-aan en -uit geslaagd). Het
+  mislukken wisselt van server; de aparte hervatproef (hervatpunt 300 s, n = 5) is 5/5 op beide. Dat is het
+  intermitterende clientgedrag van ADR-0011 besluit 13, geen regressie (de module uit blijft byte-gelijk aan stock:
+  `module_uit_bytegelijk_aan_stock: true`). Het document-oordeel van beide tv-segmentenruns blijft daarom Sim-mislukt; ze
+  worden niet als geslaagd gemeld. Besluit 13 wacht nog op de bevestiging van de plan-eigenaar.
+- **Tablet blijft Sim-mislukt:** 1 van 3 (de eerdere reeks was 8 van 10); geen OOM-kill, de emulator stopt voor het
+  bladeren (zelfde patroon als §10.5). Drie runs zijn te weinig voor een percentage; ze bevestigen alleen dat de
+  tablet-emulator niet stabiel is. Dit hangt niet van de serverimage af.
+
+### 11.3 Bouw en poorten
+
+`make release-apks`, `make android-bouw` en `make androidtv-bouw` (onder `gradle.lock`): BUILD SUCCESSFUL, `app_identiteit.py
+bouwmap` 0 gelijke identiteitswaarden. Desktop: `desktop_bouw.sh` 62/62, `ctest` 1/1. Het desktopdeel van `client_compat.py`
+wacht onder `stackslot` voor altijd op `stack.lock` (het harnas neemt het slot zelf, het slot van `stackslot` is slot 1 en
+blokkeert dan zichzelf); dat deel draait daarom zonder `stackslot`. Vervolgpunt voor het harnas.
+
+### 11.4 Scope B03-003 (matrix van de bron)
+
+- **Al Sim-getest:** Android-telefoon, Android TV, desktop, Swiftfin serverkant, ondertitel- en spoorkeuze (voorkeur en
+  extern), hervatten, afspelen (Direct Play en transcode), afstandsbediening van de tv-app (D-pad in de emulator),
+  responsieve speler (telefoon, tablet, tv).
+- **Ontbreekt, haalbaar maar niet in deze stap:** de keuze van een audiospoor in de app (de matrix beproeft alleen
+  ondertitelspoor en de standaard audio); dat vraagt een corpusbestand met twee audiosporen en eigen UI-stappen in het
+  harnas (VERSIE 2). De PWA-schil is webwerk (`jelly-leon-web`) en hoort niet in deze stap (open keuze, AGENTEN.md 6.8).
+- **Alleen met echte apparaten, Mac of account (NIET GEVALIDEERD):** echte tv's en telefoons (D15), smart-tv,
+  Chromecast, AirPlay, Swiftfin zelf (Mac/Xcode), ondertekening en verspreiding (ADR-0008); zie STAPPEN_P6.md, N-P6-09.
+- **Toegankelijkheid:** niet gemeten met een tool (geen TalkBack-proef); NIET GEVALIDEERD (hardware).

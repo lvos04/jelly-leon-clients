@@ -1,0 +1,1042 @@
+{
+ "schema": "jelly-leon-clients/f6-s1-tv/1",
+ "begin": "2026-12-01T12:42:21Z",
+ "emulator": "system-images;android-34;android-tv;x86",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:lokaal-2efe3214f",
+   "image_id": "sha256:bb9b6ff625324d333b3354ba773e33df18fd72ad339f20b8be284865feaf8133",
+   "version": "12.4.0-jl.2",
+   "revision": "2efe3214f7322f2a221ee94b29b9b73b0de6560b",
+   "web_revisie": "01863388fda759f4ff00212eca21f88a37dd31b6",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "resultaten": {
+  "fork": {
+   "stock": {
+    "uitkomst": "geslaagd",
+    "pakket": "org.jellyfin.androidtv.jellyleon",
+    "versie": "0.19.10-jl.1",
+    "publieksantwoord": {
+     "aantal": 0,
+     "tijdvakken": [],
+     "sha256": "bc190e25bf6e5f7aafcd8cf9c8a06a3fee3d3a42832e7c1eb77ff186424a847c"
+    },
+    "kijkgegevens_gelijk_voor_afspelen": true,
+    "stappen": {
+     "app_get": {
+      "uitkomst": "geslaagd",
+      "http_statussen": [
+       200
+      ]
+     },
+     "overslaanknop": {
+      "uitkomst": "geslaagd",
+      "schermposities_s": [
+       69.58,
+       72.58,
+       75.57,
+       78.57,
+       81.58,
+       84.58
+      ],
+      "overslaanknop_op_s": []
+     },
+     "afspelen": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 35.58,
+      "posities_s": [
+       75.57,
+       78.57,
+       81.58,
+       84.58,
+       87.57,
+       90.58,
+       93.58,
+       96.58
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1"
+     },
+     "doorlopend_intro": {
+      "uitkomst": "geslaagd",
+      "afspeelmethoden": [
+       "DirectPlay"
+      ],
+      "doorlopend_vanaf_s": 61.0,
+      "laatste_positie_s": 96.58
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 60,
+      "eerste_positie_s": 61.0,
+      "eerste_melding_na_s": 2.19,
+      "geschatte_startpositie_s": 58.81,
+      "afwijking_s": -1.19,
+      "opgelopen_s": 35.58,
+      "posities_s": [
+       75.57,
+       78.57,
+       81.58,
+       84.58,
+       87.57,
+       90.58,
+       93.58,
+       96.58
+      ],
+      "meldingen": [
+       [
+        2.19,
+        61.0,
+        "fd1685b0"
+       ],
+       [
+        4.95,
+        63.58,
+        "fd1685b0"
+       ],
+       [
+        7.96,
+        66.57,
+        "fd1685b0"
+       ],
+       [
+        10.94,
+        69.58,
+        "fd1685b0"
+       ],
+       [
+        13.94,
+        72.58,
+        "fd1685b0"
+       ],
+       [
+        16.94,
+        75.57,
+        "fd1685b0"
+       ],
+       [
+        19.96,
+        78.57,
+        "fd1685b0"
+       ],
+       [
+        23.0,
+        81.58,
+        "fd1685b0"
+       ],
+       [
+        26.0,
+        84.58,
+        "fd1685b0"
+       ],
+       [
+        29.01,
+        87.57,
+        "fd1685b0"
+       ],
+       [
+        31.5,
+        90.58,
+        "fd1685b0"
+       ],
+       [
+        34.51,
+        93.58,
+        "fd1685b0"
+       ]
+      ],
+      "eerst_een_melding_op_0": false
+     },
+     "stoppen": {
+      "uitkomst": "geslaagd"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 96.91,
+      "laatste_gemelde_positie_s": 96.58,
+      "tolerantie_s": 15.0
+     },
+     "favoriet_bewaard": {
+      "uitkomst": "geslaagd"
+     }
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4294967296,
+     "oom_kill": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": []
+    }
+   },
+   "aan": {
+    "uitkomst": "geslaagd",
+    "pakket": "org.jellyfin.androidtv.jellyleon",
+    "versie": "0.19.10-jl.1",
+    "publieksantwoord": {
+     "aantal": 1,
+     "tijdvakken": [
+      [
+       "Intro",
+       720000000,
+       920000000
+      ]
+     ],
+     "sha256": "0566c4a68b4f03fa302ef1a0aa8d72e84c70ad4a91a43c7fed9c3b821afcdd63"
+    },
+    "kijkgegevens_gelijk_voor_afspelen": true,
+    "stappen": {
+     "app_get": {
+      "uitkomst": "geslaagd",
+      "http_statussen": [
+       200
+      ]
+     },
+     "overslaanknop": {
+      "uitkomst": "geslaagd",
+      "schermposities_s": [
+       69.61,
+       72.61,
+       75.61,
+       78.6,
+       81.6,
+       84.61
+      ],
+      "overslaanknop_op_s": [
+       72.61,
+       75.61,
+       78.6
+      ]
+     },
+     "afspelen": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 35.62,
+      "posities_s": [
+       75.61,
+       78.6,
+       81.6,
+       84.61,
+       87.61,
+       90.61,
+       93.61,
+       96.62
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1"
+     },
+     "doorlopend_intro": {
+      "uitkomst": "geslaagd",
+      "afspeelmethoden": [
+       "DirectPlay"
+      ],
+      "doorlopend_vanaf_s": 61.0,
+      "laatste_positie_s": 96.62
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 60,
+      "eerste_positie_s": 61.0,
+      "eerste_melding_na_s": 2.19,
+      "geschatte_startpositie_s": 58.81,
+      "afwijking_s": -1.19,
+      "opgelopen_s": 35.62,
+      "posities_s": [
+       75.61,
+       78.6,
+       81.6,
+       84.61,
+       87.61,
+       90.61,
+       93.61,
+       96.62
+      ],
+      "meldingen": [
+       [
+        2.19,
+        61.0,
+        "339115d1"
+       ],
+       [
+        4.98,
+        63.6,
+        "339115d1"
+       ],
+       [
+        7.98,
+        66.61,
+        "339115d1"
+       ],
+       [
+        10.98,
+        69.61,
+        "339115d1"
+       ],
+       [
+        14.05,
+        72.61,
+        "339115d1"
+       ],
+       [
+        17.05,
+        75.61,
+        "339115d1"
+       ],
+       [
+        20.05,
+        78.6,
+        "339115d1"
+       ],
+       [
+        23.05,
+        81.6,
+        "339115d1"
+       ],
+       [
+        25.53,
+        84.61,
+        "339115d1"
+       ],
+       [
+        28.53,
+        87.61,
+        "339115d1"
+       ],
+       [
+        31.55,
+        90.61,
+        "339115d1"
+       ],
+       [
+        34.55,
+        93.61,
+        "339115d1"
+       ]
+      ],
+      "eerst_een_melding_op_0": false
+     },
+     "stoppen": {
+      "uitkomst": "geslaagd"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 96.95,
+      "laatste_gemelde_positie_s": 96.62,
+      "tolerantie_s": 15.0
+     },
+     "favoriet_bewaard": {
+      "uitkomst": "geslaagd"
+     }
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4294967296,
+     "oom_kill": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": []
+    }
+   },
+   "uit": {
+    "uitkomst": "geslaagd",
+    "pakket": "org.jellyfin.androidtv.jellyleon",
+    "versie": "0.19.10-jl.1",
+    "publieksantwoord": {
+     "aantal": 0,
+     "tijdvakken": [],
+     "sha256": "bc190e25bf6e5f7aafcd8cf9c8a06a3fee3d3a42832e7c1eb77ff186424a847c"
+    },
+    "kijkgegevens_gelijk_voor_afspelen": true,
+    "stappen": {
+     "app_get": {
+      "uitkomst": "geslaagd",
+      "http_statussen": [
+       200
+      ]
+     },
+     "overslaanknop": {
+      "uitkomst": "geslaagd",
+      "schermposities_s": [
+       69.54,
+       72.55,
+       75.55,
+       78.55,
+       81.55,
+       84.56
+      ],
+      "overslaanknop_op_s": []
+     },
+     "afspelen": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 35.56,
+      "posities_s": [
+       75.55,
+       78.55,
+       81.55,
+       84.56,
+       87.55,
+       90.55,
+       93.56,
+       96.56
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10-jl.1"
+     },
+     "doorlopend_intro": {
+      "uitkomst": "geslaagd",
+      "afspeelmethoden": [
+       "DirectPlay"
+      ],
+      "doorlopend_vanaf_s": 61.0,
+      "laatste_positie_s": 96.56
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 60,
+      "eerste_positie_s": 61.0,
+      "eerste_melding_na_s": 2.47,
+      "geschatte_startpositie_s": 58.53,
+      "afwijking_s": -1.47,
+      "opgelopen_s": 35.56,
+      "posities_s": [
+       75.55,
+       78.55,
+       81.55,
+       84.56,
+       87.55,
+       90.55,
+       93.56,
+       96.56
+      ],
+      "meldingen": [
+       [
+        2.47,
+        61.0,
+        "a09ddb71"
+       ],
+       [
+        5.29,
+        63.55,
+        "a09ddb71"
+       ],
+       [
+        8.27,
+        66.55,
+        "a09ddb71"
+       ],
+       [
+        11.3,
+        69.54,
+        "a09ddb71"
+       ],
+       [
+        14.27,
+        72.55,
+        "a09ddb71"
+       ],
+       [
+        17.34,
+        75.55,
+        "a09ddb71"
+       ],
+       [
+        20.32,
+        78.55,
+        "a09ddb71"
+       ],
+       [
+        23.33,
+        81.55,
+        "a09ddb71"
+       ],
+       [
+        26.36,
+        84.56,
+        "a09ddb71"
+       ],
+       [
+        29.33,
+        87.55,
+        "a09ddb71"
+       ],
+       [
+        32.33,
+        90.55,
+        "a09ddb71"
+       ],
+       [
+        35.32,
+        93.56,
+        "a09ddb71"
+       ]
+      ],
+      "eerst_een_melding_op_0": false
+     },
+     "stoppen": {
+      "uitkomst": "geslaagd"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 97.44,
+      "laatste_gemelde_positie_s": 96.56,
+      "tolerantie_s": 15.0
+     },
+     "favoriet_bewaard": {
+      "uitkomst": "geslaagd"
+     }
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4289753088,
+     "oom_kill": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": []
+    }
+   }
+  },
+  "officieel": {
+   "stock": {
+    "uitkomst": "geslaagd",
+    "pakket": "org.jellyfin.androidtv",
+    "versie": "0.19.10",
+    "publieksantwoord": {
+     "aantal": 0,
+     "tijdvakken": [],
+     "sha256": "bc190e25bf6e5f7aafcd8cf9c8a06a3fee3d3a42832e7c1eb77ff186424a847c"
+    },
+    "kijkgegevens_gelijk_voor_afspelen": true,
+    "stappen": {
+     "app_get": {
+      "uitkomst": "geslaagd",
+      "http_statussen": [
+       200
+      ]
+     },
+     "overslaanknop": {
+      "uitkomst": "geslaagd",
+      "schermposities_s": [
+       69.6,
+       72.6,
+       75.6,
+       78.6,
+       81.6,
+       84.6
+      ],
+      "overslaanknop_op_s": []
+     },
+     "afspelen": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 33.6,
+      "posities_s": [
+       72.6,
+       75.6,
+       78.6,
+       81.6,
+       84.6,
+       87.6,
+       90.61,
+       94.6
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10"
+     },
+     "doorlopend_intro": {
+      "uitkomst": "geslaagd",
+      "afspeelmethoden": [
+       "DirectPlay"
+      ],
+      "doorlopend_vanaf_s": 61.0,
+      "laatste_positie_s": 94.6
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 60,
+      "eerste_positie_s": 61.0,
+      "eerste_melding_na_s": 2.2,
+      "geschatte_startpositie_s": 58.8,
+      "afwijking_s": -1.2,
+      "opgelopen_s": 33.6,
+      "posities_s": [
+       72.6,
+       75.6,
+       78.6,
+       81.6,
+       84.6,
+       87.6,
+       90.61,
+       94.6
+      ],
+      "meldingen": [
+       [
+        2.2,
+        61.0,
+        "9a38eea1"
+       ],
+       [
+        4.93,
+        63.6,
+        "9a38eea1"
+       ],
+       [
+        7.93,
+        66.6,
+        "9a38eea1"
+       ],
+       [
+        10.96,
+        69.6,
+        "9a38eea1"
+       ],
+       [
+        13.97,
+        72.6,
+        "9a38eea1"
+       ],
+       [
+        16.97,
+        75.6,
+        "9a38eea1"
+       ],
+       [
+        19.96,
+        78.6,
+        "9a38eea1"
+       ],
+       [
+        22.97,
+        81.6,
+        "9a38eea1"
+       ],
+       [
+        25.98,
+        84.6,
+        "9a38eea1"
+       ],
+       [
+        28.98,
+        87.6,
+        "9a38eea1"
+       ],
+       [
+        31.98,
+        90.61,
+        "9a38eea1"
+       ],
+       [
+        35.52,
+        94.6,
+        "9a38eea1"
+       ]
+      ],
+      "eerst_een_melding_op_0": false
+     },
+     "stoppen": {
+      "uitkomst": "geslaagd"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 94.94,
+      "laatste_gemelde_positie_s": 94.6,
+      "tolerantie_s": 15.0
+     },
+     "favoriet_bewaard": {
+      "uitkomst": "geslaagd"
+     }
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4295020544,
+     "oom_kill": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": []
+    }
+   },
+   "aan": {
+    "uitkomst": "geslaagd",
+    "pakket": "org.jellyfin.androidtv",
+    "versie": "0.19.10",
+    "publieksantwoord": {
+     "aantal": 1,
+     "tijdvakken": [
+      [
+       "Intro",
+       720000000,
+       920000000
+      ]
+     ],
+     "sha256": "3a693a1a1eca49dfffe846812d244af94e6be20b588dc63d738d14b9b99bc432"
+    },
+    "kijkgegevens_gelijk_voor_afspelen": true,
+    "stappen": {
+     "app_get": {
+      "uitkomst": "geslaagd",
+      "http_statussen": [
+       200
+      ]
+     },
+     "overslaanknop": {
+      "uitkomst": "geslaagd",
+      "schermposities_s": [
+       69.6,
+       72.6,
+       75.59,
+       78.6,
+       81.59,
+       84.59
+      ],
+      "overslaanknop_op_s": [
+       72.6,
+       75.59,
+       78.6
+      ]
+     },
+     "afspelen": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 35.6,
+      "posities_s": [
+       75.59,
+       78.6,
+       81.59,
+       84.59,
+       87.59,
+       90.6,
+       93.6,
+       96.6
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10"
+     },
+     "doorlopend_intro": {
+      "uitkomst": "geslaagd",
+      "afspeelmethoden": [
+       "DirectPlay"
+      ],
+      "doorlopend_vanaf_s": 61.0,
+      "laatste_positie_s": 96.6
+     },
+     "hervatten": {
+      "uitkomst": "geslaagd",
+      "hervatpunt_s": 60,
+      "eerste_positie_s": 61.0,
+      "eerste_melding_na_s": 2.41,
+      "geschatte_startpositie_s": 58.59,
+      "afwijking_s": -1.41,
+      "opgelopen_s": 35.6,
+      "posities_s": [
+       75.59,
+       78.6,
+       81.59,
+       84.59,
+       87.59,
+       90.6,
+       93.6,
+       96.6
+      ],
+      "meldingen": [
+       [
+        2.41,
+        61.0,
+        "73c54695"
+       ],
+       [
+        5.25,
+        63.59,
+        "73c54695"
+       ],
+       [
+        8.27,
+        66.6,
+        "73c54695"
+       ],
+       [
+        11.28,
+        69.6,
+        "73c54695"
+       ],
+       [
+        14.26,
+        72.6,
+        "73c54695"
+       ],
+       [
+        17.31,
+        75.59,
+        "73c54695"
+       ],
+       [
+        20.31,
+        78.6,
+        "73c54695"
+       ],
+       [
+        22.81,
+        81.59,
+        "73c54695"
+       ],
+       [
+        25.8,
+        84.59,
+        "73c54695"
+       ],
+       [
+        28.81,
+        87.59,
+        "73c54695"
+       ],
+       [
+        31.81,
+        90.6,
+        "73c54695"
+       ],
+       [
+        34.8,
+        93.6,
+        "73c54695"
+       ]
+      ],
+      "eerst_een_melding_op_0": false
+     },
+     "stoppen": {
+      "uitkomst": "geslaagd"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 96.91,
+      "laatste_gemelde_positie_s": 96.6,
+      "tolerantie_s": 15.0
+     },
+     "favoriet_bewaard": {
+      "uitkomst": "geslaagd"
+     }
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4287295488,
+     "oom_kill": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-geslaagd",
+     "mislukte_stappen": [],
+     "niet_aanwezig": []
+    }
+   },
+   "uit": {
+    "uitkomst": "mislukt",
+    "pakket": "org.jellyfin.androidtv",
+    "versie": "0.19.10",
+    "publieksantwoord": {
+     "aantal": 0,
+     "tijdvakken": [],
+     "sha256": "bc190e25bf6e5f7aafcd8cf9c8a06a3fee3d3a42832e7c1eb77ff186424a847c"
+    },
+    "kijkgegevens_gelijk_voor_afspelen": true,
+    "stappen": {
+     "app_get": {
+      "uitkomst": "geslaagd",
+      "http_statussen": [
+       200
+      ]
+     },
+     "overslaanknop": {
+      "uitkomst": "geslaagd",
+      "schermposities_s": [
+       69.62,
+       72.62,
+       75.62,
+       78.63,
+       81.62,
+       84.62
+      ],
+      "overslaanknop_op_s": []
+     },
+     "afspelen": {
+      "uitkomst": "geslaagd",
+      "methode": "DirectPlay",
+      "opgelopen_s": 95.62,
+      "posities_s": [
+       75.62,
+       78.63,
+       81.62,
+       84.62,
+       87.63,
+       90.63,
+       93.62,
+       96.62
+      ],
+      "transcode": null,
+      "client": "Jellyfin Android TV",
+      "versie": "0.19.10"
+     },
+     "doorlopend_intro": {
+      "uitkomst": "geslaagd",
+      "afspeelmethoden": [
+       "DirectPlay"
+      ],
+      "doorlopend_vanaf_s": 63.62,
+      "laatste_positie_s": 96.62
+     },
+     "hervatten": {
+      "uitkomst": "mislukt",
+      "hervatpunt_s": 60,
+      "eerste_positie_s": 1.0,
+      "eerste_melding_na_s": 2.22,
+      "geschatte_startpositie_s": -1.22,
+      "afwijking_s": -61.22,
+      "opgelopen_s": 95.62,
+      "posities_s": [
+       75.62,
+       78.63,
+       81.62,
+       84.62,
+       87.63,
+       90.63,
+       93.62,
+       96.62
+      ],
+      "meldingen": [
+       [
+        2.22,
+        1.0,
+        "6c9bf533"
+       ],
+       [
+        4.97,
+        63.62,
+        "6c9bf533"
+       ],
+       [
+        7.99,
+        66.62,
+        "6c9bf533"
+       ],
+       [
+        10.97,
+        69.62,
+        "6c9bf533"
+       ],
+       [
+        14.03,
+        72.62,
+        "6c9bf533"
+       ],
+       [
+        17.03,
+        75.62,
+        "6c9bf533"
+       ],
+       [
+        20.03,
+        78.63,
+        "6c9bf533"
+       ],
+       [
+        23.03,
+        81.62,
+        "6c9bf533"
+       ],
+       [
+        26.03,
+        84.62,
+        "6c9bf533"
+       ],
+       [
+        29.03,
+        87.63,
+        "6c9bf533"
+       ],
+       [
+        32.03,
+        90.63,
+        "6c9bf533"
+       ],
+       [
+        35.03,
+        93.62,
+        "6c9bf533"
+       ]
+      ],
+      "eerst_een_melding_op_0": false,
+      "reden": "geschatte startpositie -1.22 s ligt buiten 60 ± 10 s"
+     },
+     "stoppen": {
+      "uitkomst": "geslaagd"
+     },
+     "hervatpunt_bewaard": {
+      "uitkomst": "geslaagd",
+      "bewaard_s": 97.39,
+      "laatste_gemelde_positie_s": 96.62,
+      "tolerantie_s": 15.0
+     },
+     "favoriet_bewaard": {
+      "uitkomst": "geslaagd"
+     }
+    },
+    "geheugen": {
+     "limiet_bytes": 4294967296,
+     "piek_bytes": 4294971392,
+     "oom_kill": 0
+    },
+    "oordeel": {
+     "validatie": "Sim-mislukt",
+     "mislukte_stappen": [
+      "hervatten"
+     ],
+     "niet_aanwezig": []
+    }
+   }
+  }
+ },
+ "film_sha256": "7d8f62594bce22daaddaf0d0efb6de8375c73cdc7b9c476451101ea7516f99bc",
+ "apk_sha256": {
+  "fork": "84da6b6532dab744b51c4a4837c54f0969bd5d8f78af3f9ad83b34c02d6f24f1",
+  "officieel": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628"
+ },
+ "vergelijking": {
+  "fork": {
+   "uitkomst": "geslaagd",
+   "afspeelmethoden": [
+    "DirectPlay",
+    "DirectPlay",
+    "DirectPlay"
+   ],
+   "module_uit_bytegelijk_aan_stock": true
+  },
+  "officieel": {
+   "uitkomst": "mislukt",
+   "afspeelmethoden": [
+    "DirectPlay",
+    "DirectPlay",
+    "DirectPlay"
+   ],
+   "module_uit_bytegelijk_aan_stock": true
+  }
+ },
+ "eind": "2026-12-01T12:55:04Z",
+ "validatie": "Sim-mislukt"
+}

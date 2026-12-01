@@ -111,3 +111,9 @@ Alleen fork-eigen wijzigingen; de clients zelf volgen hun upstream-releases (zie
   geen test dat de bevestiging precies de drie eigen ID's dekt, en een README die nog om bevestiging van de
   Swiftfin-bundle-id vroeg. Alle drie gerepareerd. Bewijs:
   `docs/platform-v2/test-evidence/contract-1.3-review-qa.json`. 368 tests.
+
+## S-G3-32 — 2026-12-01 (ontwikkelstand, niets gepubliceerd)
+
+- B03-003: clientmatrix (telefoon, Android TV API 34 en 36, officiële apps, desktop, Swiftfin serverkant, tv-segmenten,
+  hervatproef) opnieuw gemeten tegen de jelly-leon-image van de stand na golf 2, met stock 12.4 als controlegroep.
+  Geen clientcode of patch gewijzigd. Tablet blijft Sim-mislukt. Bewijs en afwijkingen: BOUWVERIFICATIE_P4-0.md §11.
