@@ -554,7 +554,7 @@ ontwikkelmachine te bouwen en te testen is, dus er is geen nieuwe JLC-patch en h
 `01863388fd`, image-ID `sha256:bb9b6ff6…`, de stand van S-G2-55). Stock: `jellyfin/jellyfin:12.4@sha256:fea863d0…`, gelijk aan de
 digest van de forkbasis (besluit regisseur 28-11: telt als baseline). Fork-APK's: ongetekende release-builds van
 `android/` en `androidtv/` op HEAD (sinds `13186ccf` geen wijziging in die mappen), ondertekend met de wegwerpsleutel van
-het harnas. Alle runs via `stackslot nice -n 10` (het desktopdeel rechtstreeks, zie onder), uitvoer in de ketenmap.
+het harnas. Emulator- en protocolruns rechtstreeks (het harnas neemt `stack.lock` en `gradle.lock` zelf), met `nice -n 10`; desktop via `stackslot`. Een eerste desktoprun zonder `stackslot` bleef op `stack.lock` wachten en is afgebroken (exit 143); de gemeten desktoprun is de tweede, via `stackslot`. Uitvoer in de ketenmap.
 
 ### 11.1 Matrix (bewijs in `test-evidence/p4-s-g3-32-*.json`)
 
@@ -562,7 +562,7 @@ het harnas. Alle runs via `stackslot nice -n 10` (het desktopdeel rechtstreeks, 
 |---|---|---|---|---|
 | Android-telefoon, fork-app | inloggen, bladeren, hervatten (300 s), hervatpunt bewaard, Direct Play, transcode, ondertitels voorkeur en extern | Sim-geslaagd | Sim-geslaagd | `android-fork` |
 | Android TV (API 34), fork-app | idem | Sim-geslaagd | Sim-geslaagd | `android-fork` |
-| Android TV (API 36), fork-app | idem | Sim-geslaagd | **Sim-mislukt** (stap `hervatten`: de speler meldde na 1 s positie 0, daarna het hervatpunt) | `android-fork` |
+| Android TV (API 36), fork-app | idem | Sim-geslaagd | **Sim-mislukt** (stap `hervatten`: het stockpatroon 300 → 0 → 1 → 2 → 302,59: de speler meldde het hervatpunt, daarna 0 en speelde ongeveer 2 s echt vanaf 0) | `android-fork` |
 | Telefoon en tv, officiële app (rol stock-native, JLT-63) | idem | Sim-geslaagd | Sim-geslaagd | `android-officieel` |
 | Hervatproef tv, fork-app, n = 5 | elke poging telt | 5/5 | 5/5 | `hervatproef-tv-fork` |
 | Hervatproef tv, officiële app, n = 5 | elke poging telt | 5/5 | 5/5 | `hervatproef-tv-officieel` |
@@ -573,7 +573,7 @@ het harnas. Alle runs via `stackslot nice -n 10` (het desktopdeel rechtstreeks, 
 | Tv-segmenten, officiële app | idem | 3 van 4 geslaagd (module aan en uit, twee runs) | 1 van 2 geslaagd | idem |
 | Tablet (5,5 GiB-grens, S-P40-70) | alle stappen | **1 van 3** Sim-geslaagd | niet gemeten | `tablet-1`, `-2`, `-3` |
 
-Per run: geen OOM-kill, netwerkafscherming aangetoond. Elke mislukte stap op Jelly Leon is in een herhaling op Jelly
+Per run: geen OOM-kill, netwerkafscherming aangetoond. De informatieve stap `ondertitel_wisselen_op_afstand` mislukt in elke telefoon- en tabletrun op beide servers (bekend uit §4 en §8). Elke mislukte stap op Jelly Leon is in een herhaling op Jelly
 Leon geslaagd en elke mislukte stap op stock ook; zie 11.2 voor het oordeel.
 
 ### 11.2 Afwijkingen, eerlijk gemeld
@@ -586,16 +586,17 @@ Leon geslaagd en elke mislukte stap op stock ook; zie 11.2 voor het oordeel.
   intermitterende clientgedrag van ADR-0011 besluit 13, geen regressie (de module uit blijft byte-gelijk aan stock:
   `module_uit_bytegelijk_aan_stock: true`). Het document-oordeel van beide tv-segmentenruns blijft daarom Sim-mislukt; ze
   worden niet als geslaagd gemeld. Besluit 13 wacht nog op de bevestiging van de plan-eigenaar.
-- **Tablet blijft Sim-mislukt:** 1 van 3 (de eerdere reeks was 8 van 10); geen OOM-kill, de emulator stopt voor het
-  bladeren (zelfde patroon als §10.5). Drie runs zijn te weinig voor een percentage; ze bevestigen alleen dat de
+- **Tablet blijft Sim-mislukt:** 1 van 3 (de eerdere reeks was 8 van 10); geen OOM-kill; tablet-2 en tablet-3 falen in de stap
+  `bladeren`, op de seriepagina, met een segmentation fault (zelfde patroon als §10.5). Drie runs zijn te weinig voor een percentage; ze bevestigen alleen dat de
   tablet-emulator niet stabiel is. Dit hangt niet van de serverimage af.
 
 ### 11.3 Bouw en poorten
 
 `make release-apks`, `make android-bouw` en `make androidtv-bouw` (onder `gradle.lock`): BUILD SUCCESSFUL, `app_identiteit.py
 bouwmap` 0 gelijke identiteitswaarden. Desktop: `desktop_bouw.sh` 62/62, `ctest` 1/1. Het desktopdeel van `client_compat.py`
-wacht onder `stackslot` voor altijd op `stack.lock` (het harnas neemt het slot zelf, het slot van `stackslot` is slot 1 en
-blokkeert dan zichzelf); dat deel draait daarom zonder `stackslot`. Vervolgpunt voor het harnas.
+wacht in deze opzet op `stack.lock`; de gemeten run ging via `stackslot`, de eerste poging zonder `stackslot` is afgebroken.
+Vervolgpunt voor het harnas: `desktop.py:443` neemt `stack.lock` en negeert `STACKSLOT` (cli.py en segmentproef.py slaan het slot onder
+`stackslot` wel over).
 
 ### 11.4 Scope B03-003 (matrix van de bron)
 
