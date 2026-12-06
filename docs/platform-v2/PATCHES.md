@@ -31,10 +31,13 @@ een patch in de client. Branding is in P0 bewust **niet** gewijzigd (ADR-0004).
 | JLC-0004 | Eigen bundle-id `org.jellyfin.swiftfin.jellyleon` | swiftfin | app-identiteit (build-instellingen) | actief |
 | JLC-0005 | Bouwmarker in de Android-brug en NativeShell | android | apparaatgegevens | actief |
 | JLC-0006 | Bouwmarker in de desktop-NativeShell | desktop | apparaatgegevens | actief |
+| JLC-0007 | Capabilityrapport en beperkend profieladvies van Jelly Leon | androidtv | apparaatprofiel + capabilityrapport | actief |
 
 JLC-0002 t/m JLC-0004 regelen de app-identiteit via build-configuratie en XML-resources
 (contract §1.1 besluit 1 en §2.3 regel 6, ADR-0004 en ADR-0012).
 JLC-0005 en JLC-0006 maken de eigen builds voor de webclient herkenbaar aan `window.NativeShell.jellyLeonBuild === true`.
+JLC-0007 stuurt het capabilityrapport naar een Jelly Leon-server en voegt alleen beperkende adviesregels in het
+apparaatprofiel van Android TV; zonder Devices-module blijft dat profiel exact upstream.
 Kotlin-`namespace`/pakketten, de clientnaam in de `Authorization`-header, apparaatprofielen, API-gedrag, zichtbare
 naam en pictogrammen zijn ongewijzigd.
 De verwachte ID's staan centraal in `tools/clients/app_identiteit.json`; `tools/clients/app_identiteit.py bron`
@@ -133,6 +136,22 @@ elke client (ADR-0012). Swiftfin: de workflow leest de effectieve build-instelli
 | Wijziging | De NativeShell zet `jellyLeonBuild` op `true`. Ook `AppHost.init()` geeft die waarde terug bij de apparaatgegevens. |
 | Upstream-PR-kans | Laag. De marker beschrijft deze fork. |
 | Test | `tools/clients/tests/test_buildmarker.py` voert de desktop-NativeShell uit, leest de marker en vergelijkt de identiteitsvelden en het resultaat van `AppHost.init()` met de upstream-basis. |
+
+## JLC-0007 — Capabilityrapport en beperkend profieladvies (Android TV)
+
+| Veld | Waarde |
+|---|---|
+| Status | actief |
+| Client | androidtv |
+| Sinds | 2026-12-06 (S-G4-26, B03-069, BG-30) |
+| Bestanden | `androidtv/app/src/main/java/org/jellyfin/androidtv/util/profile/jellyLeonAdvies.kt`, `androidtv/app/src/main/java/org/jellyfin/androidtv/util/profile/deviceProfile.kt`, `androidtv/app/src/main/java/org/jellyfin/androidtv/JellyfinApplication.kt`, `androidtv/app/src/main/java/org/jellyfin/androidtv/ui/preference/screen/PlaybackAdvancedPreferencesScreen.kt`, `androidtv/app/src/main/res/values/jellyleon_strings.xml`, `androidtv/app/src/test/kotlin/util/profile/JellyLeonAdviesTests.kt` |
+| Doel | Bij elke sessiestart één keer het profieladvies ophalen (`GET /media/v1/devices/self/advice`, rol `jelly_leon_app`). Vraagt de server om een rapport (`probe_requested`) en is er voor deze appversie nog niets gestuurd, dan gaat er één capabilityrapport naar `PUT /media/v1/devices/self/probe` (Idempotency-Key). Dat gebeurt dus bij de eerste start en na een app-update. Daarna voegt `createDeviceProfile` alleen beperkende regels samen. |
+| Wijziging | Nieuw fork-eigen bestand `jellyLeonAdvies.kt`. Een haak in `createDeviceProfile(context, …)`, één `launch` in `onSessionStart` en een opt-out-vinkje onder *Probleemoplossing* (standaard aan, BG-30). Samenvoegen gebeurt alleen bij `advice_active: true`, soort `restrict`, staat actief of bevestigd en een effect zonder `allow`, zonder optie `true` en zonder onbekend veld. Het samengevoegde `options` van het advies wordt nooit gelezen. Een regel kan alleen dit doen: een codecprofiel met een voorwaarde toevoegen, dts/dca/truehd uit audiocodeclijsten weghalen (een lijst die leeg zou worden laat het profiel wegvallen) of ingebedde PGS-ondertitels weghalen. Een verruimende regel wordt nooit toegepast. |
+| Waarom nodig | Het apparaatprofiel en het tijdstip van de sessiestart bestaan alleen in de app. Het rapport bevat alleen codecsteun uit `MediaCodecList` en de HDR-vlag van het scherm: een deelverzameling van `createDeviceProfileReport`, zonder merk, model, SoC, schermnaam of pakketnaam. |
+| Veilige terugval | Bij 404/501, een andere status dan 200, geen netwerk of een time-out (8 s) blijft het profiel exact upstream. De appversie wordt vóór de PUT vastgelegd, zodat ook een mislukte poging per versie maar één keer gebeurt; er is geen herhaling of lus. Een stock-server ziet hoogstens één GET op een onbekend pad per sessiestart. |
+| Upstream-PR-kans | Geen: de eindpunten bestaan alleen in Jelly Leon. |
+| Test | `androidtv/app/src/test/kotlin/util/profile/JellyLeonAdviesTests.kt` (alleen beperkend, verruimend = profiel ongewijzigd, eenmaal per versie, rapport zonder apparaatgegevens) in `make androidtv-bouw`. `tools/clients/tests/test_probe_patch.py` bewaakt de haken, de standaardwaarde van de opt-out en de filter. Emulatorproef `client_compat.py probeproef` (negatieve controles a–d). Inhoud van het rapport op echte decoders: NIET GEVALIDEERD (hardware). |
+| Bij upstream-sync | Wijzigt upstream `createDeviceProfile(context, …)`, `onSessionStart` of het instellingenscherm, dan conflicteert de sync bewust en wordt de haak met de hand opnieuw gezet. `test_probe_patch.py` faalt als een haak verdwijnt. |
 
 ## Basislijnwijzigingen zonder patch
 

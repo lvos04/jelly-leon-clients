@@ -474,6 +474,12 @@ def main(argv: list[str] | None = None) -> int:
     pt.add_argument("--image", required=True, help="lokale Jelly Leon-image met de module Segments")
     pt.add_argument("--stock-image", default=STOCK_12_4)
     pt.add_argument("--uit", type=Path, default=REPO / "docs/platform-v2/test-evidence/f6-s1-tv-segmenten.json")
+    pp = sub.add_parser("probeproef", help="S-G4-26: capabilityrapport en profieladvies op Android TV (a-d)")
+    pp.add_argument("--image", required=True, help="lokale Jelly Leon-image met de module Devices")
+    pp.add_argument("--stock-image", default=STOCK_12_4)
+    pp.add_argument("--debug-apk", type=Path, required=True, help="debug-APK van androidtv (opt-out via run-as)")
+    pp.add_argument("--apk-cache", type=Path, default=APK_CACHE)
+    pp.add_argument("--uit", type=Path, default=REPO / "docs/platform-v2/test-evidence/s-g4-26-probe-tv.json")
     sub.add_parser("bronnen", help="server-tag en SDK-versies voor de statische controle ($GITHUB_OUTPUT-regels)")
     a = p.parse_args(argv)
     if a.opdracht == "bronnen":
@@ -488,6 +494,13 @@ def main(argv: list[str] | None = None) -> int:
             print("NIET GEDRAAID: /dev/kvm ontbreekt.", file=sys.stderr)
             return 2
         return segmentproef.run(a.image, a.stock_image, a.uit.resolve(), REPO, APK_CACHE)
+    if a.opdracht == "probeproef":
+        from . import probeproef
+
+        if not Path("/dev/kvm").exists():
+            print("NIET GEDRAAID: /dev/kvm ontbreekt.", file=sys.stderr)
+            return 2
+        return probeproef.run(a.image, a.stock_image, a.debug_apk.resolve(), a.uit.resolve(), REPO, a.apk_cache)
     if a.opdracht == "android":
         standaard = "telefoon" if a.rolproef else "telefoon,tv"
         a.soorten = standaard if a.soorten is None else a.soorten

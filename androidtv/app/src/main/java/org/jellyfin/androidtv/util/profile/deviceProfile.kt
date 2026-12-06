@@ -59,7 +59,7 @@ fun createDeviceProfile(
 	context: Context,
 	userPreferences: UserPreferences,
 	serverVersion: ServerVersion,
-) = createDeviceProfile(
+) = JellyLeonAdvies.voegSamen(createDeviceProfile(
 	mediaTest = MediaCodecCapabilitiesTest(context),
 	maxBitrate = userPreferences.getMaxBitrate(),
 	isAC3Enabled = userPreferences[UserPreferences.ac3Enabled],
@@ -67,7 +67,7 @@ fun createDeviceProfile(
 	assDirectPlay = false,
 	pgsDirectPlay = userPreferences[UserPreferences.pgsDirectPlay],
 	jellyfinTenEleven = serverVersion >= ServerVersion(10, 11, 0),
-)
+)) // JLC-0007: alleen beperkende regels van Jelly Leon
 
 fun createDeviceProfile(
 	mediaTest: MediaCodecCapabilitiesTest,

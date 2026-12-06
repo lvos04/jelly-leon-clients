@@ -172,21 +172,21 @@
   {
     "id": "B03-069",
     "status": "Bezig",
-    "validatie": "Unit-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
-    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. Android en desktop zijn lokaal en op Forgejo gebouwd (runs 44 en 46). Beide debug-APK's en de desktopbinary bevatten de geteste NativeShell. De tests van JLC-0005 en JLC-0006 lezen de booleaanse bouwmarker en vergelijken de identiteitsvelden met beide upstreamversies.",
-    "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
-    "opmerking": "Het clientdeel omvat de bouwmarker van Android en desktop. Het Android TV-rapport en de Hub-kaarten behoren tot andere stappen.",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json en docs/platform-v2/test-evidence/s-g4-26-probe-tv.json. JLC-0005/JLC-0006: de booleaanse bouwmarker van Android en desktop (runs 44 en 46). JLC-0007 (Android TV): de app stuurt het capabilityrapport naar E2 (PUT 202) en voegt uit E1 alleen beperkende regels samen. Unit-tests in JellyLeonAdviesTests (7, met een tegenproef die faalt zonder de filter en de versiecontrole) en test_probe_patch.py. Emulatorproef met de tv-AVD tegen jelly-leon:s-g3-10 en stock 12.4: na de eerste start één PUT met 202 en E10 toont het apparaat met de rol jelly_leon_app. Negatief: (a) stock 404, 0 PUT; (b) opt-out 0 PUT; (c) een verruimende regel laat het geposte profiel gelijk (sha256); de controle met een beperkende regel verandert het wel; (d) de officiële app stuurt 0 verzoeken naar E1/E2. In alle gevallen speelt de film af.",
+    "blokkade": "De emulator heeft geen echte decoder: de inhoud van het rapport is NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker en geen rapport: NIET GEVALIDEERD (Mac/Xcode).",
+    "opmerking": "Het clientdeel omvat de bouwmarker van Android en desktop en het automatische rapport met beperkend advies op Android TV (JLC-0007, BG-30: standaard automatisch, opt-out in de app). De Hub-kaarten behoren tot andere stappen.",
     "repo": "jelly-leon-clients",
-    "bijgewerkt": "2026-11-27"
+    "bijgewerkt": "2026-12-06"
   },
   {
     "id": "JLT-42",
     "status": "Bezig",
-    "validatie": "Unit-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
-    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De NativeShell van elke fork geeft jellyLeonBuild === true. De officiële versies missen de marker. De Android-shell accepteert uitsluitend de booleaanse waarde true uit de brug.",
+    "validatie": "Sim-geslaagd; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De NativeShell van elke fork geeft jellyLeonBuild === true. De officiële versies missen de marker. De Android-shell accepteert uitsluitend de booleaanse waarde true uit de brug. Deel Android TV, emulator (docs/platform-v2/test-evidence/s-g4-26-probe-tv.json): de Jelly Leon-build meldt zich met een rapport als jelly_leon_app (E10). De officiële app 0.19.10 (sha256 8510a517…4628) stuurt niets naar E1/E2 en speelt af. Tegen stock blijft het profiel gelijk aan dat van de officiële app.",
     "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
-    "opmerking": "Alleen de beschikbaarheid van de marker is als unit getest. De rolherkenning door de webclient volgt in S-G4-21 en de clientmatrix in S-G4-30.",
+    "opmerking": "Alleen de marker (unit) en het deel Android TV (emulator) zijn getest. De rolherkenning door de webclient volgt in S-G4-21 en de clientmatrix in S-G4-30.",
     "repo": "jelly-leon-clients",
-    "bijgewerkt": "2026-11-27"
+    "bijgewerkt": "2026-12-06"
   }
 ]

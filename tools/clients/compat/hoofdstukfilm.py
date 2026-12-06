@@ -84,15 +84,15 @@ class HoofdstukServer(TestServer):
         return film, bib["ItemId"], lezer
 
 
-def schakel(beheer: Http, aan: bool) -> None:
+def schakel(beheer: Http, aan: bool, slug: str = "segments") -> None:
     pad = "/media/v1/modules"
     status, _, koppen = beheer.verzoek("GET", pad)
     if status != 200 or not koppen.get("etag"):
         raise Proeffout("Het moduleoverzicht of de ETag ontbreekt.")
-    antwoord = beheer.doe("PUT", pad + "/segments", body={"enabled": aan}, headers={
+    antwoord = beheer.doe("PUT", f"{pad}/{slug}", body={"enabled": aan}, headers={
         "If-Match": koppen["etag"], "Idempotency-Key": str(uuid4()),
     })
-    if [m["enabled"] for m in antwoord["items"] if m["slug"] == "segments"] != [aan]:
+    if [m["enabled"] for m in antwoord["items"] if m["slug"] == slug] != [aan]:
         raise Proeffout("De server bevestigde de gevraagde modulestand niet.")
 
 

@@ -1307,7 +1307,8 @@ def test_emulator_alleen_binnen_gradle_lock(monkeypatch, tmp_path):
     gedeeld; dat is veilig omdat een emulator alleen binnen gradle.lock draait (machinebreed één tegelijk).
     De tv-segmentproef gebruikt een eigen AVD-map en houdt hetzelfde slot vast (test_compat_segmentproef)."""
     makers = {b.name for b in COMPAT.glob("*.py") if "Emulator(" in b.read_text(encoding="utf-8")}
-    assert makers == {"android.py", "hervatproef.py", "overname.py", "segmentproef.py"}
+    assert makers == {"android.py", "hervatproef.py", "overname.py", "probeproef.py", "segmentproef.py"}
+    assert 'bewijs.slot("gradle.lock"' in (COMPAT / "probeproef.py").read_text(encoding="utf-8")
     for bron in COMPAT.glob("*.py"):
         tekst = bron.read_text(encoding="utf-8")
         for aanroep in ("android.run(", "hervatproef.herhaal(", "overname.run("):

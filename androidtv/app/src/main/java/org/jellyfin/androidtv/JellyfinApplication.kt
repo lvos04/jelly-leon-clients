@@ -15,6 +15,8 @@ import org.jellyfin.androidtv.data.eventhandling.SocketHandler
 import org.jellyfin.androidtv.data.repository.NotificationsRepository
 import org.jellyfin.androidtv.integration.LeanbackChannelWorker
 import org.jellyfin.androidtv.telemetry.TelemetryService
+import org.jellyfin.androidtv.util.profile.JellyLeonAdvies
+import org.jellyfin.sdk.api.client.ApiClient
 import org.koin.android.ext.android.inject
 import java.util.concurrent.TimeUnit
 
@@ -54,6 +56,10 @@ class JellyfinApplication : Application() {
 
 		// Update WebSockets
 		launch { socketListener.updateSession() }
+
+		// JLC-0007: capabilityrapport en beperkend profieladvies van Jelly Leon (eenmalig per sessiestart)
+		val api by inject<ApiClient>()
+		launch { JellyLeonAdvies.bijSessieStart(this@JellyfinApplication, api) }
 	}
 
 	override fun attachBaseContext(base: Context?) {

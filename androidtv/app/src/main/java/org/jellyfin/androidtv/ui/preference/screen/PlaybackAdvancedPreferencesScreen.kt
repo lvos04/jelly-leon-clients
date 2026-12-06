@@ -20,6 +20,7 @@ import org.jellyfin.androidtv.ui.preference.dsl.list
 import org.jellyfin.androidtv.ui.preference.dsl.optionsScreen
 import org.jellyfin.androidtv.ui.preference.dsl.seekbar
 import org.jellyfin.androidtv.util.TimeUtils
+import org.jellyfin.androidtv.util.profile.JellyLeonVoorkeuren
 import org.jellyfin.androidtv.util.profile.createDeviceProfileReport
 import org.jellyfin.sdk.api.client.ApiClient
 import org.jellyfin.sdk.api.client.extensions.clientLogApi
@@ -137,6 +138,13 @@ class PlaybackAdvancedPreferencesScreen : OptionsFragment() {
 
 		category {
 			setTitle(R.string.pref_troubleshooting)
+
+			// JLC-0007: opt-out voor het automatische capabilityrapport (BG-30: standaard aan)
+			checkbox {
+				setTitle(R.string.jellyleon_pref_automatisch_rapport)
+				setContent(R.string.jellyleon_pref_automatisch_rapport_aan, R.string.jellyleon_pref_automatisch_rapport_uit)
+				bind(JellyLeonVoorkeuren(requireContext()), JellyLeonVoorkeuren.automatischRapport)
+			}
 
 			action {
 				setTitle(R.string.pref_report_device_profile_title)
