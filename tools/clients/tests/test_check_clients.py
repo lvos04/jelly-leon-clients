@@ -29,6 +29,12 @@ def test_echte_repo_voldoet_aan_forkregels():
         "android/app/src/main/java/org/jellyfin/mobile/bridge/NativeInterface.kt": "M",  # JLC-0005
         "android/app/src/main/assets/native/nativeshell.js": "M",  # JLC-0005
         "desktop/native/nativeshell.js": "M",  # JLC-0006
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/JellyfinApplication.kt": "M",  # JLC-0007
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/ui/preference/screen/PlaybackAdvancedPreferencesScreen.kt": "M",  # JLC-0007  # noqa: E501
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/util/profile/deviceProfile.kt": "M",  # JLC-0007
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/util/profile/jellyLeonAdvies.kt": "A",  # JLC-0007
+        "androidtv/app/src/main/res/values/jellyleon_strings.xml": "A",  # JLC-0007
+        "androidtv/app/src/test/kotlin/util/profile/JellyLeonAdviesTests.kt": "A",  # JLC-0007
     }
 
 

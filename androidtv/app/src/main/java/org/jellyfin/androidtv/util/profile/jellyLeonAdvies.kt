@@ -33,7 +33,7 @@ import org.jellyfin.sdk.model.api.ProfileConditionType
 import org.jellyfin.sdk.model.api.ProfileConditionValue
 import org.jellyfin.sdk.model.api.SubtitleDeliveryMethod
 import timber.log.Timber
-import java.io.IOException
+import kotlinx.coroutines.CancellationException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
@@ -109,7 +109,9 @@ object JellyLeonAdvies {
 			regels = beperkend
 			val alle = (advies["rules"] as? JsonArray)?.size ?: 0
 			Timber.i("JLC-ADVIES regels=%d beperkend=%d genegeerd=%d", alle, beperkend.size, alle - beperkend.size)
-		} catch (fout: IOException) {
+		} catch (fout: Exception) {
+			// Elke fout (netwerk, MediaCodec, onverwachte RuntimeException) laat het upstreamprofiel gelden; annulering niet.
+			if (fout is CancellationException) throw fout
 			Timber.i("JLC-ADVIES niet bereikbaar (%s): upstreamprofiel", fout.javaClass.simpleName)
 		}
 	}
@@ -261,10 +263,38 @@ object JellyLeonAdvies {
 		ProfileConditionValue.AUDIO_SAMPLE_RATE, ProfileConditionValue.AUDIO_BIT_DEPTH, ProfileConditionValue.IS_SECONDARY_AUDIO,
 	)
 
+	// Per eigenschap de voorwaarden die upstream `ConditionProcessor` aankan; een andere combinatie gooit daar een
+	// uitzondering (PlaybackInfo faalt dan voor elk item in de scope), dus zo'n voorwaarde wordt geweigerd.
+	private val getalVoorwaarden = setOf(
+		ProfileConditionType.EQUALS, ProfileConditionType.NOT_EQUALS, ProfileConditionType.LESS_THAN_EQUAL,
+		ProfileConditionType.GREATER_THAN_EQUAL, ProfileConditionType.EQUALS_ANY,
+	)
+	private val tekstVoorwaarden = setOf(ProfileConditionType.EQUALS, ProfileConditionType.NOT_EQUALS, ProfileConditionType.EQUALS_ANY)
+	private val boolVoorwaarden = setOf(ProfileConditionType.EQUALS, ProfileConditionType.NOT_EQUALS)
+	private val toegestaneVoorwaarden: Map<ProfileConditionValue, Set<ProfileConditionType>> = buildMap {
+		listOf(
+			ProfileConditionValue.WIDTH, ProfileConditionValue.HEIGHT, ProfileConditionValue.VIDEO_BIT_DEPTH,
+			ProfileConditionValue.VIDEO_BITRATE, ProfileConditionValue.VIDEO_FRAMERATE, ProfileConditionValue.VIDEO_LEVEL,
+			ProfileConditionValue.PACKET_LENGTH, ProfileConditionValue.REF_FRAMES,
+			ProfileConditionValue.NUM_AUDIO_STREAMS, ProfileConditionValue.NUM_VIDEO_STREAMS,
+			ProfileConditionValue.AUDIO_CHANNELS, ProfileConditionValue.AUDIO_BITRATE, ProfileConditionValue.AUDIO_SAMPLE_RATE,
+			ProfileConditionValue.AUDIO_BIT_DEPTH,
+		).forEach { put(it, getalVoorwaarden) }
+		listOf(
+			ProfileConditionValue.VIDEO_PROFILE, ProfileConditionValue.VIDEO_RANGE_TYPE, ProfileConditionValue.VIDEO_CODEC_TAG,
+			ProfileConditionValue.AUDIO_PROFILE,
+		).forEach { put(it, tekstVoorwaarden) }
+		listOf(
+			ProfileConditionValue.IS_ANAMORPHIC, ProfileConditionValue.IS_INTERLACED, ProfileConditionValue.IS_AVC,
+			ProfileConditionValue.IS_SECONDARY_AUDIO, ProfileConditionValue.VIDEO_TIMESTAMP,
+		).forEach { put(it, boolVoorwaarden) }
+	}
+
 	private fun voorwaarde(e: JsonElement): ProfileCondition? {
 		val o = e as? JsonObject ?: return null
 		val soort = ProfileConditionType.entries.firstOrNull { it.serialName == tekst(o["Condition"]) } ?: return null
 		val eigenschap = ProfileConditionValue.entries.firstOrNull { it.serialName == tekst(o["Property"]) } ?: return null
+		if (soort !in toegestaneVoorwaarden[eigenschap].orEmpty()) return null
 		val waarde = tekst(o["Value"]) ?: return null
 		return ProfileCondition(soort, eigenschap, waarde, false)
 	}

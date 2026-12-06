@@ -3,5 +3,5 @@
 <resources>
     <string name="jellyleon_pref_automatisch_rapport" translatable="false">Afspeelmogelijkheden automatisch naar Jelly Leon sturen</string>
     <string name="jellyleon_pref_automatisch_rapport_aan" translatable="false">Na de eerste start en na elke app-update gaat één rapport naar een Jelly Leon-server (alleen codecs en de HDR-vlag van het scherm)</string>
-    <string name="jellyleon_pref_automatisch_rapport_uit" translatable="false">Er gaat niets automatisch naar de server; de knop hieronder blijft werken</string>
+    <string name="jellyleon_pref_automatisch_rapport_uit" translatable="false">Er gaat geen rapport automatisch naar de server; het profieladvies wordt wel opgehaald. De knop hieronder blijft werken</string>
 </resources>

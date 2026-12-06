@@ -7,7 +7,9 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.await
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.acra.ACRA
@@ -22,6 +24,8 @@ import java.util.concurrent.TimeUnit
 
 @Suppress("unused")
 class JellyfinApplication : Application() {
+	private val jellyLeonScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+
 	override fun onCreate() {
 		super.onCreate()
 
@@ -59,7 +63,8 @@ class JellyfinApplication : Application() {
 
 		// JLC-0007: capabilityrapport en beperkend profieladvies van Jelly Leon (eenmalig per sessiestart)
 		val api by inject<ApiClient>()
-		launch { JellyLeonAdvies.bijSessieStart(this@JellyfinApplication, api) }
+		// Niet-blokkerend: de start van de app wacht niet op de server; tot het advies binnen is geldt het upstreamprofiel.
+		jellyLeonScope.launch { JellyLeonAdvies.bijSessieStart(this@JellyfinApplication, api) }
 	}
 
 	override fun attachBaseContext(base: Context?) {

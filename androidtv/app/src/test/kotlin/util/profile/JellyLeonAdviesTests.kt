@@ -112,4 +112,25 @@ class JellyLeonAdviesTests : FunSpec({
 		}
 		tekst.contains("dvh1") shouldBe true
 	}
+
+	test("een voorwaarde die upstream ConditionProcessor niet aankan wordt geweigerd") {
+		fun cc(conditie: String, eigenschap: String, waarde: String) =
+			regel("restrict", """{"codec_conditions":[{"Condition":"$conditie","Property":"$eigenschap","Value":"$waarde"}]}""")
+		val ongeldig = listOf(
+			cc("LessThanEqual", "VideoRangeType", "SDR"), cc("GreaterThanEqual", "VideoRangeType", "SDR"),
+			cc("LessThanEqual", "VideoProfile", "main"), cc("GreaterThanEqual", "AudioProfile", "lc"),
+			cc("LessThanEqual", "IsAnamorphic", "true"), cc("EqualsAny", "IsInterlaced", "true"),
+			cc("LessThanEqual", "VideoTimestamp", "None"), cc("EqualsAny", "VideoTimestamp", "None"),
+			cc("Equals", "VideoCodec", "hevc"),
+		)
+		for (r in ongeldig) {
+			JellyLeonAdvies.beperkendeRegels(advies(r)).shouldBeEmpty()
+			samengevoegd(advies(r)) shouldBe basisProfiel()
+		}
+		val geldig = listOf(
+			cc("LessThanEqual", "Width", "1920"), cc("GreaterThanEqual", "VideoBitDepth", "8"), cc("EqualsAny", "AudioChannels", "2|6"),
+			cc("NotEquals", "VideoRangeType", "DOVI"), cc("EqualsAny", "VideoProfile", "main|high"), cc("Equals", "IsAvc", "true"),
+		)
+		for (r in geldig) JellyLeonAdvies.beperkendeRegels(advies(r)).size shouldBe 1
+	}
 })
