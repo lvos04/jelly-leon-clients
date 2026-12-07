@@ -150,6 +150,8 @@ class TestServer:
 
     # None: de eigen gebruiker. De Jelly Leon-geheimenopslag gaat alleen open voor UID 568 (ADR-0020 in jelly-leon).
     gebruiker: str | None = None
+    # Alias van de server op het testnetwerk; een loggende proxy neemt SERVER_ALIAS over, de server krijgt een eigen.
+    server_alias: str = SERVER_ALIAS
 
     def _wegwerp(self, *args: str, check: bool = True) -> None:
         """Eén korte container op de eigen datamap, zonder netwerk."""
@@ -225,7 +227,7 @@ class TestServer:
             "-p", f"127.0.0.1:{self.poort}:{SERVER_POORT}", "-v", f"{self.map / 'config'}:/config",
             "-v", f"{self.map / 'cache'}:/cache", "-e", "TZ=UTC", *self.koppelingen(), self.image,
         )  # fmt: skip
-        self.netwerk.verbind(self.naam, alias=SERVER_ALIAS)
+        self.netwerk.verbind(self.naam, alias=self.server_alias)
         self.info = wacht_klaar(self.url, timeout=timeout)
         self.jf = Jellyfin(self.url)
 

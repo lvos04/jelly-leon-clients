@@ -1,0 +1,2248 @@
+{
+ "schema": "jelly-leon-clients/s-g4-29-aanbevelingen/1",
+ "begin": "2026-12-07T11:46:56Z",
+ "bediend": "fork+officieel",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:s-g4-29",
+   "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+   "version": "12.4.0-jl.2",
+   "revision": "f4b2699d7f1614024872754efa4255c45a99a4d5",
+   "web_revisie": "b980c7fec13dfc26db44734f48d0c3bf719c096b",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "proxy": "loggende proxy (compat/proxy.py): per verzoek alleen methode, pad zonder query en status",
+ "resultaten": {
+  "jelly-leon": {
+   "tablet": {
+    "fork": {
+     "client": "android 2.7.3-jl.1 (fork, org.jellyfin.mobile.jellyleon)",
+     "bediend": "fork",
+     "emulator": "tablet",
+     "systeemimage": "system-images;android-35;google_apis;x86_64",
+     "rol": "Jelly Leon-web-client",
+     "pakket": {
+      "pakket": "org.jellyfin.mobile.jellyleon",
+      "versionName": "2.7.3-jl.1",
+      "sha256": "c0c5b32291829b8cf44a19f68c59ee46c9f1658bd70b4e0bd5db622161bb43a8"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld (Connect to Server)",
+        "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+       ]
+      },
+      "aan_zonder_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_zonder_volgorde"
+      },
+      "aan_met_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_met_volgorde"
+      },
+      "uit": {
+       "uitkomst": "geslaagd",
+       "verwacht_rij": false,
+       "rij_zichtbaar": false,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        404
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [],
+       "melding_in_rij": [],
+       "stand": "uit"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.0,
+       "posities_s": [
+        0.0,
+        0.01,
+        1.01,
+        2.01,
+        3.01,
+        4.01,
+        5.01
+       ],
+       "transcode": null,
+       "client": "Jellyfin for Android",
+       "versie": "2.7.3-jl.1"
+      }
+     },
+     "boot_s": 24.8,
+     "proxy": {
+      "GET / 302": 4,
+      "GET /Branding/Configuration 200": 2,
+      "GET /DisplayPreferences/usersettings 200": 2,
+      "GET /Items/Latest 200": 2,
+      "GET /Items/{id} 200": 1,
+      "GET /Items/{id}/Images/Primary 404": 1,
+      "GET /LiveTv/Programs/Recommended 200": 1,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /Playback/BitrateTest 200": 9,
+      "GET /QuickConnect/Enabled 200": 2,
+      "GET /Shows/NextUp 200": 2,
+      "GET /SyncPlay/List 200": 2,
+      "GET /System/Endpoint 200": 5,
+      "GET /System/Info 200": 4,
+      "GET /System/Info/Public 200": 11,
+      "GET /UserItems/Resume 200": 6,
+      "GET /UserViews 200": 1,
+      "GET /Users/Me 200": 1,
+      "GET /Users/{id} 200": 6,
+      "GET /Users/{id}/Items 200": 2,
+      "GET /Users/{id}/Items/{id} 200": 2,
+      "GET /Users/{id}/Items/{id}/Intros 200": 1,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /media/v1/metadata/sections/anime 404": 4,
+      "GET /media/v1/recommendations/home 200": 2,
+      "GET /media/v1/recommendations/home 404": 2,
+      "GET /media/v1/recommendations/settings/me 200": 2,
+      "GET /media/v1/recommendations/settings/me 404": 2,
+      "GET /socket 101": 4,
+      "GET /users/public 200": 1,
+      "GET /web/ 200": 1,
+      "GET /web/ 304": 3,
+      "GET /web/10398.ea89da93f96b286dd4f0.chunk.js 200": 1,
+      "GET /web/1133.03edf3bb7ee048ee10be.css 200": 1,
+      "GET /web/1133.bundle.js 200": 1,
+      "GET /web/11851.f581dcdf75c16e6302a2.chunk.js 200": 1,
+      "GET /web/12011.59d68def33f006b4d5b5.chunk.js 200": 1,
+      "GET /web/13679.ccdf3d39528a1bcc99ea.chunk.js 200": 1,
+      "GET /web/14245.d5294b1bf572bcb9edd7.chunk.js 200": 1,
+      "GET /web/14245.f517756c675c2040ffba.css 200": 1,
+      "GET /web/19907.48d4af89f0a3b0cee021.chunk.js 200": 1,
+      "GET /web/22424.f9d25ef5836602c49805.chunk.js 200": 1,
+      "GET /web/24468.06b03002b42a189465f4.chunk.js 200": 1,
+      "GET /web/24551.0f8d9b7e9d4e318373a4.chunk.js 200": 1,
+      "GET /web/25348.10043daf2671fc8859af.css 200": 1,
+      "GET /web/25348.a5fe264650ffc6a300ef.chunk.js 200": 1,
+      "GET /web/28567.6db9992959ca2eff26e4.chunk.js 200": 1,
+      "GET /web/32721.551c20cc82ffcffd430e.chunk.js 200": 1,
+      "GET /web/32721.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/35308.0b1567d9abe0bdae4331.chunk.js 200": 1,
+      "GET /web/35308.9bf57cfbd84387e3793e.css 200": 1,
+      "GET /web/36412.0b4b314fc05593f6cc23.css 200": 1,
+      "GET /web/36412.4a73e69cbd80bbdb6629.chunk.js 200": 1,
+      "GET /web/4113.d72f956477d42e4f9e3f.chunk.js 200": 1,
+      "GET /web/45568.f61f61377609c9922e8a.chunk.js 200": 1,
+      "GET /web/47472.73de9f0f9c4dd7c901a4.chunk.js 200": 1,
+      "GET /web/47472.ead193e1e4096120377c.css 200": 1,
+      "GET /web/55802.b00020c60314d5693fef.chunk.js 200": 1,
+      "GET /web/57949.890260722af4eefd0e71.chunk.js 200": 1,
+      "GET /web/59258.69a271cacc58351d3b48.chunk.js 200": 1,
+      "GET /web/66884.1cd569ac04ac2a6cd721.css 200": 1,
+      "GET /web/68603.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/68603.e249557cbab64f0d1456.chunk.js 200": 1,
+      "GET /web/69881.85d5c8ac3936b68e702e.css 200": 1,
+      "GET /web/69881.b4b69df4c7e59204a533.chunk.js 200": 1,
+      "GET /web/70712.9c36c0bc25d212f7dfd1.chunk.js 200": 1,
+      "GET /web/73233.6da0e9ddacc4649fbba6.chunk.js 200": 1,
+      "GET /web/73560.06bbc42902b173550f1b.chunk.js 200": 1,
+      "GET /web/73560.49e7c92878ed0bb4fad6.css 200": 1,
+      "GET /web/76542.033e6959b8ca2bb863d3.css 200": 1,
+      "GET /web/76542.4486f56001630eca65e3.chunk.js 200": 1,
+      "GET /web/78701.1521101b7f45094b7ce3.css 200": 1,
+      "GET /web/78701.bf1261c1d37599e83b09.chunk.js 200": 1,
+      "GET /web/84158.4141819ca8b5f6555c12.chunk.js 200": 1,
+      "GET /web/84158.b965d0fbed7b231d8996.css 200": 1,
+      "GET /web/91737.46d2c499ae1164063e43.css 200": 1,
+      "GET /web/91737.a37aaa8ddbabd2fe49c4.chunk.js 200": 1,
+      "GET /web/MaterialIcons-Regular.2d8017489da689caedc1.woff2 200": 1,
+      "GET /web/backdropScreensaver-plugin.30324a9a65cdda6a4623.chunk.js 200": 1,
+      "GET /web/blurhash.worker.bundle.js 200": 1,
+      "GET /web/bookPlayer-plugin.5bd6d63bbfdacc895e23.css 200": 1,
+      "GET /web/bookPlayer-plugin.c83d5c43401890557a8f.chunk.js 200": 1,
+      "GET /web/chromecastPlayer-plugin.22f3e0fb29fa08af7bd7.chunk.js 200": 1,
+      "GET /web/comicsPlayer-plugin.376225a6806c59455f1c.css 200": 1,
+      "GET /web/comicsPlayer-plugin.c358c35860fc41e92b05.chunk.js 200": 1,
+      "GET /web/config.json 200": 1,
+      "GET /web/en-us-json.45f09214281c189457b1.chunk.js 200": 1,
+      "GET /web/experimentalWarnings-plugin.6570756915b50aa277bc.chunk.js 200": 1,
+      "GET /web/favicon.bc8d51405ec040305a87.ico 200": 1,
+      "GET /web/home.193c6fa7a64e52078d35.css 200": 1,
+      "GET /web/home.6f5c86d430f38b204798.chunk.js 200": 1,
+      "GET /web/hometab.ac4b35033c3d056870e5.css 200": 1,
+      "GET /web/hometab.dd9840da800a773a086b.chunk.js 200": 1,
+      "GET /web/htmlAudioPlayer-plugin.561e4ddec4927f9c3017.chunk.js 200": 1,
+      "GET /web/htmlVideoPlayer-plugin.02b37b7cfd0e06696bd1.chunk.js 200": 1,
+      "GET /web/icon-transparent.baba78f2a106d9baee83.png 200": 1,
+      "GET /web/jellyLeon-watchTogether-menu.85df1400f4a9bb5bdb54.chunk.js 200": 1,
+      "GET /web/logoScreensaver-plugin.897823f6a7747f6cf262.chunk.js 200": 1,
+      "GET /web/main.jellyfin.bundle.js 200": 4,
+      "GET /web/main.jellyfin.d0fe7ebed50c35511f89.css 200": 1,
+      "GET /web/node_modules.%40jellyfin.sdk.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.icons-material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.system.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.utils.bundle.js 200": 1,
+      "GET /web/node_modules.%40popperjs.core.bundle.js 200": 1,
+      "GET /web/node_modules.%40remix-run.router.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.query-core.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.react-query.bundle.js 200": 1,
+      "GET /web/node_modules.abortcontroller-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.axios.bundle.js 200": 1,
+      "GET /web/node_modules.core-js.bundle.js 200": 1,
+      "GET /web/node_modules.date-fns.esm.bundle.js 200": 1,
+      "GET /web/node_modules.dompurify.bundle.js 200": 1,
+      "GET /web/node_modules.entities.de723355ea92068aa757.chunk.js 200": 1,
+      "GET /web/node_modules.history.bundle.js 200": 1,
+      "GET /web/node_modules.intersection-observer.bundle.js 200": 1,
+      "GET /web/node_modules.jellyfin-apiclient.bundle.js 200": 1,
+      "GET /web/node_modules.jquery.bundle.js 200": 1,
+      "GET /web/node_modules.linkify-it.266387235d0d805c1962.chunk.js 200": 1,
+      "GET /web/node_modules.lodash-es.bundle.js 200": 1,
+      "GET /web/node_modules.markdown-it.577ee674061f4f85a169.chunk.js 200": 1,
+      "GET /web/node_modules.react-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router.bundle.js 200": 1,
+      "GET /web/node_modules.react-transition-group.bundle.js 200": 1,
+      "GET /web/node_modules.regenerator-runtime.bundle.js 200": 1,
+      "GET /web/node_modules.resize-observer-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.sortablejs.da8670ce4017345f437e.chunk.js 200": 1,
+      "GET /web/node_modules.usehooks-ts.23c13898b44dada8d387.chunk.js 200": 1,
+      "GET /web/node_modules.webcomponents.js.bundle.js 200": 1,
+      "GET /web/noto-sans-latin-400-normal.a368ce60930bda733d39.woff2 200": 1,
+      "GET /web/noto-sans-latin-700-normal.0ff35ccfee89234e6883.woff2 200": 1,
+      "GET /web/pdfPlayer-plugin.0e5794750bc919e9fcd7.chunk.js 200": 1,
+      "GET /web/pdfPlayer-plugin.812f879bb0acfa8ae50f.css 200": 1,
+      "GET /web/photoPlayer-plugin.37a4fa4172674b436174.chunk.js 200": 1,
+      "GET /web/playAccessValidation-plugin.4bb58f8d0bccba4cc775.chunk.js 200": 1,
+      "GET /web/runtime.bundle.js 200": 1,
+      "GET /web/serviceworker.js 200": 1,
+      "GET /web/session-login-index-html.748f2ea433c30fd200a8.chunk.js 200": 1,
+      "GET /web/session-login.6addd55f3321bb7b4f28.chunk.js 200": 1,
+      "GET /web/session-login.872eaba65c6e2216aba6.css 200": 1,
+      "GET /web/sessionPlayer-plugin.785a05db0609955aefb8.chunk.js 200": 1,
+      "GET /web/stillWatching-plugin.460e0919aaaffdf99811.chunk.js 200": 1,
+      "GET /web/syncPlay-core-Manager.b0d0a1522cc038dfa8b2.chunk.js 200": 1,
+      "GET /web/syncPlay-core-PlaybackCore.696ea54abe46142ab186.chunk.js 200": 1,
+      "GET /web/syncPlay-plugin.3080c44da0c3f4cb9f9c.chunk.js 200": 1,
+      "GET /web/syncPlay-ui-players-NoActivePlayer.03a6368ee2ea0e2c68da.chunk.js 200": 1,
+      "GET /web/themes/dark/theme.css 200": 1,
+      "GET /web/youtubePlayer-plugin.fa67b1ec7d5bcf80338c.chunk.js 200": 1,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /Sessions/Capabilities/Full 204": 4,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 5,
+      "POST /Users/authenticatebyname 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 5905580032,
+      "piek_bytes": 5905702912,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 4327583744,
+       "file": 2174693376,
+       "kernel": 41816064,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2531952,
+       "MemAvailable": 1187348,
+       "SwapTotal": 1898960,
+       "SwapFree": 1245136
+      },
+      "logcat": [
+       "12-07 12:28:04.210   185   185 I lowmemorykiller: Using psi monitors for memory pressure detection",
+       "12-07 12:28:04.211   185   185 I lowmemorykiller: Process polling is supported",
+       "12-07 12:28:04.211   185   185 I lowmemorykiller: Process reaper initialized with 2 threads in the pool",
+       "12-07 12:28:17.561   603   636 I ActivityManager: Connection with lmkd established",
+       "12-07 12:28:17.562   185   185 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:28:20.755   603   619 I am_low_memory: 3",
+       "12-07 12:28:22.172   185   185 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:28:22.176   185   185 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+       "12-07 12:28:22.176   185   185 I lowmemorykiller: lmkd data connection dropped",
+       "12-07 12:28:22.176   185   185 I lowmemorykiller: closing lmkd data connection",
+       "12-07 12:28:28.456   185   185 I lowmemorykiller: Kill 'com.android.cellbroadcastreceiver' (1770), uid 10108, oom_score_adj 945 to free 79840kB rss, 23552kB swap; reason: low watermark is breached",
+       "12-07 12:28:28.655   185   185 I lowmemorykiller: Kill 'com.android.managedprovisioning' (1828), uid 10103, oom_score_adj 935 to free 86880kB rss, 22784kB swap; reason: low watermark is breached",
+       "12-07 12:28:28.681   185   193 W lowmemorykiller: Failed to open /proc/1828/task; errno=2: process pid(1828) might have died",
+       "12-07 12:28:28.681   185   193 E lowmemorykiller: process_mrelease 1828 failed: No such process",
+       "12-07 12:28:31.463   603   660 I ActivityManager: Killing 1451:com.google.android.ext.services/u0a198 (adj 0): change com.google.android.ext.services",
+       "12-07 12:28:31.463   603   660 I am_kill : [0,1451,com.google.android.ext.services,0,change com.google.android.ext.services,82036]",
+       "12-07 12:28:31.564   603   660 I ActivityManager: Killing 2148:com.google.android.devicelockcontroller/u0a202 (adj 100): change com.google.android.devicelockcontroller",
+       "12-07 12:28:31.565   603   660 I am_kill : [0,2148,com.google.android.devicelockcontroller,100,change com.google.android.devicelockcontroller,99632]",
+       "12-07 12:28:31.892   603   660 I ActivityManager: Killing 2676:com.google.android.settings.intelligence/u0a140 (adj 0): change com.google.android.settings.intelligence",
+       "12-07 12:28:31.892   603   660 I am_kill : [0,2676,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence,96088]",
+       "12-07 12:28:31.993   603   660 I ActivityManager: Killing 3146:com.android.nfc/1027 (adj 0): change com.android.nfc",
+       "12-07 12:28:31.993   603   660 I am_kill : [0,3146,com.android.nfc,0,change com.android.nfc,78132]",
+       "12-07 12:28:32.312   603   660 I ActivityManager: Killing 3214:com.google.android.healthconnect.controller/u0a207 (adj 0): change com.google.android.healthconnect.controller",
+       "12-07 12:28:32.314   603   660 I am_kill : [0,3214,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,82868]",
+       "12-07 12:29:02.968   603  1204 I ActivityManager: Killing 2774:org.jellyfin.mobile.jellyleon/u0a210 (adj 0): stop org.jellyfin.mobile.jellyleon due to from pid 4253",
+       "12-07 12:29:02.968   603  1204 I am_kill : [0,2774,org.jellyfin.mobile.jellyleon,0,stop org.jellyfin.mobile.jellyleon due to from pid 4253,223108]",
+       "12-07 12:29:02.969   603  1204 I ActivityManager: Killing 4005:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a210i1 (adj 0): isolated not needed",
+       "12-07 12:29:02.969   603  1204 I am_kill : [0,4005,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,216200]",
+       "12-07 12:29:19.922   603  2009 I ActivityManager: Killing 4272:org.jellyfin.mobile.jellyleon/u0a210 (adj 0): stop org.jellyfin.mobile.jellyleon due to from pid 4500",
+       "12-07 12:29:19.923   603  2009 I am_kill : [0,4272,org.jellyfin.mobile.jellyleon,0,stop org.jellyfin.mobile.jellyleon due to from pid 4500,214728]",
+       "12-07 12:29:19.924   603  2009 I ActivityManager: Killing 4362:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a210i2 (adj 0): isolated not needed",
+       "12-07 12:29:19.925   603  2009 I am_kill : [0,4362,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,210068]",
+       "12-07 12:29:36.485   603  2000 I ActivityManager: Killing 4529:org.jellyfin.mobile.jellyleon/u0a210 (adj 0): stop org.jellyfin.mobile.jellyleon due to from pid 4760",
+       "12-07 12:29:36.486   603  2000 I am_kill : [0,4529,org.jellyfin.mobile.jellyleon,0,stop org.jellyfin.mobile.jellyleon due to from pid 4760,214040]",
+       "12-07 12:29:36.488   603  2000 I ActivityManager: Killing 4590:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a210i3 (adj 0): isolated not needed",
+       "12-07 12:29:36.488   603  2000 I am_kill : [0,4590,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,213184]",
+       "12-07 12:29:36.539   603   634 I ActivityManager: Killing 1180:com.android.settings/1000 (adj 905): Sync transaction while frozen",
+       "12-07 12:29:36.540   603   634 I am_kill : [0,1180,com.android.settings,905,Sync transaction while frozen,139008]"
+      ],
+      "hw_ramsize_mib": "2560"
+     },
+     "oordeel": {
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+       "aan_zonder_volgorde",
+       "aan_met_volgorde"
+      ],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     },
+     "geheugen_afwijking": "tablet: grens 5.5 GiB (besluit regisseur 2026-11-29); start alleen met 8.5 GiB vrij"
+    },
+    "officieel": {
+     "client": "android 2.7.3 (officieel, org.jellyfin.mobile)",
+     "bediend": "officieel",
+     "emulator": "tablet",
+     "systeemimage": "system-images;android-35;google_apis;x86_64",
+     "rol": "Jelly Leon-web-client",
+     "pakket": {
+      "pakket": "org.jellyfin.mobile",
+      "versionName": "2.7.3",
+      "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld (Connect to Server)",
+        "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+       ]
+      },
+      "aan_zonder_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_zonder_volgorde"
+      },
+      "aan_met_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_met_volgorde"
+      },
+      "uit": {
+       "uitkomst": "geslaagd",
+       "verwacht_rij": false,
+       "rij_zichtbaar": false,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        404
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [],
+       "melding_in_rij": [],
+       "stand": "uit"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.0,
+       "posities_s": [
+        0.0,
+        0.01,
+        1.01,
+        2.01,
+        3.01,
+        4.01,
+        5.01
+       ],
+       "transcode": null,
+       "client": "Jellyfin for Android",
+       "versie": "2.7.3"
+      }
+     },
+     "boot_s": 23.8,
+     "proxy": {
+      "GET / 302": 4,
+      "GET /Branding/Configuration 200": 2,
+      "GET /DisplayPreferences/usersettings 200": 2,
+      "GET /Items/Latest 200": 2,
+      "GET /Items/{id} 200": 1,
+      "GET /Items/{id}/Images/Primary 404": 1,
+      "GET /LiveTv/Programs/Recommended 200": 1,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /Playback/BitrateTest 200": 9,
+      "GET /QuickConnect/Enabled 200": 2,
+      "GET /Shows/NextUp 200": 2,
+      "GET /SyncPlay/List 200": 2,
+      "GET /System/Endpoint 200": 5,
+      "GET /System/Info 200": 4,
+      "GET /System/Info/Public 200": 11,
+      "GET /UserItems/Resume 200": 6,
+      "GET /UserViews 200": 1,
+      "GET /Users/Me 200": 1,
+      "GET /Users/{id} 200": 6,
+      "GET /Users/{id}/Items 200": 2,
+      "GET /Users/{id}/Items/{id} 200": 2,
+      "GET /Users/{id}/Items/{id}/Intros 200": 1,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /media/v1/metadata/sections/anime 404": 4,
+      "GET /media/v1/recommendations/home 200": 2,
+      "GET /media/v1/recommendations/home 404": 2,
+      "GET /media/v1/recommendations/settings/me 200": 2,
+      "GET /media/v1/recommendations/settings/me 404": 2,
+      "GET /socket 101": 4,
+      "GET /users/public 200": 1,
+      "GET /web/ 200": 1,
+      "GET /web/ 304": 3,
+      "GET /web/10398.ea89da93f96b286dd4f0.chunk.js 200": 1,
+      "GET /web/1133.03edf3bb7ee048ee10be.css 200": 1,
+      "GET /web/1133.bundle.js 200": 1,
+      "GET /web/11851.f581dcdf75c16e6302a2.chunk.js 200": 1,
+      "GET /web/12011.59d68def33f006b4d5b5.chunk.js 200": 1,
+      "GET /web/13679.ccdf3d39528a1bcc99ea.chunk.js 200": 1,
+      "GET /web/14245.d5294b1bf572bcb9edd7.chunk.js 200": 1,
+      "GET /web/14245.f517756c675c2040ffba.css 200": 1,
+      "GET /web/19907.48d4af89f0a3b0cee021.chunk.js 200": 1,
+      "GET /web/22424.f9d25ef5836602c49805.chunk.js 200": 1,
+      "GET /web/24468.06b03002b42a189465f4.chunk.js 200": 1,
+      "GET /web/24551.0f8d9b7e9d4e318373a4.chunk.js 200": 1,
+      "GET /web/25348.10043daf2671fc8859af.css 200": 1,
+      "GET /web/25348.a5fe264650ffc6a300ef.chunk.js 200": 1,
+      "GET /web/28567.6db9992959ca2eff26e4.chunk.js 200": 1,
+      "GET /web/32721.551c20cc82ffcffd430e.chunk.js 200": 1,
+      "GET /web/32721.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/35308.0b1567d9abe0bdae4331.chunk.js 200": 1,
+      "GET /web/35308.9bf57cfbd84387e3793e.css 200": 1,
+      "GET /web/36412.0b4b314fc05593f6cc23.css 200": 1,
+      "GET /web/36412.4a73e69cbd80bbdb6629.chunk.js 200": 1,
+      "GET /web/4113.d72f956477d42e4f9e3f.chunk.js 200": 1,
+      "GET /web/45568.f61f61377609c9922e8a.chunk.js 200": 1,
+      "GET /web/47472.73de9f0f9c4dd7c901a4.chunk.js 200": 1,
+      "GET /web/47472.ead193e1e4096120377c.css 200": 1,
+      "GET /web/55802.b00020c60314d5693fef.chunk.js 200": 1,
+      "GET /web/57949.890260722af4eefd0e71.chunk.js 200": 1,
+      "GET /web/59258.69a271cacc58351d3b48.chunk.js 200": 1,
+      "GET /web/66884.1cd569ac04ac2a6cd721.css 200": 1,
+      "GET /web/68603.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/68603.e249557cbab64f0d1456.chunk.js 200": 1,
+      "GET /web/69881.85d5c8ac3936b68e702e.css 200": 1,
+      "GET /web/69881.b4b69df4c7e59204a533.chunk.js 200": 1,
+      "GET /web/70712.9c36c0bc25d212f7dfd1.chunk.js 200": 1,
+      "GET /web/73233.6da0e9ddacc4649fbba6.chunk.js 200": 1,
+      "GET /web/73560.06bbc42902b173550f1b.chunk.js 200": 1,
+      "GET /web/73560.49e7c92878ed0bb4fad6.css 200": 1,
+      "GET /web/76542.033e6959b8ca2bb863d3.css 200": 1,
+      "GET /web/76542.4486f56001630eca65e3.chunk.js 200": 1,
+      "GET /web/78701.1521101b7f45094b7ce3.css 200": 1,
+      "GET /web/78701.bf1261c1d37599e83b09.chunk.js 200": 1,
+      "GET /web/84158.4141819ca8b5f6555c12.chunk.js 200": 1,
+      "GET /web/84158.b965d0fbed7b231d8996.css 200": 1,
+      "GET /web/91737.46d2c499ae1164063e43.css 200": 1,
+      "GET /web/91737.a37aaa8ddbabd2fe49c4.chunk.js 200": 1,
+      "GET /web/MaterialIcons-Regular.2d8017489da689caedc1.woff2 200": 1,
+      "GET /web/backdropScreensaver-plugin.30324a9a65cdda6a4623.chunk.js 200": 1,
+      "GET /web/blurhash.worker.bundle.js 200": 1,
+      "GET /web/bookPlayer-plugin.5bd6d63bbfdacc895e23.css 200": 1,
+      "GET /web/bookPlayer-plugin.c83d5c43401890557a8f.chunk.js 200": 1,
+      "GET /web/chromecastPlayer-plugin.22f3e0fb29fa08af7bd7.chunk.js 200": 1,
+      "GET /web/comicsPlayer-plugin.376225a6806c59455f1c.css 200": 1,
+      "GET /web/comicsPlayer-plugin.c358c35860fc41e92b05.chunk.js 200": 1,
+      "GET /web/config.json 200": 1,
+      "GET /web/en-us-json.45f09214281c189457b1.chunk.js 200": 1,
+      "GET /web/experimentalWarnings-plugin.6570756915b50aa277bc.chunk.js 200": 1,
+      "GET /web/favicon.bc8d51405ec040305a87.ico 200": 1,
+      "GET /web/home.193c6fa7a64e52078d35.css 200": 1,
+      "GET /web/home.6f5c86d430f38b204798.chunk.js 200": 1,
+      "GET /web/hometab.ac4b35033c3d056870e5.css 200": 1,
+      "GET /web/hometab.dd9840da800a773a086b.chunk.js 200": 1,
+      "GET /web/htmlAudioPlayer-plugin.561e4ddec4927f9c3017.chunk.js 200": 1,
+      "GET /web/htmlVideoPlayer-plugin.02b37b7cfd0e06696bd1.chunk.js 200": 1,
+      "GET /web/icon-transparent.baba78f2a106d9baee83.png 200": 1,
+      "GET /web/jellyLeon-watchTogether-menu.85df1400f4a9bb5bdb54.chunk.js 200": 1,
+      "GET /web/logoScreensaver-plugin.897823f6a7747f6cf262.chunk.js 200": 1,
+      "GET /web/main.jellyfin.bundle.js 200": 4,
+      "GET /web/main.jellyfin.d0fe7ebed50c35511f89.css 200": 1,
+      "GET /web/node_modules.%40jellyfin.sdk.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.icons-material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.system.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.utils.bundle.js 200": 1,
+      "GET /web/node_modules.%40popperjs.core.bundle.js 200": 1,
+      "GET /web/node_modules.%40remix-run.router.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.query-core.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.react-query.bundle.js 200": 1,
+      "GET /web/node_modules.abortcontroller-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.axios.bundle.js 200": 1,
+      "GET /web/node_modules.core-js.bundle.js 200": 1,
+      "GET /web/node_modules.date-fns.esm.bundle.js 200": 1,
+      "GET /web/node_modules.dompurify.bundle.js 200": 1,
+      "GET /web/node_modules.entities.de723355ea92068aa757.chunk.js 200": 1,
+      "GET /web/node_modules.history.bundle.js 200": 1,
+      "GET /web/node_modules.intersection-observer.bundle.js 200": 1,
+      "GET /web/node_modules.jellyfin-apiclient.bundle.js 200": 1,
+      "GET /web/node_modules.jquery.bundle.js 200": 1,
+      "GET /web/node_modules.linkify-it.266387235d0d805c1962.chunk.js 200": 1,
+      "GET /web/node_modules.lodash-es.bundle.js 200": 1,
+      "GET /web/node_modules.markdown-it.577ee674061f4f85a169.chunk.js 200": 1,
+      "GET /web/node_modules.react-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router.bundle.js 200": 1,
+      "GET /web/node_modules.react-transition-group.bundle.js 200": 1,
+      "GET /web/node_modules.regenerator-runtime.bundle.js 200": 1,
+      "GET /web/node_modules.resize-observer-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.sortablejs.da8670ce4017345f437e.chunk.js 200": 1,
+      "GET /web/node_modules.usehooks-ts.23c13898b44dada8d387.chunk.js 200": 1,
+      "GET /web/node_modules.webcomponents.js.bundle.js 200": 1,
+      "GET /web/noto-sans-latin-400-normal.a368ce60930bda733d39.woff2 200": 1,
+      "GET /web/noto-sans-latin-700-normal.0ff35ccfee89234e6883.woff2 200": 1,
+      "GET /web/pdfPlayer-plugin.0e5794750bc919e9fcd7.chunk.js 200": 1,
+      "GET /web/pdfPlayer-plugin.812f879bb0acfa8ae50f.css 200": 1,
+      "GET /web/photoPlayer-plugin.37a4fa4172674b436174.chunk.js 200": 1,
+      "GET /web/playAccessValidation-plugin.4bb58f8d0bccba4cc775.chunk.js 200": 1,
+      "GET /web/runtime.bundle.js 200": 1,
+      "GET /web/serviceworker.js 200": 1,
+      "GET /web/session-login-index-html.748f2ea433c30fd200a8.chunk.js 200": 1,
+      "GET /web/session-login.6addd55f3321bb7b4f28.chunk.js 200": 1,
+      "GET /web/session-login.872eaba65c6e2216aba6.css 200": 1,
+      "GET /web/sessionPlayer-plugin.785a05db0609955aefb8.chunk.js 200": 1,
+      "GET /web/stillWatching-plugin.460e0919aaaffdf99811.chunk.js 200": 1,
+      "GET /web/syncPlay-core-Manager.b0d0a1522cc038dfa8b2.chunk.js 200": 1,
+      "GET /web/syncPlay-core-PlaybackCore.696ea54abe46142ab186.chunk.js 200": 1,
+      "GET /web/syncPlay-plugin.3080c44da0c3f4cb9f9c.chunk.js 200": 1,
+      "GET /web/syncPlay-ui-players-NoActivePlayer.03a6368ee2ea0e2c68da.chunk.js 200": 1,
+      "GET /web/themes/dark/theme.css 200": 1,
+      "GET /web/youtubePlayer-plugin.fa67b1ec7d5bcf80338c.chunk.js 200": 1,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /Sessions/Capabilities/Full 204": 4,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 5,
+      "POST /Users/authenticatebyname 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 5905580032,
+      "piek_bytes": 5905645568,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 4291796992,
+       "file": 2280366080,
+       "kernel": 45780992,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2531960,
+       "MemAvailable": 1147912,
+       "SwapTotal": 1898964,
+       "SwapFree": 1331156
+      },
+      "logcat": [
+       "12-07 12:24:47.255   171   171 I lowmemorykiller: Using psi monitors for memory pressure detection",
+       "12-07 12:24:47.256   171   171 I lowmemorykiller: Process polling is supported",
+       "12-07 12:24:47.256   171   171 I lowmemorykiller: Process reaper initialized with 2 threads in the pool",
+       "12-07 12:24:59.723   586   621 I ActivityManager: Connection with lmkd established",
+       "12-07 12:24:59.725   171   171 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:25:02.930   586  1035 I am_low_memory: 3",
+       "12-07 12:25:04.410   171   171 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:25:04.413   171   171 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+       "12-07 12:25:04.413   171   171 I lowmemorykiller: lmkd data connection dropped",
+       "12-07 12:25:04.413   171   171 I lowmemorykiller: closing lmkd data connection",
+       "12-07 12:25:10.544   171   171 I lowmemorykiller: Kill 'com.google.android.cellbroadcastreceiver' (1631), uid 10186, oom_score_adj 975 to free 107188kB rss, 5888kB swap; reason: low watermark is breached",
+       "12-07 12:25:10.553   171   171 I lowmemorykiller: Kill 'com.android.cellbroadcastreceiver' (1779), uid 10107, oom_score_adj 945 to free 97972kB rss, 4864kB swap; reason: low watermark is breached",
+       "12-07 12:25:10.564   171   175 W lowmemorykiller: Failed to open /proc/1631/task; errno=2: process pid(1631) might have died",
+       "12-07 12:25:10.564   171   175 E lowmemorykiller: process_mrelease 1631 failed: No such process",
+       "12-07 12:25:10.564   171   176 W lowmemorykiller: Failed to open /proc/1779/task; errno=2: process pid(1779) might have died",
+       "12-07 12:25:10.564   171   176 E lowmemorykiller: process_mrelease 1779 failed: No such process",
+       "12-07 12:25:10.667   171   171 W lowmemorykiller: Failed to open /proc/1779/oom_score_adj; errno=2: process 1779 might have been killed",
+       "12-07 12:25:13.383   586   643 I ActivityManager: Killing 1433:com.google.android.ext.services/u0a208 (adj 0): change com.google.android.ext.services",
+       "12-07 12:25:13.384   586   643 I am_kill : [0,1433,com.google.android.ext.services,0,change com.google.android.ext.services,81844]",
+       "12-07 12:25:13.519   586   643 I ActivityManager: Killing 2557:com.google.android.devicelockcontroller/u0a207 (adj 100): change com.google.android.devicelockcontroller",
+       "12-07 12:25:13.519   586   643 I am_kill : [0,2557,com.google.android.devicelockcontroller,100,change com.google.android.devicelockcontroller,98480]",
+       "12-07 12:25:13.635   586   643 I ActivityManager: Killing 3087:com.android.nfc/1027 (adj 905): change com.android.nfc",
+       "12-07 12:25:13.635   586   643 I am_kill : [0,3087,com.android.nfc,905,change com.android.nfc,78632]",
+       "12-07 12:25:13.721   586   643 I ActivityManager: Killing 2586:com.google.android.settings.intelligence/u0a140 (adj 0): change com.google.android.settings.intelligence",
+       "12-07 12:25:13.721   586   643 I am_kill : [0,2586,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence,97752]",
+       "12-07 12:25:14.112   586   643 I ActivityManager: Killing 3199:com.google.android.healthconnect.controller/u0a196 (adj 0): change com.google.android.healthconnect.controller",
+       "12-07 12:25:14.113   586   643 I am_kill : [0,3199,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,82900]",
+       "12-07 12:25:44.035   586  1887 I ActivityManager: Killing 2717:org.jellyfin.mobile/u0a209 (adj 0): stop org.jellyfin.mobile due to from pid 4260",
+       "12-07 12:25:44.035   586  1887 I am_kill : [0,2717,org.jellyfin.mobile,0,stop org.jellyfin.mobile due to from pid 4260,222972]",
+       "12-07 12:25:44.037   586  1887 I ActivityManager: Killing 4013:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i1 (adj 0): isolated not needed",
+       "12-07 12:25:44.037   586  1887 I am_kill : [0,4013,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,218332]",
+       "12-07 12:26:00.840   586  1880 I ActivityManager: Killing 4295:org.jellyfin.mobile/u0a209 (adj 0): stop org.jellyfin.mobile due to from pid 4520",
+       "12-07 12:26:00.841   586  1880 I am_kill : [0,4295,org.jellyfin.mobile,0,stop org.jellyfin.mobile due to from pid 4520,214484]",
+       "12-07 12:26:00.843   586  1880 I ActivityManager: Killing 4364:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i2 (adj 0): isolated not needed",
+       "12-07 12:26:00.843   586  1880 I am_kill : [0,4364,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,211656]",
+       "12-07 12:26:17.455   586  1880 I ActivityManager: Killing 4547:org.jellyfin.mobile/u0a209 (adj 0): stop org.jellyfin.mobile due to from pid 4771",
+       "12-07 12:26:17.455   586  1880 I am_kill : [0,4547,org.jellyfin.mobile,0,stop org.jellyfin.mobile due to from pid 4771,214704]",
+       "12-07 12:26:17.458   586  1880 I ActivityManager: Killing 4611:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i3 (adj 0): isolated not needed",
+       "12-07 12:26:17.458   586  1880 I am_kill : [0,4611,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,212236]"
+      ],
+      "hw_ramsize_mib": "2560"
+     },
+     "oordeel": {
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+       "aan_zonder_volgorde",
+       "aan_met_volgorde"
+      ],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     },
+     "geheugen_afwijking": "tablet: grens 5.5 GiB (besluit regisseur 2026-11-29); start alleen met 8.5 GiB vrij"
+    }
+   },
+   "telefoon": {
+    "fork": {
+     "client": "android 2.7.3-jl.1 (fork, org.jellyfin.mobile.jellyleon)",
+     "bediend": "fork",
+     "emulator": "telefoon",
+     "systeemimage": "system-images;android-35;google_apis;x86_64",
+     "rol": "Jelly Leon-web-client",
+     "pakket": {
+      "pakket": "org.jellyfin.mobile.jellyleon",
+      "versionName": "2.7.3-jl.1",
+      "sha256": "a55afc5f2f8a4bfdf1d2c86a4a514aa5e527f1abb632e5e1624272a16d67276e"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld (Connect to Server)",
+        "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+       ]
+      },
+      "aan_zonder_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_zonder_volgorde"
+      },
+      "aan_met_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_met_volgorde"
+      },
+      "uit": {
+       "uitkomst": "geslaagd",
+       "verwacht_rij": false,
+       "rij_zichtbaar": false,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        404
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [],
+       "melding_in_rij": [],
+       "stand": "uit"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.0,
+       "posities_s": [
+        0.0,
+        0.01,
+        1.01,
+        2.01,
+        3.01,
+        4.01,
+        5.01
+       ],
+       "transcode": null,
+       "client": "Jellyfin for Android",
+       "versie": "2.7.3-jl.1"
+      }
+     },
+     "boot_s": 23.7,
+     "proxy": {
+      "GET / 302": 4,
+      "GET /Branding/Configuration 200": 2,
+      "GET /DisplayPreferences/usersettings 200": 2,
+      "GET /Items/Latest 200": 2,
+      "GET /Items/{id} 200": 1,
+      "GET /Items/{id}/Images/Primary 404": 1,
+      "GET /LiveTv/Programs/Recommended 200": 1,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /Playback/BitrateTest 200": 9,
+      "GET /QuickConnect/Enabled 200": 2,
+      "GET /Shows/NextUp 200": 1,
+      "GET /SyncPlay/List 200": 1,
+      "GET /System/Endpoint 200": 5,
+      "GET /System/Info 200": 5,
+      "GET /System/Info/Public 200": 11,
+      "GET /UserItems/Resume 200": 3,
+      "GET /UserViews 200": 1,
+      "GET /Users/Me 200": 1,
+      "GET /Users/{id} 200": 6,
+      "GET /Users/{id}/Items 200": 2,
+      "GET /Users/{id}/Items/{id} 200": 2,
+      "GET /Users/{id}/Items/{id}/Intros 200": 1,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /media/v1/metadata/sections/anime 404": 4,
+      "GET /media/v1/recommendations/home 200": 2,
+      "GET /media/v1/recommendations/home 404": 2,
+      "GET /media/v1/recommendations/settings/me 200": 2,
+      "GET /media/v1/recommendations/settings/me 404": 2,
+      "GET /socket 101": 4,
+      "GET /users/public 200": 1,
+      "GET /web/ 200": 1,
+      "GET /web/ 304": 3,
+      "GET /web/10398.ea89da93f96b286dd4f0.chunk.js 200": 1,
+      "GET /web/1133.03edf3bb7ee048ee10be.css 200": 1,
+      "GET /web/1133.bundle.js 200": 1,
+      "GET /web/11851.f581dcdf75c16e6302a2.chunk.js 200": 1,
+      "GET /web/12011.59d68def33f006b4d5b5.chunk.js 200": 1,
+      "GET /web/13679.ccdf3d39528a1bcc99ea.chunk.js 200": 1,
+      "GET /web/14245.d5294b1bf572bcb9edd7.chunk.js 200": 1,
+      "GET /web/14245.f517756c675c2040ffba.css 200": 1,
+      "GET /web/19907.48d4af89f0a3b0cee021.chunk.js 200": 1,
+      "GET /web/22424.f9d25ef5836602c49805.chunk.js 200": 1,
+      "GET /web/24468.06b03002b42a189465f4.chunk.js 200": 1,
+      "GET /web/24551.0f8d9b7e9d4e318373a4.chunk.js 200": 1,
+      "GET /web/25348.10043daf2671fc8859af.css 200": 1,
+      "GET /web/25348.a5fe264650ffc6a300ef.chunk.js 200": 1,
+      "GET /web/28567.6db9992959ca2eff26e4.chunk.js 200": 1,
+      "GET /web/32721.551c20cc82ffcffd430e.chunk.js 200": 1,
+      "GET /web/32721.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/35308.0b1567d9abe0bdae4331.chunk.js 200": 1,
+      "GET /web/35308.9bf57cfbd84387e3793e.css 200": 1,
+      "GET /web/36412.0b4b314fc05593f6cc23.css 200": 1,
+      "GET /web/36412.4a73e69cbd80bbdb6629.chunk.js 200": 1,
+      "GET /web/4113.d72f956477d42e4f9e3f.chunk.js 200": 1,
+      "GET /web/45568.f61f61377609c9922e8a.chunk.js 200": 1,
+      "GET /web/47472.73de9f0f9c4dd7c901a4.chunk.js 200": 1,
+      "GET /web/47472.ead193e1e4096120377c.css 200": 1,
+      "GET /web/55802.b00020c60314d5693fef.chunk.js 200": 1,
+      "GET /web/57949.890260722af4eefd0e71.chunk.js 200": 1,
+      "GET /web/59258.69a271cacc58351d3b48.chunk.js 200": 1,
+      "GET /web/66884.1cd569ac04ac2a6cd721.css 200": 1,
+      "GET /web/68603.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/68603.e249557cbab64f0d1456.chunk.js 200": 1,
+      "GET /web/69881.85d5c8ac3936b68e702e.css 200": 1,
+      "GET /web/69881.b4b69df4c7e59204a533.chunk.js 200": 1,
+      "GET /web/70712.9c36c0bc25d212f7dfd1.chunk.js 200": 1,
+      "GET /web/73233.6da0e9ddacc4649fbba6.chunk.js 200": 1,
+      "GET /web/73560.06bbc42902b173550f1b.chunk.js 200": 1,
+      "GET /web/73560.49e7c92878ed0bb4fad6.css 200": 1,
+      "GET /web/76542.033e6959b8ca2bb863d3.css 200": 1,
+      "GET /web/76542.4486f56001630eca65e3.chunk.js 200": 1,
+      "GET /web/78701.1521101b7f45094b7ce3.css 200": 1,
+      "GET /web/78701.bf1261c1d37599e83b09.chunk.js 200": 1,
+      "GET /web/84158.4141819ca8b5f6555c12.chunk.js 200": 1,
+      "GET /web/84158.b965d0fbed7b231d8996.css 200": 1,
+      "GET /web/91737.46d2c499ae1164063e43.css 200": 1,
+      "GET /web/91737.a37aaa8ddbabd2fe49c4.chunk.js 200": 1,
+      "GET /web/MaterialIcons-Regular.2d8017489da689caedc1.woff2 200": 1,
+      "GET /web/backdropScreensaver-plugin.30324a9a65cdda6a4623.chunk.js 200": 1,
+      "GET /web/blurhash.worker.bundle.js 200": 1,
+      "GET /web/bookPlayer-plugin.5bd6d63bbfdacc895e23.css 200": 1,
+      "GET /web/bookPlayer-plugin.c83d5c43401890557a8f.chunk.js 200": 1,
+      "GET /web/chromecastPlayer-plugin.22f3e0fb29fa08af7bd7.chunk.js 200": 1,
+      "GET /web/comicsPlayer-plugin.376225a6806c59455f1c.css 200": 1,
+      "GET /web/comicsPlayer-plugin.c358c35860fc41e92b05.chunk.js 200": 1,
+      "GET /web/config.json 200": 1,
+      "GET /web/en-us-json.45f09214281c189457b1.chunk.js 200": 1,
+      "GET /web/experimentalWarnings-plugin.6570756915b50aa277bc.chunk.js 200": 1,
+      "GET /web/favicon.bc8d51405ec040305a87.ico 200": 1,
+      "GET /web/home.193c6fa7a64e52078d35.css 200": 1,
+      "GET /web/home.6f5c86d430f38b204798.chunk.js 200": 1,
+      "GET /web/hometab.ac4b35033c3d056870e5.css 200": 1,
+      "GET /web/hometab.dd9840da800a773a086b.chunk.js 200": 1,
+      "GET /web/htmlAudioPlayer-plugin.561e4ddec4927f9c3017.chunk.js 200": 1,
+      "GET /web/htmlVideoPlayer-plugin.02b37b7cfd0e06696bd1.chunk.js 200": 1,
+      "GET /web/icon-transparent.baba78f2a106d9baee83.png 200": 1,
+      "GET /web/jellyLeon-watchTogether-menu.85df1400f4a9bb5bdb54.chunk.js 200": 1,
+      "GET /web/logoScreensaver-plugin.897823f6a7747f6cf262.chunk.js 200": 1,
+      "GET /web/main.jellyfin.bundle.js 200": 4,
+      "GET /web/main.jellyfin.d0fe7ebed50c35511f89.css 200": 1,
+      "GET /web/node_modules.%40jellyfin.sdk.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.icons-material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.system.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.utils.bundle.js 200": 1,
+      "GET /web/node_modules.%40popperjs.core.bundle.js 200": 1,
+      "GET /web/node_modules.%40remix-run.router.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.query-core.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.react-query.bundle.js 200": 1,
+      "GET /web/node_modules.abortcontroller-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.axios.bundle.js 200": 1,
+      "GET /web/node_modules.core-js.bundle.js 200": 1,
+      "GET /web/node_modules.date-fns.esm.bundle.js 200": 1,
+      "GET /web/node_modules.dompurify.bundle.js 200": 1,
+      "GET /web/node_modules.entities.de723355ea92068aa757.chunk.js 200": 1,
+      "GET /web/node_modules.history.bundle.js 200": 1,
+      "GET /web/node_modules.intersection-observer.bundle.js 200": 1,
+      "GET /web/node_modules.jellyfin-apiclient.bundle.js 200": 1,
+      "GET /web/node_modules.jquery.bundle.js 200": 1,
+      "GET /web/node_modules.linkify-it.266387235d0d805c1962.chunk.js 200": 1,
+      "GET /web/node_modules.lodash-es.bundle.js 200": 1,
+      "GET /web/node_modules.markdown-it.577ee674061f4f85a169.chunk.js 200": 1,
+      "GET /web/node_modules.react-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router.bundle.js 200": 1,
+      "GET /web/node_modules.react-transition-group.bundle.js 200": 1,
+      "GET /web/node_modules.regenerator-runtime.bundle.js 200": 1,
+      "GET /web/node_modules.resize-observer-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.sortablejs.da8670ce4017345f437e.chunk.js 200": 1,
+      "GET /web/node_modules.usehooks-ts.23c13898b44dada8d387.chunk.js 200": 1,
+      "GET /web/node_modules.webcomponents.js.bundle.js 200": 1,
+      "GET /web/noto-sans-latin-400-normal.a368ce60930bda733d39.woff2 200": 1,
+      "GET /web/noto-sans-latin-700-normal.0ff35ccfee89234e6883.woff2 200": 1,
+      "GET /web/pdfPlayer-plugin.0e5794750bc919e9fcd7.chunk.js 200": 1,
+      "GET /web/pdfPlayer-plugin.812f879bb0acfa8ae50f.css 200": 1,
+      "GET /web/photoPlayer-plugin.37a4fa4172674b436174.chunk.js 200": 1,
+      "GET /web/playAccessValidation-plugin.4bb58f8d0bccba4cc775.chunk.js 200": 1,
+      "GET /web/runtime.bundle.js 200": 1,
+      "GET /web/serviceworker.js 200": 1,
+      "GET /web/session-login-index-html.748f2ea433c30fd200a8.chunk.js 200": 1,
+      "GET /web/session-login.6addd55f3321bb7b4f28.chunk.js 200": 1,
+      "GET /web/session-login.872eaba65c6e2216aba6.css 200": 1,
+      "GET /web/sessionPlayer-plugin.785a05db0609955aefb8.chunk.js 200": 1,
+      "GET /web/stillWatching-plugin.460e0919aaaffdf99811.chunk.js 200": 1,
+      "GET /web/syncPlay-core-Manager.b0d0a1522cc038dfa8b2.chunk.js 200": 1,
+      "GET /web/syncPlay-core-PlaybackCore.696ea54abe46142ab186.chunk.js 200": 1,
+      "GET /web/syncPlay-plugin.3080c44da0c3f4cb9f9c.chunk.js 200": 1,
+      "GET /web/syncPlay-ui-players-NoActivePlayer.03a6368ee2ea0e2c68da.chunk.js 200": 1,
+      "GET /web/themes/dark/theme.css 200": 1,
+      "GET /web/youtubePlayer-plugin.fa67b1ec7d5bcf80338c.chunk.js 200": 1,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /Sessions/Capabilities/Full 204": 4,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 3,
+      "POST /Sessions/Playing/Stopped 204": 1,
+      "POST /Users/authenticatebyname 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 5368709120,
+      "piek_bytes": 5368778752,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 4265426944,
+       "file": 1843408896,
+       "kernel": 42250240,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2531956,
+       "MemAvailable": 1168612,
+       "SwapTotal": 1898960,
+       "SwapFree": 1354448
+      },
+      "logcat": [
+       "12-07 12:12:42.343   184   184 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:12:46.848   184   184 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:12:46.849   184   184 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+       "12-07 12:12:46.849   184   184 I lowmemorykiller: lmkd data connection dropped",
+       "12-07 12:12:46.849   184   184 I lowmemorykiller: closing lmkd data connection",
+       "12-07 12:12:55.187   603   665 I ActivityManager: Killing 1446:com.google.android.ext.services/u0a189 (adj 0): change com.google.android.ext.services",
+       "12-07 12:12:55.187   603   665 I am_kill : [0,1446,com.google.android.ext.services,0,change com.google.android.ext.services,83376]",
+       "12-07 12:12:55.261   603   665 I ActivityManager: Killing 2390:com.google.android.devicelockcontroller/u0a190 (adj 100): change com.google.android.devicelockcontroller",
+       "12-07 12:12:55.262   603   665 I am_kill : [0,2390,com.google.android.devicelockcontroller,100,change com.google.android.devicelockcontroller,101944]",
+       "12-07 12:12:55.317   603   665 I ActivityManager: Killing 3082:com.android.nfc/1027 (adj 905): change com.android.nfc",
+       "12-07 12:12:55.317   603   665 I am_kill : [0,3082,com.android.nfc,905,change com.android.nfc,78368]",
+       "12-07 12:12:55.786   603   665 I ActivityManager: Killing 2632:com.google.android.settings.intelligence/u0a140 (adj 0): change com.google.android.settings.intelligence",
+       "12-07 12:12:55.789   603   665 I am_kill : [0,2632,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence,96824]",
+       "12-07 12:12:55.991   603   665 I ActivityManager: Killing 3170:com.google.android.healthconnect.controller/u0a195 (adj 0): change com.google.android.healthconnect.controller",
+       "12-07 12:12:55.991   603   665 I am_kill : [0,3170,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,82272]",
+       "12-07 12:13:31.349   603  1343 I ActivityManager: Killing 2739:org.jellyfin.mobile.jellyleon/u0a210 (adj 0): stop org.jellyfin.mobile.jellyleon due to from pid 4267",
+       "12-07 12:13:31.349   603  1343 I am_kill : [0,2739,org.jellyfin.mobile.jellyleon,0,stop org.jellyfin.mobile.jellyleon due to from pid 4267,217884]",
+       "12-07 12:13:31.351   603  1343 I ActivityManager: Killing 4003:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a210i1 (adj 0): isolated not needed",
+       "12-07 12:13:31.351   603  1343 I am_kill : [0,4003,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,224132]",
+       "12-07 12:13:43.031   603  1973 I ActivityManager: Killing 4286:org.jellyfin.mobile.jellyleon/u0a210 (adj 0): stop org.jellyfin.mobile.jellyleon due to from pid 4489",
+       "12-07 12:13:43.031   603  1973 I am_kill : [0,4286,org.jellyfin.mobile.jellyleon,0,stop org.jellyfin.mobile.jellyleon due to from pid 4489,212764]",
+       "12-07 12:13:43.034   603  1973 I ActivityManager: Killing 4359:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a210i2 (adj 0): isolated not needed",
+       "12-07 12:13:43.034   603  1973 I am_kill : [0,4359,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,213416]",
+       "12-07 12:13:53.816   603  1961 I ActivityManager: Killing 4518:org.jellyfin.mobile.jellyleon/u0a210 (adj 0): stop org.jellyfin.mobile.jellyleon due to from pid 4714",
+       "12-07 12:13:53.817   603  1961 I am_kill : [0,4518,org.jellyfin.mobile.jellyleon,0,stop org.jellyfin.mobile.jellyleon due to from pid 4714,217648]",
+       "12-07 12:13:53.819   603  1961 I ActivityManager: Killing 4579:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a210i3 (adj 0): isolated not needed",
+       "12-07 12:13:53.819   603  1961 I am_kill : [0,4579,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,208648]",
+       "12-07 12:14:16.345   603   641 I ActivityManager: Killing 1188:com.android.settings/1000 (adj 905): Sync transaction while frozen",
+       "12-07 12:14:16.345   603   641 I am_kill : [0,1188,com.android.settings,905,Sync transaction while frozen,137692]"
+      ],
+      "hw_ramsize_mib": "2560"
+     },
+     "oordeel": {
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+       "aan_zonder_volgorde",
+       "aan_met_volgorde"
+      ],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     },
+     "geheugen_afwijking": "binnen 4 GiB een OOM-kill; herhaald met 5 GiB (beide in het bewijs)",
+     "eerdere_poging_4gib": {
+      "oordeel": {
+       "validatie": "Sim-mislukt",
+       "mislukte_stappen": [
+        "aan_zonder_volgorde",
+        "aan_met_volgorde"
+       ],
+       "niet_aanwezig": []
+      },
+      "geheugen": {
+       "limiet_bytes": 4294967296,
+       "piek_bytes": 4295114752,
+       "oom": 4,
+       "oom_kill": 1,
+       "stat_max_bytes": {
+        "anon": 4249718784,
+        "file": 937893888,
+        "kernel": 37539840,
+        "shmem": 4096
+       }
+      },
+      "fout": null
+     }
+    },
+    "officieel": {
+     "client": "android 2.7.3 (officieel, org.jellyfin.mobile)",
+     "bediend": "officieel",
+     "emulator": "telefoon",
+     "systeemimage": "system-images;android-35;google_apis;x86_64",
+     "rol": "Jelly Leon-web-client",
+     "pakket": {
+      "pakket": "org.jellyfin.mobile",
+      "versionName": "2.7.3",
+      "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld (Connect to Server)",
+        "ingelogd met gebruikersnaam en wachtwoord in de web-client van de server"
+       ]
+      },
+      "aan_zonder_volgorde": {
+       "uitkomst": "mislukt",
+       "reden": "de app kwam na de herstart niet op het startscherm: ['ac6ea6cd7135', 'Open Menu', 'SyncPlay', 'Cast to Device', 'Search', 'User Menu', 'Please disable battery optimizations for media playback while the screen is off.', 'OK']",
+       "stand": "aan_zonder_volgorde"
+      },
+      "aan_met_volgorde": {
+       "uitkomst": "mislukt",
+       "verwacht_rij": true,
+       "rij_zichtbaar": true,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        200
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "melding_in_rij": [
+        "Er is niets nieuws binnen je profielinstellingen."
+       ],
+       "reden": "'Aanbevelingen aanpassen' is niet zichtbaar; geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)",
+       "aanpassen": {
+        "uitkomst": "mislukt",
+        "reden": "geen knop om op te tikken"
+       },
+       "stand": "aan_met_volgorde"
+      },
+      "uit": {
+       "uitkomst": "geslaagd",
+       "verwacht_rij": false,
+       "rij_zichtbaar": false,
+       "aanpassen_zichtbaar": false,
+       "thuisroute_statussen": [
+        404
+       ],
+       "titels_in_ui": [],
+       "verwachte_titels": [],
+       "melding_in_rij": [],
+       "stand": "uit"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.0,
+       "posities_s": [
+        0.0,
+        0.01,
+        1.01,
+        2.01,
+        3.01,
+        4.01,
+        5.01
+       ],
+       "transcode": null,
+       "client": "Jellyfin for Android",
+       "versie": "2.7.3"
+      }
+     },
+     "boot_s": 24.6,
+     "proxy": {
+      "GET / 302": 4,
+      "GET /Branding/Configuration 200": 3,
+      "GET /DisplayPreferences/usersettings 200": 3,
+      "GET /Items/Latest 200": 4,
+      "GET /Items/{id} 200": 1,
+      "GET /Items/{id}/Images/Primary 404": 1,
+      "GET /LiveTv/Programs/Recommended 200": 2,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /Playback/BitrateTest 200": 9,
+      "GET /QuickConnect/Enabled 200": 3,
+      "GET /Shows/NextUp 200": 2,
+      "GET /SyncPlay/List 200": 2,
+      "GET /System/Endpoint 200": 5,
+      "GET /System/Info 200": 6,
+      "GET /System/Info/Public 200": 11,
+      "GET /UserItems/Resume 200": 6,
+      "GET /UserViews 200": 2,
+      "GET /Users/Me 200": 1,
+      "GET /Users/{id} 200": 6,
+      "GET /Users/{id}/Items 200": 2,
+      "GET /Users/{id}/Items/{id} 200": 2,
+      "GET /Users/{id}/Items/{id}/Intros 200": 1,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /media/v1/metadata/sections/anime 404": 4,
+      "GET /media/v1/recommendations/home 200": 2,
+      "GET /media/v1/recommendations/home 404": 2,
+      "GET /media/v1/recommendations/settings/me 200": 2,
+      "GET /media/v1/recommendations/settings/me 404": 2,
+      "GET /socket 101": 4,
+      "GET /users/public 200": 1,
+      "GET /web/ 200": 1,
+      "GET /web/ 304": 3,
+      "GET /web/10398.ea89da93f96b286dd4f0.chunk.js 200": 1,
+      "GET /web/1133.03edf3bb7ee048ee10be.css 200": 1,
+      "GET /web/1133.bundle.js 200": 1,
+      "GET /web/11851.f581dcdf75c16e6302a2.chunk.js 200": 1,
+      "GET /web/12011.59d68def33f006b4d5b5.chunk.js 200": 1,
+      "GET /web/13679.ccdf3d39528a1bcc99ea.chunk.js 200": 1,
+      "GET /web/14245.d5294b1bf572bcb9edd7.chunk.js 200": 1,
+      "GET /web/14245.f517756c675c2040ffba.css 200": 1,
+      "GET /web/19907.48d4af89f0a3b0cee021.chunk.js 200": 1,
+      "GET /web/22424.f9d25ef5836602c49805.chunk.js 200": 1,
+      "GET /web/24468.06b03002b42a189465f4.chunk.js 200": 1,
+      "GET /web/24551.0f8d9b7e9d4e318373a4.chunk.js 200": 1,
+      "GET /web/25348.10043daf2671fc8859af.css 200": 1,
+      "GET /web/25348.a5fe264650ffc6a300ef.chunk.js 200": 1,
+      "GET /web/28567.6db9992959ca2eff26e4.chunk.js 200": 1,
+      "GET /web/32721.551c20cc82ffcffd430e.chunk.js 200": 1,
+      "GET /web/32721.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/35308.0b1567d9abe0bdae4331.chunk.js 200": 1,
+      "GET /web/35308.9bf57cfbd84387e3793e.css 200": 1,
+      "GET /web/36412.0b4b314fc05593f6cc23.css 200": 1,
+      "GET /web/36412.4a73e69cbd80bbdb6629.chunk.js 200": 1,
+      "GET /web/4113.d72f956477d42e4f9e3f.chunk.js 200": 1,
+      "GET /web/45568.f61f61377609c9922e8a.chunk.js 200": 1,
+      "GET /web/47472.73de9f0f9c4dd7c901a4.chunk.js 200": 1,
+      "GET /web/47472.ead193e1e4096120377c.css 200": 1,
+      "GET /web/55802.b00020c60314d5693fef.chunk.js 200": 1,
+      "GET /web/57949.890260722af4eefd0e71.chunk.js 200": 1,
+      "GET /web/59258.69a271cacc58351d3b48.chunk.js 200": 1,
+      "GET /web/66884.1cd569ac04ac2a6cd721.css 200": 1,
+      "GET /web/68603.bfde69083a6ae513ba97.css 200": 1,
+      "GET /web/68603.e249557cbab64f0d1456.chunk.js 200": 1,
+      "GET /web/69881.85d5c8ac3936b68e702e.css 200": 1,
+      "GET /web/69881.b4b69df4c7e59204a533.chunk.js 200": 1,
+      "GET /web/70712.9c36c0bc25d212f7dfd1.chunk.js 200": 1,
+      "GET /web/73233.6da0e9ddacc4649fbba6.chunk.js 200": 1,
+      "GET /web/73560.06bbc42902b173550f1b.chunk.js 200": 1,
+      "GET /web/73560.49e7c92878ed0bb4fad6.css 200": 1,
+      "GET /web/76542.033e6959b8ca2bb863d3.css 200": 1,
+      "GET /web/76542.4486f56001630eca65e3.chunk.js 200": 1,
+      "GET /web/78701.1521101b7f45094b7ce3.css 200": 1,
+      "GET /web/78701.bf1261c1d37599e83b09.chunk.js 200": 1,
+      "GET /web/84158.4141819ca8b5f6555c12.chunk.js 200": 1,
+      "GET /web/84158.b965d0fbed7b231d8996.css 200": 1,
+      "GET /web/91737.46d2c499ae1164063e43.css 200": 1,
+      "GET /web/91737.a37aaa8ddbabd2fe49c4.chunk.js 200": 1,
+      "GET /web/MaterialIcons-Regular.2d8017489da689caedc1.woff2 200": 1,
+      "GET /web/backdropScreensaver-plugin.30324a9a65cdda6a4623.chunk.js 200": 1,
+      "GET /web/blurhash.worker.bundle.js 200": 1,
+      "GET /web/bookPlayer-plugin.5bd6d63bbfdacc895e23.css 200": 1,
+      "GET /web/bookPlayer-plugin.c83d5c43401890557a8f.chunk.js 200": 1,
+      "GET /web/chromecastPlayer-plugin.22f3e0fb29fa08af7bd7.chunk.js 200": 1,
+      "GET /web/comicsPlayer-plugin.376225a6806c59455f1c.css 200": 1,
+      "GET /web/comicsPlayer-plugin.c358c35860fc41e92b05.chunk.js 200": 1,
+      "GET /web/config.json 200": 1,
+      "GET /web/en-us-json.45f09214281c189457b1.chunk.js 200": 1,
+      "GET /web/experimentalWarnings-plugin.6570756915b50aa277bc.chunk.js 200": 1,
+      "GET /web/favicon.bc8d51405ec040305a87.ico 200": 1,
+      "GET /web/home.193c6fa7a64e52078d35.css 200": 1,
+      "GET /web/home.6f5c86d430f38b204798.chunk.js 200": 1,
+      "GET /web/hometab.ac4b35033c3d056870e5.css 200": 1,
+      "GET /web/hometab.dd9840da800a773a086b.chunk.js 200": 1,
+      "GET /web/htmlAudioPlayer-plugin.561e4ddec4927f9c3017.chunk.js 200": 1,
+      "GET /web/htmlVideoPlayer-plugin.02b37b7cfd0e06696bd1.chunk.js 200": 1,
+      "GET /web/icon-transparent.baba78f2a106d9baee83.png 200": 1,
+      "GET /web/jellyLeon-watchTogether-menu.85df1400f4a9bb5bdb54.chunk.js 200": 1,
+      "GET /web/logoScreensaver-plugin.897823f6a7747f6cf262.chunk.js 200": 1,
+      "GET /web/main.jellyfin.bundle.js 200": 4,
+      "GET /web/main.jellyfin.d0fe7ebed50c35511f89.css 200": 1,
+      "GET /web/node_modules.%40jellyfin.sdk.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.icons-material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.material.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.system.bundle.js 200": 1,
+      "GET /web/node_modules.%40mui.utils.bundle.js 200": 1,
+      "GET /web/node_modules.%40popperjs.core.bundle.js 200": 1,
+      "GET /web/node_modules.%40remix-run.router.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.query-core.bundle.js 200": 1,
+      "GET /web/node_modules.%40tanstack.react-query.bundle.js 200": 1,
+      "GET /web/node_modules.abortcontroller-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.axios.bundle.js 200": 1,
+      "GET /web/node_modules.core-js.bundle.js 200": 1,
+      "GET /web/node_modules.date-fns.esm.bundle.js 200": 1,
+      "GET /web/node_modules.dompurify.bundle.js 200": 1,
+      "GET /web/node_modules.entities.de723355ea92068aa757.chunk.js 200": 1,
+      "GET /web/node_modules.history.bundle.js 200": 1,
+      "GET /web/node_modules.intersection-observer.bundle.js 200": 1,
+      "GET /web/node_modules.jellyfin-apiclient.bundle.js 200": 1,
+      "GET /web/node_modules.jquery.bundle.js 200": 1,
+      "GET /web/node_modules.linkify-it.266387235d0d805c1962.chunk.js 200": 1,
+      "GET /web/node_modules.lodash-es.bundle.js 200": 1,
+      "GET /web/node_modules.markdown-it.577ee674061f4f85a169.chunk.js 200": 1,
+      "GET /web/node_modules.react-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router-dom.bundle.js 200": 1,
+      "GET /web/node_modules.react-router.bundle.js 200": 1,
+      "GET /web/node_modules.react-transition-group.bundle.js 200": 1,
+      "GET /web/node_modules.regenerator-runtime.bundle.js 200": 1,
+      "GET /web/node_modules.resize-observer-polyfill.bundle.js 200": 1,
+      "GET /web/node_modules.sortablejs.da8670ce4017345f437e.chunk.js 200": 1,
+      "GET /web/node_modules.usehooks-ts.23c13898b44dada8d387.chunk.js 200": 1,
+      "GET /web/node_modules.webcomponents.js.bundle.js 200": 1,
+      "GET /web/noto-sans-latin-400-normal.a368ce60930bda733d39.woff2 200": 1,
+      "GET /web/noto-sans-latin-700-normal.0ff35ccfee89234e6883.woff2 200": 1,
+      "GET /web/pdfPlayer-plugin.0e5794750bc919e9fcd7.chunk.js 200": 1,
+      "GET /web/pdfPlayer-plugin.812f879bb0acfa8ae50f.css 200": 1,
+      "GET /web/photoPlayer-plugin.37a4fa4172674b436174.chunk.js 200": 1,
+      "GET /web/playAccessValidation-plugin.4bb58f8d0bccba4cc775.chunk.js 200": 1,
+      "GET /web/runtime.bundle.js 200": 1,
+      "GET /web/serviceworker.js 200": 1,
+      "GET /web/session-login-index-html.748f2ea433c30fd200a8.chunk.js 200": 1,
+      "GET /web/session-login.6addd55f3321bb7b4f28.chunk.js 200": 1,
+      "GET /web/session-login.872eaba65c6e2216aba6.css 200": 1,
+      "GET /web/sessionPlayer-plugin.785a05db0609955aefb8.chunk.js 200": 1,
+      "GET /web/stillWatching-plugin.460e0919aaaffdf99811.chunk.js 200": 1,
+      "GET /web/syncPlay-core-Manager.b0d0a1522cc038dfa8b2.chunk.js 200": 1,
+      "GET /web/syncPlay-core-PlaybackCore.696ea54abe46142ab186.chunk.js 200": 1,
+      "GET /web/syncPlay-plugin.3080c44da0c3f4cb9f9c.chunk.js 200": 1,
+      "GET /web/syncPlay-ui-players-NoActivePlayer.03a6368ee2ea0e2c68da.chunk.js 200": 1,
+      "GET /web/themes/dark/theme.css 200": 1,
+      "GET /web/youtubePlayer-plugin.fa67b1ec7d5bcf80338c.chunk.js 200": 1,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /Sessions/Capabilities/Full 204": 4,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 3,
+      "POST /Sessions/Playing/Stopped 204": 1,
+      "POST /Users/authenticatebyname 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 5368709120,
+      "piek_bytes": 5368778752,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 4271226880,
+       "file": 1796841472,
+       "kernel": 44138496,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2531956,
+       "MemAvailable": 1224892,
+       "SwapTotal": 1898960,
+       "SwapFree": 1421008
+      },
+      "logcat": [
+       "12-07 11:51:39.248   180   180 I lowmemorykiller: lmkd data connection established",
+       "12-07 11:51:44.046   180   180 I lowmemorykiller: lmkd data connection established",
+       "12-07 11:51:44.048   180   180 I lowmemorykiller: Using memevents for direct reclaim and kswapd detection",
+       "12-07 11:51:44.048   180   180 I lowmemorykiller: lmkd data connection dropped",
+       "12-07 11:51:44.048   180   180 I lowmemorykiller: closing lmkd data connection",
+       "12-07 11:51:49.428   180   180 I lowmemorykiller: Kill 'com.android.cellbroadcastreceiver' (1648), uid 10108, oom_score_adj 945 to free 99408kB rss, 4480kB swap; reason: low watermark is breached",
+       "12-07 11:51:49.485   180   180 I lowmemorykiller: Kill 'com.google.android.cellbroadcastreceiver' (1508), uid 10198, oom_score_adj 945 to free 109032kB rss, 4608kB swap; reason: low watermark is breached",
+       "12-07 11:51:49.489   180   188 E lowmemorykiller: process_mrelease 1508 failed: No such process",
+       "12-07 11:51:49.493   180   180 I lowmemorykiller: Kill 'com.android.printspooler' (1664), uid 10127, oom_score_adj 935 to free 101352kB rss, 4352kB swap; reason: low watermark is breached",
+       "12-07 11:51:49.494   180   189 E lowmemorykiller: process_mrelease 1664 failed: No such process",
+       "12-07 11:51:49.604   180   180 I lowmemorykiller: Kill 'com.android.managedprovisioning' (1685), uid 10102, oom_score_adj 955 to free 94952kB rss, 13916kB swap; reason: low watermark is breached",
+       "12-07 11:51:49.702   180   180 I lowmemorykiller: Kill 'com.google.android.googlesdksetup' (1705), uid 10170, oom_score_adj 945 to free 94800kB rss, 24448kB swap; reason: low watermark is breached",
+       "12-07 11:51:49.706   180   180 I lowmemorykiller: Kill 'com.android.keychain' (1824), uid 1000, oom_score_adj 945 to free 79208kB rss, 24192kB swap; reason: low watermark is breached",
+       "12-07 11:51:49.716   180   189 E lowmemorykiller: process_mrelease 1705 failed: No such process",
+       "12-07 11:51:50.680   598   656 I ActivityManager: Killing 2776:com.google.android.settings.intelligence/u0a140 (adj 0): change com.google.android.settings.intelligence",
+       "12-07 11:51:50.681   598   656 I am_kill : [0,2776,com.google.android.settings.intelligence,0,change com.google.android.settings.intelligence,99300]",
+       "12-07 11:51:51.547   598   656 I ActivityManager: Killing 1468:com.google.android.ext.services/u0a207 (adj 0): change com.google.android.ext.services",
+       "12-07 11:51:51.547   598   656 I am_kill : [0,1468,com.google.android.ext.services,0,change com.google.android.ext.services,83944]",
+       "12-07 11:51:52.265   598   656 I ActivityManager: Killing 3100:com.android.nfc/1027 (adj 905): change com.android.nfc",
+       "12-07 11:51:52.265   598   656 I am_kill : [0,3100,com.android.nfc,905,change com.android.nfc,79132]",
+       "12-07 11:51:52.529   598   656 I ActivityManager: Killing 2157:com.google.android.devicelockcontroller/u0a201 (adj 100): change com.google.android.devicelockcontroller",
+       "12-07 11:51:52.530   598   656 I am_kill : [0,2157,com.google.android.devicelockcontroller,100,change com.google.android.devicelockcontroller,101204]",
+       "12-07 11:51:52.811   598   656 I ActivityManager: Killing 3240:com.google.android.healthconnect.controller/u0a184 (adj 0): change com.google.android.healthconnect.controller",
+       "12-07 11:51:52.811   598   656 I am_kill : [0,3240,com.google.android.healthconnect.controller,0,change com.google.android.healthconnect.controller,82888]",
+       "12-07 11:52:22.308   598  2019 I ActivityManager: Killing 2723:org.jellyfin.mobile/u0a209 (adj 0): stop org.jellyfin.mobile due to from pid 3981",
+       "12-07 11:52:22.308   598  2019 I am_kill : [0,2723,org.jellyfin.mobile,0,stop org.jellyfin.mobile due to from pid 3981,226032]",
+       "12-07 11:52:22.309   598  2019 I ActivityManager: Killing 3753:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i1 (adj 0): isolated not needed",
+       "12-07 11:52:22.309   598  2019 I am_kill : [0,3753,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,224924]",
+       "12-07 11:53:12.404   598   630 I ActivityManager: Killing 1187:com.android.settings/1000 (adj 905): Sync transaction while frozen",
+       "12-07 11:53:12.404   598   630 I am_kill : [0,1187,com.android.settings,905,Sync transaction while frozen,123916]",
+       "12-07 11:53:58.477   598   696 I ActivityManager: Killing 3999:org.jellyfin.mobile/u0a209 (adj 0): stop org.jellyfin.mobile due to from pid 4742",
+       "12-07 11:53:58.477   598   696 I am_kill : [0,3999,org.jellyfin.mobile,0,stop org.jellyfin.mobile due to from pid 4742,214532]",
+       "12-07 11:53:58.478   598   696 I ActivityManager: Killing 4066:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i2 (adj 0): isolated not needed",
+       "12-07 11:53:58.478   598   696 I am_kill : [0,4066,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,189444]",
+       "12-07 11:54:09.856   598  1143 I ActivityManager: Killing 4768:org.jellyfin.mobile/u0a209 (adj 0): stop org.jellyfin.mobile due to from pid 4954",
+       "12-07 11:54:09.857   598  1143 I am_kill : [0,4768,org.jellyfin.mobile,0,stop org.jellyfin.mobile due to from pid 4954,218984]",
+       "12-07 11:54:09.859   598  1143 I ActivityManager: Killing 4828:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a209i3 (adj 0): isolated not needed",
+       "12-07 11:54:09.859   598  1143 I am_kill : [0,4828,com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0,0,isolated not needed,217192]"
+      ],
+      "hw_ramsize_mib": "2560"
+     },
+     "oordeel": {
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+       "aan_zonder_volgorde",
+       "aan_met_volgorde"
+      ],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     },
+     "geheugen_afwijking": "binnen 4 GiB een OOM-kill; herhaald met 5 GiB (beide in het bewijs)",
+     "eerdere_poging_4gib": {
+      "oordeel": {
+       "validatie": "Sim-mislukt",
+       "mislukte_stappen": [
+        "aan_zonder_volgorde",
+        "aan_met_volgorde"
+       ],
+       "niet_aanwezig": []
+      },
+      "geheugen": {
+       "limiet_bytes": 4294967296,
+       "piek_bytes": 4295127040,
+       "oom": 1,
+       "oom_kill": 1,
+       "stat_max_bytes": {
+        "anon": 4255272960,
+        "file": 1108590592,
+        "kernel": 42414080,
+        "shmem": 4096
+       }
+      },
+      "fout": null
+     }
+    }
+   },
+   "tv": {
+    "fork": {
+     "client": "androidtv 0.19.10-jl.1 (fork, org.jellyfin.androidtv.jellyleon)",
+     "bediend": "fork",
+     "emulator": "tv",
+     "systeemimage": "system-images;android-34;android-tv;x86",
+     "rol": "stock-client (Jelly Leon-build, native)",
+     "pakket": {
+      "pakket": "org.jellyfin.androidtv.jellyleon",
+      "versionName": "0.19.10-jl.1",
+      "sha256": "1e803ee5b2a82045b89ed53f1b257e72125e593cfbac3e5b3663144387ef2926"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld",
+        "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+       ]
+      },
+      "aan_zonder_volgorde": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "aan_zonder_volgorde"
+      },
+      "aan_met_volgorde": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "titels_in_ui": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "meer_zoals_dit_zichtbaar": true,
+       "stand": "aan_met_volgorde"
+      },
+      "uit": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "uit"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.05,
+       "posities_s": [
+        0.0,
+        1.0,
+        2.0,
+        3.05,
+        4.05,
+        5.05
+       ],
+       "transcode": null,
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10-jl.1"
+      }
+     },
+     "boot_s": 24.2,
+     "proxy": {
+      "GET /Branding/Configuration 200": 1,
+      "GET /DisplayPreferences/livetv 200": 4,
+      "GET /DisplayPreferences/usersettings 200": 4,
+      "GET /Items/Latest 200": 20,
+      "GET /Items/{id} 200": 6,
+      "GET /Items/{id}/Intros 200": 1,
+      "GET /Items/{id}/Similar 200": 4,
+      "GET /LiveTv/Programs/Recommended 200": 4,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /QuickConnect/Connect 200": 3,
+      "GET /Shows/NextUp 200": 8,
+      "GET /System/Info/Public 200": 1,
+      "GET /UserItems/Resume 200": 12,
+      "GET /UserViews 200": 12,
+      "GET /Users/Me 200": 4,
+      "GET /Users/Public 200": 2,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /socket 101": 4,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /QuickConnect/Initiate 200": 1,
+      "POST /Sessions/Capabilities 204": 4,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 2,
+      "POST /Sessions/Playing/Stopped 204": 1,
+      "POST /Users/AuthenticateByName 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 4294967296,
+      "piek_bytes": 4294967296,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 3378655232,
+       "file": 1218441216,
+       "kernel": 34226176,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2021092,
+       "MemAvailable": 1034428,
+       "SwapTotal": 1515812,
+       "SwapFree": 1348644
+      },
+      "logcat": [
+       "12-07 12:18:44.275   160   160 I lowmemorykiller: lmkd data connection established",
+       "12-07 12:18:44.276   519   589 I ActivityManager: Connection with lmkd established",
+       "12-07 12:18:48.724   519   999 I am_low_memory: 4",
+       "12-07 12:18:51.680   519   610 I ActivityManager: Killing 2283:com.android.intentresolver/u0a63 (adj 0): change com.android.intentresolver",
+       "12-07 12:18:51.680   519   610 I am_kill : [0,2283,com.android.intentresolver,0,change com.android.intentresolver]",
+       "12-07 12:19:27.409   519   880 I ActivityManager: Killing 3314:org.jellyfin.androidtv.jellyleon/u0a123 (adj 0): stop org.jellyfin.androidtv.jellyleon due to from pid 3991",
+       "12-07 12:19:27.410   519   880 I am_kill : [0,3314,org.jellyfin.androidtv.jellyleon,0,stop org.jellyfin.androidtv.jellyleon due to from pid 3991]",
+       "12-07 12:20:04.265   519   998 I ActivityManager: Killing 4017:org.jellyfin.androidtv.jellyleon/u0a123 (adj 0): stop org.jellyfin.androidtv.jellyleon due to from pid 4493",
+       "12-07 12:20:04.266   519   998 I am_kill : [0,4017,org.jellyfin.androidtv.jellyleon,0,stop org.jellyfin.androidtv.jellyleon due to from pid 4493]",
+       "12-07 12:20:20.073   519  2417 I ActivityManager: Killing 4531:org.jellyfin.androidtv.jellyleon/u0a123 (adj 0): stop org.jellyfin.androidtv.jellyleon due to from pid 4756",
+       "12-07 12:20:20.073   519  2417 I am_kill : [0,4531,org.jellyfin.androidtv.jellyleon,0,stop org.jellyfin.androidtv.jellyleon due to from pid 4756]"
+      ],
+      "hw_ramsize_mib": "2048"
+     },
+     "oordeel": {
+      "validatie": "Sim-geslaagd",
+      "mislukte_stappen": [],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     }
+    },
+    "officieel": {
+     "client": "androidtv 0.19.10 (officieel, org.jellyfin.androidtv)",
+     "bediend": "officieel",
+     "emulator": "tv",
+     "systeemimage": "system-images;android-34;android-tv;x86",
+     "rol": "stock-client",
+     "pakket": {
+      "pakket": "org.jellyfin.androidtv",
+      "versionName": "0.19.10",
+      "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld",
+        "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+       ]
+      },
+      "aan_zonder_volgorde": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "aan_zonder_volgorde"
+      },
+      "aan_met_volgorde": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "titels_in_ui": [
+        "sintel-30s-mpeg2-ac3",
+        "sintel-30s-mpeg4-mp3",
+        "sintel-60s-referentie",
+        "tears_of_steel"
+       ],
+       "meer_zoals_dit_zichtbaar": true,
+       "stand": "aan_met_volgorde"
+      },
+      "uit": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "uit"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.99,
+       "posities_s": [
+        0.0,
+        1.0,
+        2.0,
+        2.99,
+        3.99,
+        4.99,
+        5.99
+       ],
+       "transcode": null,
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10"
+      }
+     },
+     "boot_s": 22.1,
+     "proxy": {
+      "GET /Branding/Configuration 200": 1,
+      "GET /DisplayPreferences/livetv 200": 4,
+      "GET /DisplayPreferences/usersettings 200": 4,
+      "GET /Items/Latest 200": 20,
+      "GET /Items/{id} 200": 6,
+      "GET /Items/{id}/Intros 200": 1,
+      "GET /Items/{id}/Similar 200": 4,
+      "GET /LiveTv/Programs/Recommended 200": 4,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /QuickConnect/Connect 200": 2,
+      "GET /Shows/NextUp 200": 8,
+      "GET /System/Info/Public 200": 1,
+      "GET /UserItems/Resume 200": 12,
+      "GET /UserViews 200": 12,
+      "GET /Users/Me 200": 4,
+      "GET /Users/Public 200": 2,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /socket 101": 4,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /QuickConnect/Initiate 200": 1,
+      "POST /Sessions/Capabilities 204": 4,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 3,
+      "POST /Sessions/Playing/Stopped 204": 1,
+      "POST /Users/AuthenticateByName 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 4294967296,
+      "piek_bytes": 4263444480,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 3382550528,
+       "file": 1211432960,
+       "kernel": 36360192,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2021092,
+       "MemAvailable": 1024388,
+       "SwapTotal": 1515812,
+       "SwapFree": 1347108
+      },
+      "logcat": [
+       "12-07 12:02:43.232   511   542 I ActivityManager: Connection with lmkd established",
+       "12-07 12:02:47.421   511   984 I am_low_memory: 4",
+       "12-07 12:02:49.302   511   563 I ActivityManager: Killing 2107:com.android.intentresolver/u0a64 (adj 905): change com.android.intentresolver",
+       "12-07 12:02:49.302   511   563 I am_kill : [0,2107,com.android.intentresolver,905,change com.android.intentresolver]",
+       "12-07 12:03:24.555   511   922 I ActivityManager: Killing 3222:org.jellyfin.androidtv/u0a122 (adj 0): stop org.jellyfin.androidtv due to from pid 3927",
+       "12-07 12:03:24.555   511   922 I am_kill : [0,3222,org.jellyfin.androidtv,0,stop org.jellyfin.androidtv due to from pid 3927]",
+       "12-07 12:04:00.835   511  3389 I ActivityManager: Killing 3956:org.jellyfin.androidtv/u0a122 (adj 0): stop org.jellyfin.androidtv due to from pid 4440",
+       "12-07 12:04:00.836   511  3389 I am_kill : [0,3956,org.jellyfin.androidtv,0,stop org.jellyfin.androidtv due to from pid 4440]",
+       "12-07 12:04:16.396   511  1335 I ActivityManager: Killing 4484:org.jellyfin.androidtv/u0a122 (adj 0): stop org.jellyfin.androidtv due to from pid 4707",
+       "12-07 12:04:16.396   511  1335 I am_kill : [0,4484,org.jellyfin.androidtv,0,stop org.jellyfin.androidtv due to from pid 4707]"
+      ],
+      "hw_ramsize_mib": "2048"
+     },
+     "oordeel": {
+      "validatie": "Sim-geslaagd",
+      "mislukte_stappen": [],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "stock": {
+   "tv": {
+    "fork": {
+     "client": "androidtv 0.19.10-jl.1 (fork, org.jellyfin.androidtv.jellyleon)",
+     "bediend": "fork",
+     "emulator": "tv",
+     "systeemimage": "system-images;android-34;android-tv;x86",
+     "rol": "stock-client (Jelly Leon-build, native)",
+     "pakket": {
+      "pakket": "org.jellyfin.androidtv.jellyleon",
+      "versionName": "0.19.10-jl.1",
+      "sha256": "1e803ee5b2a82045b89ed53f1b257e72125e593cfbac3e5b3663144387ef2926"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld",
+        "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+       ]
+      },
+      "stock_1": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "stock_1"
+      },
+      "stock_2": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "stock_2"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.87,
+       "posities_s": [
+        0.0,
+        1.0,
+        2.0,
+        2.87,
+        3.87,
+        4.87,
+        5.87
+       ],
+       "transcode": null,
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10-jl.1"
+      }
+     },
+     "boot_s": 23.1,
+     "proxy": {
+      "GET /Branding/Configuration 200": 1,
+      "GET /DisplayPreferences/livetv 200": 3,
+      "GET /DisplayPreferences/usersettings 200": 3,
+      "GET /Items/Latest 200": 15,
+      "GET /Items/{id} 200": 5,
+      "GET /Items/{id}/Intros 200": 1,
+      "GET /Items/{id}/Similar 200": 3,
+      "GET /LiveTv/Programs/Recommended 200": 3,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /QuickConnect/Connect 200": 3,
+      "GET /Shows/NextUp 200": 6,
+      "GET /System/Info/Public 200": 1,
+      "GET /UserItems/Resume 200": 9,
+      "GET /UserViews 200": 9,
+      "GET /Users/Me 200": 3,
+      "GET /Users/Public 200": 2,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /socket 101": 3,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /QuickConnect/Initiate 200": 1,
+      "POST /Sessions/Capabilities 204": 3,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 3,
+      "POST /Sessions/Playing/Stopped 204": 1,
+      "POST /Users/AuthenticateByName 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 4294967296,
+      "piek_bytes": 4295086080,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 3364392960,
+       "file": 1442119680,
+       "kernel": 38334464,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2021092,
+       "MemAvailable": 1028788,
+       "SwapTotal": 1515812,
+       "SwapFree": 1351204
+      },
+      "logcat": [
+       "12-07 12:21:48.451   513   545 I ActivityManager: Connection with lmkd established",
+       "12-07 12:21:52.740   513   967 I am_low_memory: 4",
+       "12-07 12:21:54.717   513   568 I ActivityManager: Killing 2233:com.android.intentresolver/u0a64 (adj 0): change com.android.intentresolver",
+       "12-07 12:21:54.717   513   568 I am_kill : [0,2233,com.android.intentresolver,0,change com.android.intentresolver]",
+       "12-07 12:22:29.649   513  3507 I ActivityManager: Killing 3224:org.jellyfin.androidtv.jellyleon/u0a123 (adj 0): stop org.jellyfin.androidtv.jellyleon due to from pid 3943",
+       "12-07 12:22:29.649   513  3507 I am_kill : [0,3224,org.jellyfin.androidtv.jellyleon,0,stop org.jellyfin.androidtv.jellyleon due to from pid 3943]",
+       "12-07 12:23:05.941   513  1308 I ActivityManager: Killing 3974:org.jellyfin.androidtv.jellyleon/u0a123 (adj 0): stop org.jellyfin.androidtv.jellyleon due to from pid 4462",
+       "12-07 12:23:05.941   513  1308 I am_kill : [0,3974,org.jellyfin.androidtv.jellyleon,0,stop org.jellyfin.androidtv.jellyleon due to from pid 4462]"
+      ],
+      "hw_ramsize_mib": "2048"
+     },
+     "oordeel": {
+      "validatie": "Sim-geslaagd",
+      "mislukte_stappen": [],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     }
+    },
+    "officieel": {
+     "client": "androidtv 0.19.10 (officieel, org.jellyfin.androidtv)",
+     "bediend": "officieel",
+     "emulator": "tv",
+     "systeemimage": "system-images;android-34;android-tv;x86",
+     "rol": "stock-client",
+     "pakket": {
+      "pakket": "org.jellyfin.androidtv",
+      "versionName": "0.19.10",
+      "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628"
+     },
+     "stappen": {
+      "inloggen": {
+       "uitkomst": "geslaagd",
+       "stappen": [
+        "serveradres ingevuld",
+        "ingelogd met gebruikersnaam en wachtwoord (native tv-app)"
+       ]
+      },
+      "stock_1": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "stock_1"
+      },
+      "stock_2": {
+       "uitkomst": "geslaagd",
+       "similar_statussen": [
+        200
+       ],
+       "server_titels": [],
+       "titels_in_ui": [],
+       "meer_zoals_dit_zichtbaar": false,
+       "stand": "stock_2"
+      },
+      "afspelen": {
+       "uitkomst": "geslaagd",
+       "methode": "DirectPlay",
+       "opgelopen_s": 5.09,
+       "posities_s": [
+        0.0,
+        1.0,
+        2.0,
+        3.09,
+        4.09,
+        5.09
+       ],
+       "transcode": null,
+       "client": "Jellyfin Android TV",
+       "versie": "0.19.10"
+      }
+     },
+     "boot_s": 23.2,
+     "proxy": {
+      "GET /Branding/Configuration 200": 1,
+      "GET /DisplayPreferences/livetv 200": 3,
+      "GET /DisplayPreferences/usersettings 200": 3,
+      "GET /Items/Latest 200": 15,
+      "GET /Items/{id} 200": 5,
+      "GET /Items/{id}/Intros 200": 1,
+      "GET /Items/{id}/Similar 200": 3,
+      "GET /LiveTv/Programs/Recommended 200": 3,
+      "GET /MediaSegments/{id} 200": 1,
+      "GET /QuickConnect/Connect 200": 2,
+      "GET /Shows/NextUp 200": 6,
+      "GET /System/Info/Public 200": 1,
+      "GET /UserItems/Resume 200": 9,
+      "GET /UserViews 200": 9,
+      "GET /Users/Me 200": 3,
+      "GET /Users/Public 200": 2,
+      "GET /Videos/{id}/stream 200": 1,
+      "GET /Videos/{id}/stream 206": 2,
+      "GET /socket 101": 3,
+      "POST /Items/{id}/PlaybackInfo 200": 1,
+      "POST /QuickConnect/Initiate 200": 1,
+      "POST /Sessions/Capabilities 204": 3,
+      "POST /Sessions/Playing 204": 1,
+      "POST /Sessions/Playing/Progress 204": 2,
+      "POST /Sessions/Playing/Stopped 204": 1,
+      "POST /Users/AuthenticateByName 200": 1
+     },
+     "geheugen": {
+      "limiet_bytes": 4294967296,
+      "piek_bytes": 4294967296,
+      "oom": 0,
+      "oom_kill": 0,
+      "stat_max_bytes": {
+       "anon": 3416354816,
+       "file": 1035169792,
+       "kernel": 33640448,
+       "shmem": 4096
+      }
+     },
+     "gast": {
+      "meminfo_kib": {
+       "MemTotal": 2021092,
+       "MemAvailable": 1007780,
+       "SwapTotal": 1515812,
+       "SwapFree": 1374500
+      },
+      "logcat": [
+       "12-07 12:05:45.553   511   541 I ActivityManager: Connection with lmkd established",
+       "12-07 12:05:49.804   511   950 I am_low_memory: 4",
+       "12-07 12:05:51.461   511   563 I ActivityManager: Killing 2047:com.android.intentresolver/u0a63 (adj 0): change com.android.intentresolver",
+       "12-07 12:05:51.461   511   563 I am_kill : [0,2047,com.android.intentresolver,0,change com.android.intentresolver]",
+       "12-07 12:06:26.837   511  1978 I ActivityManager: Killing 3175:org.jellyfin.androidtv/u0a122 (adj 0): stop org.jellyfin.androidtv due to from pid 3899",
+       "12-07 12:06:26.837   511  1978 I am_kill : [0,3175,org.jellyfin.androidtv,0,stop org.jellyfin.androidtv due to from pid 3899]",
+       "12-07 12:07:02.894   511   923 I ActivityManager: Killing 3925:org.jellyfin.androidtv/u0a122 (adj 0): stop org.jellyfin.androidtv due to from pid 4408",
+       "12-07 12:07:02.894   511   923 I am_kill : [0,3925,org.jellyfin.androidtv,0,stop org.jellyfin.androidtv due to from pid 4408]"
+      ],
+      "hw_ramsize_mib": "2048"
+     },
+     "oordeel": {
+      "validatie": "Sim-geslaagd",
+      "mislukte_stappen": [],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "apks": {
+  "android": {
+   "fork": {
+    "bestand": "jellyfin-android-v2.7.3-jl.1-libre-release-testsleutel.apk",
+    "sha256": "c0c5b32291829b8cf44a19f68c59ee46c9f1658bd70b4e0bd5db622161bb43a8",
+    "pakket": "org.jellyfin.mobile.jellyleon",
+    "versionName": "2.7.3-jl.1"
+   },
+   "officieel": {
+    "bestand": "jellyfin-android-v2.7.3-libre-release.apk",
+    "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f",
+    "pakket": "org.jellyfin.mobile",
+    "versionName": "2.7.3"
+   }
+  },
+  "androidtv": {
+   "fork": {
+    "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+    "sha256": "eaa4a288c57039e5021aa3492c91030a5ccef633967ccc6f05a1f5bc7de1666a",
+    "pakket": "org.jellyfin.androidtv.jellyleon",
+    "versionName": "0.19.10-jl.1"
+   },
+   "officieel": {
+    "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+    "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+    "pakket": "org.jellyfin.androidtv",
+    "versionName": "0.19.10"
+   }
+  }
+ },
+ "niet_hier": [
+  {
+   "client": "Swiftfin 1.6.1 (iOS/tvOS), Safari, Apple TV",
+   "rol": "stock-native / fork-app",
+   "status": "NIET GEVALIDEERD (Mac/Xcode)",
+   "reden": "geen Mac/Xcode; statische herbeoordeling in ADR-0009"
+  },
+  {
+   "client": "echte telefoons, tablets, tv's, Chromecast, DLNA",
+   "rol": "alle",
+   "status": "NIET GEVALIDEERD (hardware)",
+   "reden": "geen echte apparaten; D15 onbekend (JLT-69)"
+  }
+ ],
+ "vergelijking_met_stock": {
+  "tv/fork": {
+   "stock_spreiding/tv": {
+    "uitkomst": "geslaagd",
+    "metingen": 2,
+    "titelverzamelingen": [
+     [],
+     []
+    ]
+   },
+   "gelijk_aan_stock/tv/aan_zonder_volgorde": {
+    "uitkomst": "geslaagd",
+    "titels": [],
+    "stock": [
+     [],
+     []
+    ]
+   },
+   "gelijk_aan_stock/tv/uit": {
+    "uitkomst": "geslaagd",
+    "titels": [],
+    "stock": [
+     [],
+     []
+    ]
+   }
+  },
+  "tv/officieel": {
+   "stock_spreiding/tv": {
+    "uitkomst": "geslaagd",
+    "metingen": 2,
+    "titelverzamelingen": [
+     [],
+     []
+    ]
+   },
+   "gelijk_aan_stock/tv/aan_zonder_volgorde": {
+    "uitkomst": "geslaagd",
+    "titels": [],
+    "stock": [
+     [],
+     []
+    ]
+   },
+   "gelijk_aan_stock/tv/uit": {
+    "uitkomst": "geslaagd",
+    "titels": [],
+    "stock": [
+     [],
+     []
+    ]
+   }
+  }
+ },
+ "validatie": "Sim-mislukt",
+ "eind": "2026-12-07T12:30:49Z",
+ "schermafdrukken": [
+  "jelly-leon-tablet-fork-aan_met_volgorde-rij.jpg",
+  "jelly-leon-tablet-fork-aan_zonder_volgorde-rij.jpg",
+  "jelly-leon-tablet-fork-afspelen.jpg",
+  "jelly-leon-tablet-fork-uit-geen-rij.jpg"
+ ]
+}

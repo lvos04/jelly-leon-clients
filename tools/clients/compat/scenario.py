@@ -293,6 +293,150 @@ def spoor_index(media_streams: list[dict[str, Any]], talen: set[str], soort: str
     return None
 
 
+# --- aanbevelingen (S-G4-29, B03-037 / JLT-14) ---------------------------------------------------------------------
+
+RIJ_TITEL = "Aanbevolen voor jou"
+AANPASSEN = "Aanbevelingen aanpassen"
+# Teksten die alleen in de geopende instellingendialoog staan (strings.ts van jelly-leon-web), niet in de rij zelf.
+DIALOOG_TEKENS = ("Plaats van de rij", "Verrassingsniveau", "Geschiedenis pauzeren", "Redenen tonen")
+THUISRIJ_PAD = "/media/v1/recommendations/home"
+SIMILAR_PAD = r"/(?:Items|Movies|Shows)/[0-9a-fA-F-]{32,36}/Similar"
+STANDEN = ("aan_zonder_volgorde", "aan_met_volgorde", "uit")
+
+
+def _gezien(teksten: list[str], tekst: str) -> bool:
+    return any(t.strip() == tekst for t in teksten)
+
+
+def rij_gebied(knopen: list[Any]) -> list[str]:
+    """De teksten tussen de rijkop en de volgende startschermrij (op hoogte): alleen wat de rij zelf toont, niet de
+    kaarten van "Recently Added" daaronder (die kunnen dezelfde titels hebben)."""
+    kop = next((k for k in knopen if k.label.strip() == RIJ_TITEL), None)
+    if kop is None:
+        return []
+    volgende = [k.bounds[1] for k in knopen if k.bounds[1] > kop.bounds[3]
+                and re.match(r"(?i)^(recently added|continue watching|next up|my media|latest)", k.label.strip())]
+    grens = min(volgende, default=10**9)
+    return [k.label for k in knopen if k.label and kop.bounds[1] <= k.bounds[1] < grens]
+
+
+def beoordeel_rij(
+    teksten: list[str], log: list[tuple[str, str, int]], verwacht_rij: bool, verwachte_titels: list[str],
+    rij_teksten: list[str] | None = None,
+) -> dict[str, Any]:
+    """Webclient (telefoon/tablet): de rij staat er precies als verwacht, de kaarten tonen de titels van de server en
+    de proxy zag de thuisroute. Verwacht ``verwacht_rij`` onwaar (plugin uit, stock): geen rij en geen aanroep met
+    status 200 van de thuisroute."""
+    rij = _gezien(teksten, RIJ_TITEL)
+    knop = _gezien(teksten, AANPASSEN)
+    thuis = [s for m, p, s in log if m == "GET" and p == THUISRIJ_PAD]
+    rij_teksten = teksten if rij_teksten is None else rij_teksten
+    titels = sorted({t for t in verwachte_titels if _gezien(rij_teksten, t)})
+    redenen = []
+    if verwacht_rij:
+        if not rij:
+            redenen.append(f"de rij '{RIJ_TITEL}' is niet zichtbaar")
+        if not knop:
+            redenen.append(f"'{AANPASSEN}' is niet zichtbaar")
+        if 200 not in thuis:
+            redenen.append(f"de proxy zag {THUISRIJ_PAD} niet met status 200 (gezien: {thuis})")
+        if verwachte_titels and not titels:
+            redenen.append("geen enkele titel van de thuisroute staat in de rij zelf (UI-dump)")
+    else:
+        if rij:
+            redenen.append(f"de rij '{RIJ_TITEL}' is zichtbaar terwijl die er niet hoort te zijn")
+        if 200 in thuis:
+            redenen.append(f"{THUISRIJ_PAD} gaf 200 terwijl dat niet hoort")
+    return {
+        "uitkomst": MISLUKT if redenen else GESLAAGD,
+        "verwacht_rij": verwacht_rij,
+        "rij_zichtbaar": rij,
+        "aanpassen_zichtbaar": knop,
+        "thuisroute_statussen": thuis,
+        "titels_in_ui": titels,
+        "verwachte_titels": sorted(verwachte_titels),
+        "melding_in_rij": [t for t in rij_teksten if t.strip() and t.strip() != RIJ_TITEL][:6],
+        **({"reden": "; ".join(redenen)} if redenen else {}),
+    }
+
+
+def beoordeel_aanpassen(teksten_na_tik: list[str]) -> dict[str, Any]:
+    """"Aanbevelingen aanpassen" is bruikbaar: na de tik staat de instellingendialoog er (eigen instellingsteksten)."""
+    tekens = [x for x in DIALOOG_TEKENS if _gezien(teksten_na_tik, x)]
+    ok = bool(tekens)
+    return {
+        "uitkomst": GESLAAGD if ok else MISLUKT,
+        "dialooggedeelten": tekens,
+        **({} if ok else {"reden": "na de tik verscheen de instellingendialoog niet"}),
+    }
+
+
+def beoordeel_meer_zoals_dit(
+    teksten: list[str], log: list[tuple[str, str, int]], server_titels: list[str], andere_titels: list[str]
+) -> dict[str, Any]:
+    """Android TV (native): de proxy zag ``/Items/{id}/Similar`` met 200 en de UI-dump toont precies de titels die de
+    server als Similar teruggeeft: alle verwachte titels, en bij een lege uitkomst geen enkele andere filmtitel."""
+    statussen = [s for m, p, s in log if m == "GET" and re.fullmatch(SIMILAR_PAD, p)]
+    zichtbaar = sorted({t for t in {*server_titels, *andere_titels} if _gezien(teksten, t)})
+    redenen = []
+    if 200 not in statussen:
+        redenen.append(f"de proxy zag geen /Items/{{id}}/Similar met status 200 (gezien: {statussen})")
+    ontbreekt = sorted(set(server_titels) - set(zichtbaar))
+    teveel = sorted(set(zichtbaar) - set(server_titels))
+    if ontbreekt:
+        redenen.append(f"titels uit de server ontbreken in de UI-dump: {ontbreekt}")
+    if teveel:
+        redenen.append(f"de UI-dump toont titels die de server niet teruggaf: {teveel}")
+    return {
+        "uitkomst": MISLUKT if redenen else GESLAAGD,
+        "similar_statussen": statussen,
+        "server_titels": sorted(server_titels),
+        "titels_in_ui": zichtbaar,
+        "meer_zoals_dit_zichtbaar": _gezien(teksten, "More like this"),
+        **({"reden": "; ".join(redenen)} if redenen else {}),
+    }
+
+
+def gelijk_aan_stock(stand: dict[str, Any], stock: list[dict[str, Any]]) -> dict[str, Any]:
+    """Plugin uit of zonder volgorde: de titelverzameling in de UI is gelijk aan die van stock (alle stockmetingen)."""
+    verzameling = sorted(stand.get("titels_in_ui") or [])
+    stock_sets = [sorted(m.get("titels_in_ui") or []) for m in stock]
+    ok = bool(stock_sets) and all(s == verzameling for s in stock_sets)
+    return {
+        "uitkomst": GESLAAGD if ok else MISLUKT,
+        "titels": verzameling,
+        "stock": stock_sets,
+        **({} if ok else {"reden": "de verzameling wijkt af van stock (of er is geen stockmeting)"}),
+    }
+
+
+def stock_spreiding(metingen: list[dict[str, Any]]) -> dict[str, Any]:
+    """Stock twee keer gemeten: beide metingen geslaagd en als verzameling gelijk (de spreiding is nul)."""
+    sets = [sorted(m.get("titels_in_ui") or []) for m in metingen]
+    ok = len(metingen) >= 2 and all(m.get("uitkomst") == GESLAAGD for m in metingen) and all(s == sets[0] for s in sets)
+    return {
+        "uitkomst": GESLAAGD if ok else MISLUKT,
+        "metingen": len(metingen),
+        "titelverzamelingen": sets,
+        **({} if ok else {"reden": "minder dan twee geslaagde metingen of de verzamelingen verschillen"}),
+    }
+
+
+def matrix_rol(app: str, bediend: str, soort: str) -> str:
+    """Rol per client (BOUWPLAN F2.9.5): telefoon en tablet tonen de web-client van de server; de tv-app is native."""
+    if soort in ("telefoon", "tablet"):
+        return "Jelly Leon-web-client"
+    return "stock-client" if bediend == "officieel" else "stock-client (Jelly Leon-build, native)"
+
+
+def proxy_samenvatting(log: list[tuple[str, str, int]]) -> dict[str, int]:
+    """Het proxylog als tellingen per methode, pad (id's vervangen door {id}) en status; geen ruwe regels."""
+    tellingen = Counter(
+        f"{m} {re.sub(r'[0-9a-fA-F-]{32,36}', '{id}', p)} {s}" for m, p, s in log
+    )
+    return dict(sorted(tellingen.items()))
+
+
 def eindoordeel(stappen: dict[str, dict[str, Any]], vereist: list[str]) -> dict[str, Any]:
     """Sim-geslaagd alleen als elke vereiste stap geslaagd is; een ontbrekende stap telt als mislukt."""
     mislukt = [s for s in vereist if stappen.get(s, {}).get("uitkomst") != GESLAAGD]

@@ -1,0 +1,139 @@
+{
+ "schema": "jelly-leon-clients/s-g4-29-aanbevelingen/1",
+ "begin": "2026-12-07T12:30:52Z",
+ "bediend": "officieel",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:s-g4-29",
+   "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+   "version": "12.4.0-jl.2",
+   "revision": "f4b2699d7f1614024872754efa4255c45a99a4d5",
+   "web_revisie": "b980c7fec13dfc26db44734f48d0c3bf719c096b",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "proxy": "loggende proxy (compat/proxy.py): per verzoek alleen methode, pad zonder query en status",
+ "resultaten": {
+  "jelly-leon": {
+   "tv": {
+    "officieel": {
+     "client": "androidtv 0.19.10 (officieel, org.jellyfin.androidtv)",
+     "bediend": "officieel",
+     "emulator": "tv",
+     "systeemimage": "system-images;android-34;android-tv;x86",
+     "rol": "stock-client",
+     "pakket": {
+      "pakket": "org.jellyfin.androidtv",
+      "versionName": "0.19.10",
+      "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628"
+     },
+     "stappen": {},
+     "fout": "RuntimeError: emulator niet opgestart (negatieve proef d)",
+     "geheugen": {
+      "limiet_bytes": 4294967296,
+      "fout": "[Errno 2] No such file or directory: '/sys/fs/cgroup/system.slice/docker-.scope/memory.peak'"
+     },
+     "gast": {
+      "meminfo_kib": {},
+      "logcat": [],
+      "emu_log": []
+     },
+     "oordeel": {
+      "validatie": "Sim-mislukt",
+      "mislukte_stappen": [
+       "inloggen",
+       "aan_zonder_volgorde",
+       "aan_met_volgorde",
+       "uit",
+       "afspelen"
+      ],
+      "niet_aanwezig": []
+     },
+     "server": {
+      "versie": "12.4.0",
+      "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+      "inrichting": {
+       "scan_s": 7.2,
+       "items": 10,
+       "kijkgeschiedenis": {
+        "hervatpunt": {
+         "item": "tears_of_steel",
+         "positie_s": 300.0
+        },
+        "gezien": {
+         "item": "hero",
+         "aantal": 2
+        },
+        "favoriet": {
+         "item": "sintel-60s-referentie"
+        },
+        "controle_na_zaaien": {
+         "hervatlijst": [
+          "tears_of_steel"
+         ],
+         "hervat_ticks": 3000000000,
+         "gezien_aantal": 2,
+         "favoriet": true
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "stock": {}
+ },
+ "apks": {
+  "android": {
+   "fork": {
+    "bestand": "jellyfin-android-v2.7.3-jl.1-libre-release-testsleutel.apk",
+    "sha256": "34ec29e416c491150adab491ded4d89801e51e7f49af5ceed75d88e19774b196",
+    "pakket": "org.jellyfin.mobile.jellyleon",
+    "versionName": "2.7.3-jl.1"
+   },
+   "officieel": {
+    "bestand": "jellyfin-android-v2.7.3-libre-release.apk",
+    "sha256": "f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f",
+    "pakket": "org.jellyfin.mobile",
+    "versionName": "2.7.3"
+   }
+  },
+  "androidtv": {
+   "fork": {
+    "bestand": "jellyfin-androidtv-v0.19.10-jl.1-release-testsleutel.apk",
+    "sha256": "b7a62b3dac7541564cc3e710d09660425393e1625936b966a9e9df9f540812b4",
+    "pakket": "org.jellyfin.androidtv.jellyleon",
+    "versionName": "0.19.10-jl.1"
+   },
+   "officieel": {
+    "bestand": "jellyfin-androidtv-v0.19.10-release.apk",
+    "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628",
+    "pakket": "org.jellyfin.androidtv",
+    "versionName": "0.19.10"
+   }
+  }
+ },
+ "niet_hier": [
+  {
+   "client": "Swiftfin 1.6.1 (iOS/tvOS), Safari, Apple TV",
+   "rol": "stock-native / fork-app",
+   "status": "NIET GEVALIDEERD (Mac/Xcode)",
+   "reden": "geen Mac/Xcode; statische herbeoordeling in ADR-0009"
+  },
+  {
+   "client": "echte telefoons, tablets, tv's, Chromecast, DLNA",
+   "rol": "alle",
+   "status": "NIET GEVALIDEERD (hardware)",
+   "reden": "geen echte apparaten; D15 onbekend (JLT-69)"
+  }
+ ],
+ "vergelijking_met_stock": {},
+ "validatie": "Sim-mislukt",
+ "eind": "2026-12-07T12:31:15Z",
+ "schermafdrukken": []
+}

@@ -188,5 +188,25 @@
     "opmerking": "Sim-geslaagd geldt alleen voor het deel Android TV (emulator); Unit-getest geldt alleen voor de marker. De rolherkenning door de webclient volgt in S-G4-21 en de clientmatrix in S-G4-30.",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-06"
+  },
+  {
+    "id": "B03-037",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-29-clientmatrix.md, s-g4-29-aanbevelingen.json en s-g4-29-negatief-d.json: loggende proxy (compat/proxy.py, alleen methode, pad zonder query en status), scenario aanbevelingen (compat/aanbevelingen.py, client_compat.py aanbevelingen). Android TV (officieel en Jelly Leon-build): Meer zoals dit toont de provideruitvoer met volgorde gezet, gelijk aan stock zonder volgorde of met plugin uit; stock 2x gemeten. Telefoon en tablet: rij niet aangetoond (de webrij toont geen kaarten, vermoedelijk streepjes in item_id; herstel in jelly-leon-web); desktop Geblokkeerd. Besluit BG-15: Android TV krijgt in de eerste levering geen eigen rij, wel Meer zoals dit.",
+    "blokkade": "Swiftfin NIET GEVALIDEERD (Mac/Xcode); derden-clients en echte tv's, telefoons en tablets NIET GEVALIDEERD (hardware). Desktop: Geblokkeerd (geen aanbevelingenscenario in deze stap). Telefoon en tablet: rij niet aangetoond (webrij toont geen kaarten).",
+    "opmerking": "Sim-getest geldt alleen voor het deel emulators (Android TV geslaagd; telefoon en tablet Sim-mislukt door de webrij). Webrijen van de matrix (browsers, UA-simulatie, stock-web) komen uit S-G4-39.",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-07"
+  },
+  {
+    "id": "JLT-14",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-29-clientmatrix.md, s-g4-29-aanbevelingen.json en s-g4-29-negatief-d.json: loggende proxy (compat/proxy.py, alleen methode, pad zonder query en status), scenario aanbevelingen (compat/aanbevelingen.py, client_compat.py aanbevelingen). Android TV (officieel en Jelly Leon-build): Meer zoals dit toont de provideruitvoer met volgorde gezet, gelijk aan stock zonder volgorde of met plugin uit; stock 2x gemeten. Telefoon en tablet: rij niet aangetoond (de webrij toont geen kaarten, vermoedelijk streepjes in item_id; herstel in jelly-leon-web); desktop Geblokkeerd. Deel emulators.",
+    "blokkade": "Swiftfin NIET GEVALIDEERD (Mac/Xcode); derden-clients en echte tv's, telefoons en tablets NIET GEVALIDEERD (hardware). Desktop: Geblokkeerd (geen aanbevelingenscenario in deze stap). Telefoon en tablet: rij niet aangetoond (webrij toont geen kaarten).",
+    "opmerking": "Sim-getest geldt alleen voor het deel emulators (Android TV geslaagd; telefoon en tablet Sim-mislukt door de webrij). Webrijen van de matrix (browsers, UA-simulatie, stock-web) komen uit S-G4-39.",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-07"
   }
 ]

@@ -451,6 +451,16 @@ def main(argv: list[str] | None = None) -> int:
         "proefrun.py --clientproef) en laat een overgenomen gebruiker in de telefoon hervatten, met de fork- en de "
         "officiële app; --soorten, --vergelijk-soorten en --bediend gelden dan niet",
     )
+    pb = sub.add_parser("aanbevelingen", help="S-G4-29: clientmatrix aanbevelingen in de emulators, met loggende proxy")
+    pb.add_argument("--image", required=True, help="jelly-leon-image met aanbevelingen (S-G4-12, S-G4-20, S-G4-45)")
+    pb.add_argument("--stock-image", default=STOCK_12_4)
+    pb.add_argument("--soorten", help="emulators tegen de jelly-leon-image (drie standen per client)")
+    pb.add_argument("--vergelijk-soorten", help="emulators tegen stock (twee metingen); leeg = geen")
+    pb.add_argument("--bediend", choices=["fork", "officieel"], default="officieel")
+    pb.add_argument("--aanvullen", action="store_true", help="resultaten toevoegen aan een bestaand bewijs (--uit)")
+    pb.add_argument("--alleen-4gib", action="store_true", help="geen herhaling met 5 GiB na een OOM-kill")
+    pb.add_argument("--negatief-d", action="store_true", help="negatieve proef (d): de emulator start niet")
+    pb.add_argument("--uit", type=Path, required=True)
     pd = sub.add_parser("desktop", help="jellyfin-desktop 2.0.0 onder Xvfb tegen de jelly-leon-image")
     pd.add_argument("--image", required=True)
     pd.add_argument("--stock-image", default=STOCK_12_4)
@@ -501,6 +511,14 @@ def main(argv: list[str] | None = None) -> int:
             print("NIET GEDRAAID: /dev/kvm ontbreekt.", file=sys.stderr)
             return 2
         return probeproef.run(a.image, a.stock_image, a.debug_apk.resolve(), a.uit.resolve(), REPO, a.apk_cache)
+    if a.opdracht == "aanbevelingen":
+        from . import aanbevelingen
+
+        if not Path("/dev/kvm").exists():
+            print("NIET GEDRAAID: /dev/kvm ontbreekt.", file=sys.stderr)
+            return 2
+        a.uit = a.uit.resolve()
+        return aanbevelingen.cmd(a)
     if a.opdracht == "android":
         standaard = "telefoon" if a.rolproef else "telefoon,tv"
         a.soorten = standaard if a.soorten is None else a.soorten
