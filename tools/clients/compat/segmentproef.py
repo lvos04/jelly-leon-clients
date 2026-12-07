@@ -34,6 +34,12 @@ VEREIST = ("app_get", "overslaanknop", "afspelen", "doorlopend_intro", "hervatte
            "favoriet_bewaard")
 
 
+# Upstream "Skip"/"Overslaan" en de forkteksten per type (JLC-0008).
+SKIPTEKSTEN = {"skip", "overslaan", "skip intro", "skip recap", "skip credits", "skip preview", "skip commercial",
+               "sla intro over", "sla samenvatting over", "sla aftiteling over", "sla vooruitblik over",
+               "sla reclame over"}
+
+
 def app_statussen(log: Path, vanaf: int, item: str) -> list[int]:
     """De log bevat uitsluitend afgeronde GET's via de netwerkalias van deze emulator."""
     if not log.is_file():
@@ -84,7 +90,7 @@ def afspelen(server: HoofdstukServer, emu: Emulator, film: dict, doel: dict, aan
         raise Proeffout("De tv-app activeerde de hervatknop niet.")
 
     begin = time.monotonic()
-    monsters, schermen = [], []
+    monsters, schermen, teksten = [], [], set()
     while time.monotonic() - begin < 65:
         knopen = [k for k in emu.dump() if k.pakket == doel["pakket"]]
         for s in volger.sessies():
@@ -94,7 +100,9 @@ def afspelen(server: HoofdstukServer, emu: Emulator, film: dict, doel: dict, aan
             if m.item_id == item and not m.gepauzeerd:
                 monsters.append(m)
                 if knopen:
-                    knop = any(k.label.casefold() in ("skip", "overslaan") for k in knopen)
+                    zichtbaar = {k.label.casefold() for k in knopen} & SKIPTEKSTEN
+                    teksten |= zichtbaar
+                    knop = bool(zichtbaar)
                     schermen.append((m.positie_s, knop))
         if monsters and monsters[-1].positie_s >= EINDE_S + 2:
             break
@@ -114,6 +122,7 @@ def afspelen(server: HoofdstukServer, emu: Emulator, film: dict, doel: dict, aan
         "hervatpunt_bewaard": sc.beoordeel_bewaard(gegevens, monsters[-1].positie_s if monsters else 0),
         "favoriet_bewaard": android.stap_uit(gegevens.get("IsFavorite") is True),
     }
+    stappen["overslaanknop"]["knoptekst"] = sorted(teksten)
     return stappen
 
 

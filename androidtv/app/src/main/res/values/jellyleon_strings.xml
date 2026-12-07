@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- JLC-0007: fork-eigen teksten (Nederlands); geen vertalingen van upstream. -->
-<resources>
+<!-- JLC-0007: fork-eigen teksten (Nederlands); geen vertalingen van upstream. JLC-0008: overlay-teksten per segmenttype (Engels; Nederlands in values-nl); andere talen houden segment_action_skip. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="jellyleon_pref_automatisch_rapport" translatable="false">Afspeelmogelijkheden automatisch naar Jelly Leon sturen</string>
     <string name="jellyleon_pref_automatisch_rapport_aan" translatable="false">Na de eerste start en na elke app-update gaat één rapport naar een Jelly Leon-server (alleen codecs en de HDR-vlag van het scherm)</string>
     <string name="jellyleon_pref_automatisch_rapport_uit" translatable="false">Er gaat geen rapport automatisch naar de server; het profieladvies wordt wel opgehaald. De knop hieronder blijft werken</string>
+    <string name="jellyleon_skip_intro">Skip intro</string>
+    <string name="jellyleon_skip_recap">Skip recap</string>
+    <string name="jellyleon_skip_outro">Skip credits</string>
+    <string name="jellyleon_skip_preview">Skip preview</string>
+    <string name="jellyleon_skip_commercial">Skip commercial</string>
 </resources>

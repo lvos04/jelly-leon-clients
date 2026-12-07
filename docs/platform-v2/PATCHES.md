@@ -32,6 +32,7 @@ een patch in de client. Branding is in P0 bewust **niet** gewijzigd (ADR-0004).
 | JLC-0005 | Bouwmarker in de Android-brug en NativeShell | android | apparaatgegevens | actief |
 | JLC-0006 | Bouwmarker in de desktop-NativeShell | desktop | apparaatgegevens | actief |
 | JLC-0007 | Capabilityrapport en beperkend profieladvies van Jelly Leon | androidtv | apparaatprofiel + capabilityrapport | actief |
+| JLC-0008 | Skip-overlaytekst per segmenttype en Recap standaard vragen | androidtv | UI-tekst + standaardvoorkeur | actief |
 
 JLC-0002 t/m JLC-0004 regelen de app-identiteit via build-configuratie en XML-resources
 (contract §1.1 besluit 1 en §2.3 regel 6, ADR-0004 en ADR-0012).
@@ -152,6 +153,21 @@ elke client (ADR-0012). Swiftfin: de workflow leest de effectieve build-instelli
 | Upstream-PR-kans | Geen: de eindpunten bestaan alleen in Jelly Leon. |
 | Test | `androidtv/app/src/test/kotlin/util/profile/JellyLeonAdviesTests.kt` (alleen beperkend, verruimend = profiel ongewijzigd, eenmaal per versie, rapport zonder apparaatgegevens) in `make androidtv-bouw`. `tools/clients/tests/test_probe_patch.py` bewaakt de haken, de standaardwaarde van de opt-out en de filter. Emulatorproef `client_compat.py probeproef` (negatieve controles a–d). Inhoud van het rapport op echte decoders: NIET GEVALIDEERD (hardware). |
 | Bij upstream-sync | Wijzigt upstream `createDeviceProfile(context, …)`, `onSessionStart` of het instellingenscherm, dan conflicteert de sync bewust en wordt de haak met de hand opnieuw gezet. `test_probe_patch.py` faalt als een haak verdwijnt. |
+
+## JLC-0008 — Skip-overlaytekst per segmenttype en Recap standaard vragen (Android TV)
+
+| Veld | Waarde |
+|---|---|
+| Status | actief |
+| Client | androidtv |
+| Sinds | 2026-12-07 (S-G4-27, B03-077, BG-31, BG-08) |
+| Bestanden | `androidtv/app/src/main/java/org/jellyfin/androidtv/ui/playback/overlay/SkipOverlayView.kt`, `androidtv/app/src/main/java/org/jellyfin/androidtv/ui/playback/CustomPlaybackOverlayFragmentHelper.kt`, `androidtv/app/src/main/java/org/jellyfin/androidtv/ui/playback/PlaybackControllerHelper.kt`, `androidtv/app/src/main/java/org/jellyfin/androidtv/preference/UserPreferences.kt`, `androidtv/app/src/main/res/values/jellyleon_strings.xml`, `androidtv/app/src/main/res/values-nl/jellyleon_strings.xml`, `androidtv/app/src/test/kotlin/ui/playback/overlay/SkipOverlayTekstTests.kt`, `androidtv/app/src/test/kotlin/ui/playback/segment/MediaSegmentStandaardTests.kt` |
+| Doel | De vraag "overslaan?" toont per segmenttype een eigen tekst: "Sla intro over", "Sla samenvatting over", "Sla aftiteling over" (en "Sla vooruitblik over", "Sla reclame over"); Engels "Skip intro / recap / credits / preview / commercial". Intro, Recap en Outro staan standaard op "vragen"; er wordt nooit automatisch overgeslagen. |
+| Waarom nodig | Upstream toont één tekst (`segment_action_skip`) en heeft geen standaard voor Recap (BG-31: knopteksten per type en overal vragen). |
+| Wijziging | `SkipOverlayView` krijgt `targetType` en kiest de tekst via `skipOverlayTekst(type, taal)`; `askToSkip` geeft het type van het segment door. Nieuwe sleutels `jellyleon_skip_*` in het eigen bronbestand `jellyleon_strings.xml` (Engels in `values`, Nederlands in `values-nl`); andere talen, een onbekend type of geen type houden de upstream-sleutel `segment_action_skip`, die ongewijzigd blijft. `mediaSegmentActions` krijgt `RECAP to ASK_TO_SKIP` in de standaardwaarde. Een opgeslagen keuze wint altijd: alleen de standaardwaarde verandert; een eerder opgeslagen map zonder Recap wordt niet aangevuld. |
+| Upstream-PR-kans | Laag voor de teksten (fork-keuze); de Recap-standaard is voorstelbaar. |
+| Test | `MediaSegmentStandaardTests` en `SkipOverlayTekstTests` in `make androidtv-bouw`; `tools/clients/tests/test_segmentteksten_patch.py` bewaakt de teksten, de upstream-sleutel, de doorgifte van het type en de standaard. Emulatorproef: zie `docs/platform-v2/EVIDENCE.json` (B03-077). Echte tv's: NIET GEVALIDEERD (hardware). Swiftfin heeft geen skipknoppen: NIET GEVALIDEERD (Mac/Xcode). |
+| Bij upstream-sync | Wijzigt upstream `SkipOverlayComposable`, `askToSkip` of de standaard van `mediaSegmentActions`, dan conflicteert de sync bewust en wordt de patch met de hand opnieuw gezet; `test_segmentteksten_patch.py` faalt als een haak verdwijnt. |
 
 ## Basislijnwijzigingen zonder patch
 

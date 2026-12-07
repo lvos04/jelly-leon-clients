@@ -1,6 +1,7 @@
 package org.jellyfin.androidtv.ui.playback.overlay
 
 import android.content.Context
+import androidx.annotation.StringRes
 import android.util.AttributeSet
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
@@ -22,6 +23,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.AbstractComposeView
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.res.vectorResource
@@ -33,12 +35,28 @@ import org.jellyfin.androidtv.R
 import org.jellyfin.androidtv.ui.base.Icon
 import org.jellyfin.androidtv.ui.base.Text
 import org.jellyfin.androidtv.ui.playback.segment.MediaSegmentRepository
+import org.jellyfin.sdk.model.api.MediaSegmentType
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
+
+// JLC-0008: overlay-tekst per segmenttype; andere talen dan nl/en en onbekende typen houden de upstream-tekst.
+@StringRes
+fun skipOverlayTekst(type: MediaSegmentType?, taal: String): Int {
+	if (taal != "nl" && taal != "en") return R.string.segment_action_skip
+	return when (type) {
+		MediaSegmentType.INTRO -> R.string.jellyleon_skip_intro
+		MediaSegmentType.RECAP -> R.string.jellyleon_skip_recap
+		MediaSegmentType.OUTRO -> R.string.jellyleon_skip_outro
+		MediaSegmentType.PREVIEW -> R.string.jellyleon_skip_preview
+		MediaSegmentType.COMMERCIAL -> R.string.jellyleon_skip_commercial
+		else -> R.string.segment_action_skip
+	}
+}
 
 @Composable
 fun SkipOverlayComposable(
 	visible: Boolean,
+	type: MediaSegmentType? = null,
 ) {
 	Box(
 		contentAlignment = Alignment.BottomEnd,
@@ -60,7 +78,9 @@ fun SkipOverlayComposable(
 				)
 
 				Text(
-					text = stringResource(R.string.segment_action_skip),
+					text = stringResource(
+						skipOverlayTekst(type, LocalContext.current.resources.configuration.locales[0].language)
+					),
 					color = colorResource(R.color.button_default_normal_text),
 					fontSize = 18.sp,
 				)
@@ -76,6 +96,7 @@ class SkipOverlayView @JvmOverloads constructor(
 ) : AbstractComposeView(context, attrs, defStyle) {
 	private val _currentPosition = MutableStateFlow(Duration.ZERO)
 	private val _targetPosition = MutableStateFlow<Duration?>(null)
+	private val _targetType = MutableStateFlow<MediaSegmentType?>(null)
 	private val _skipUiEnabled = MutableStateFlow(true)
 
 	var currentPosition: Duration
@@ -94,6 +115,13 @@ class SkipOverlayView @JvmOverloads constructor(
 		get() = _targetPosition.value
 		set(value) {
 			_targetPosition.value = value
+		}
+
+	// JLC-0008
+	var targetType: MediaSegmentType?
+		get() = _targetType.value
+		set(value) {
+			_targetType.value = value
 		}
 
 	var targetPositionMs: Long?
@@ -133,6 +161,8 @@ class SkipOverlayView @JvmOverloads constructor(
 			_targetPosition.value = null
 		}
 
-		SkipOverlayComposable(visible)
+		val targetType by _targetType.collectAsState()
+
+		SkipOverlayComposable(visible, targetType)
 	}
 }

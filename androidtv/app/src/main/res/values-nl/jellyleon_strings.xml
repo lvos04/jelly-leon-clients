@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JLC-0008: Nederlandse overlay-teksten per segmenttype. -->
+<resources>
+    <string name="jellyleon_skip_intro">Sla intro over</string>
+    <string name="jellyleon_skip_recap">Sla samenvatting over</string>
+    <string name="jellyleon_skip_outro">Sla aftiteling over</string>
+    <string name="jellyleon_skip_preview">Sla vooruitblik over</string>
+    <string name="jellyleon_skip_commercial">Sla reclame over</string>
+</resources>
