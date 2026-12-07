@@ -57,8 +57,8 @@ gemeten. Afspelen (Direct Play van de testfilm) is één keer per client gemeten
 
 ## Negatieve proeven
 
-- (a) plugin uit of geen volgorde: Android TV "Meer zoals dit" gelijk aan stock als verzameling. Geslaagd (`gelijk_aan_stock/tv/*`).
-- (b) stock-server: geen rij; inloggen, startscherm, detailpagina en afspelen werken (stock_1, stock_2, afspelen). Geslaagd op tv.
+- (a) plugin uit of geen volgorde: Android TV "Meer zoals dit" gelijk aan stock als verzameling; uitkomst positief (`gelijk_aan_stock/tv/*`).
+- (b) stock-server: geen rij; inloggen, startscherm, detailpagina en afspelen werken (stock_1, stock_2, afspelen); uitkomst positief op tv.
 - (c) proxylog zonder token: unit-test `test_log_bevat_geen_token_en_geen_api_key` (testtoken in header, body en `api_key=`: 0
   treffers in het log). In de emulatorruns is het ruwe log niet bewaard, alleen tellingen per methode, pad en status.
 - (d) emulator die niet start: `s-g4-29-negatief-d.json` en unit-test geven `Sim-mislukt`.
