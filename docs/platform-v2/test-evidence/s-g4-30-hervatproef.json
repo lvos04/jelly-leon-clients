@@ -1,0 +1,612 @@
+{
+ "schema": "jelly-leon-clients/p4-0-jc3-hervatproef/1",
+ "begin": "2026-12-08T04:47:07Z",
+ "doel": "hervatten op het juiste punt n keer herhaald, op Jelly Leon en stock (wie veroorzaakt een afwijking?)",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:s-g4-29",
+   "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+   "version": "12.4.0-jl.2",
+   "revision": "f4b2699d7f1614024872754efa4255c45a99a4d5",
+   "web_revisie": "b980c7fec13dfc26db44734f48d0c3bf719c096b",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "resultaten": {
+  "jelly-leon": {
+   "emulator": "tv",
+   "bediend": "fork",
+   "pakket": "org.jellyfin.androidtv.jellyleon",
+   "gevraagd": 3,
+   "pogingen": [
+    {
+     "poging": 1,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.64,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.65,
+      303.65,
+      304.65,
+      305.65,
+      306.64
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "9404ef88"
+      ],
+      [
+       1.03,
+       300.0,
+       "9404ef88"
+      ],
+      [
+       2.04,
+       301.0,
+       "9404ef88"
+      ],
+      [
+       3.05,
+       302.0,
+       "9404ef88"
+      ],
+      [
+       4.06,
+       302.65,
+       "9404ef88"
+      ],
+      [
+       5.07,
+       303.65,
+       "9404ef88"
+      ],
+      [
+       6.08,
+       304.65,
+       "9404ef88"
+      ],
+      [
+       7.09,
+       305.65,
+       "9404ef88"
+      ],
+      [
+       8.11,
+       306.64,
+       "9404ef88"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 2,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.65,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.64,
+      303.64,
+      304.64,
+      305.64,
+      306.65
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "9404ef88"
+      ],
+      [
+       1.02,
+       300.0,
+       "9404ef88"
+      ],
+      [
+       2.03,
+       301.0,
+       "9404ef88"
+      ],
+      [
+       3.04,
+       302.0,
+       "9404ef88"
+      ],
+      [
+       4.05,
+       302.64,
+       "9404ef88"
+      ],
+      [
+       5.05,
+       303.64,
+       "9404ef88"
+      ],
+      [
+       6.07,
+       304.64,
+       "9404ef88"
+      ],
+      [
+       7.08,
+       305.64,
+       "9404ef88"
+      ],
+      [
+       8.09,
+       306.65,
+       "9404ef88"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 3,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.61,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.6,
+      303.6,
+      304.6,
+      305.6,
+      306.61
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "9404ef88"
+      ],
+      [
+       1.02,
+       300.0,
+       "9404ef88"
+      ],
+      [
+       2.03,
+       301.0,
+       "9404ef88"
+      ],
+      [
+       3.04,
+       302.0,
+       "9404ef88"
+      ],
+      [
+       4.05,
+       302.6,
+       "9404ef88"
+      ],
+      [
+       5.06,
+       303.6,
+       "9404ef88"
+      ],
+      [
+       6.07,
+       304.6,
+       "9404ef88"
+      ],
+      [
+       7.08,
+       305.6,
+       "9404ef88"
+      ],
+      [
+       8.09,
+       306.61,
+       "9404ef88"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    }
+   ],
+   "boot_s": 24.2,
+   "inloggen": "geslaagd",
+   "geheugen": {
+    "limiet_bytes": 4294967296,
+    "piek_bytes": 4295024640,
+    "oom": 0,
+    "oom_kill": 0,
+    "stat_max_bytes": {
+     "anon": 3338969088,
+     "file": 1351024640,
+     "kernel": 38215680,
+     "shmem": 4096
+    }
+   },
+   "netwerkafscherming": {
+    "uitkomst": "geslaagd",
+    "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+    "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+    "controle_luisteraar_vanaf_host": "bereikt",
+    "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+    "ipv6_in_container": "alleen lo",
+    "controle_testserver": "bereikt",
+    "host_adres_in_testnetwerk": false,
+    "pogingen": [
+     {
+      "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+      "bereikt": false,
+      "uitkomst": "Connection refused"
+     },
+     {
+      "doel": "hostadres 1 (netwerkinterface)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "hostadres 2 (Docker-bridge)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 3 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 4 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 5 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 7 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     }
+    ],
+    "verbindingen_bij_luisteraar": 0
+   },
+   "geslaagd": 3,
+   "n": 3
+  },
+  "stock": {
+   "emulator": "tv",
+   "bediend": "fork",
+   "pakket": "org.jellyfin.androidtv.jellyleon",
+   "gevraagd": 3,
+   "pogingen": [
+    {
+     "poging": 1,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.62,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.61,
+      303.61,
+      304.61,
+      305.62,
+      306.62
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "6e91f589"
+      ],
+      [
+       1.02,
+       300.0,
+       "6e91f589"
+      ],
+      [
+       2.03,
+       301.0,
+       "6e91f589"
+      ],
+      [
+       3.04,
+       302.0,
+       "6e91f589"
+      ],
+      [
+       4.05,
+       302.61,
+       "6e91f589"
+      ],
+      [
+       5.06,
+       303.61,
+       "6e91f589"
+      ],
+      [
+       6.07,
+       304.61,
+       "6e91f589"
+      ],
+      [
+       7.08,
+       305.62,
+       "6e91f589"
+      ],
+      [
+       8.09,
+       306.62,
+       "6e91f589"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 2,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.63,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      302.64,
+      303.64,
+      304.64,
+      305.64,
+      306.63
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "6e91f589"
+      ],
+      [
+       1.02,
+       300.0,
+       "6e91f589"
+      ],
+      [
+       2.03,
+       301.0,
+       "6e91f589"
+      ],
+      [
+       3.04,
+       302.0,
+       "6e91f589"
+      ],
+      [
+       4.05,
+       302.64,
+       "6e91f589"
+      ],
+      [
+       5.06,
+       303.64,
+       "6e91f589"
+      ],
+      [
+       6.07,
+       304.64,
+       "6e91f589"
+      ],
+      [
+       7.08,
+       305.64,
+       "6e91f589"
+      ],
+      [
+       8.09,
+       306.63,
+       "6e91f589"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    },
+    {
+     "poging": 3,
+     "uitkomst": "geslaagd",
+     "hervatpunt_s": 300.0,
+     "eerste_positie_s": 300.0,
+     "eerste_melding_na_s": 0.01,
+     "geschatte_startpositie_s": 299.99,
+     "afwijking_s": -0.01,
+     "opgelopen_s": 6.52,
+     "posities_s": [
+      300.0,
+      301.0,
+      302.0,
+      303.0,
+      303.52,
+      304.52,
+      305.52,
+      306.52
+     ],
+     "meldingen": [
+      [
+       0.01,
+       300.0,
+       "6e91f589"
+      ],
+      [
+       1.02,
+       300.0,
+       "6e91f589"
+      ],
+      [
+       2.03,
+       301.0,
+       "6e91f589"
+      ],
+      [
+       3.04,
+       302.0,
+       "6e91f589"
+      ],
+      [
+       4.05,
+       303.0,
+       "6e91f589"
+      ],
+      [
+       5.06,
+       303.52,
+       "6e91f589"
+      ],
+      [
+       6.07,
+       304.52,
+       "6e91f589"
+      ],
+      [
+       7.08,
+       305.52,
+       "6e91f589"
+      ],
+      [
+       8.09,
+       306.52,
+       "6e91f589"
+      ]
+     ],
+     "eerst_een_melding_op_0": false
+    }
+   ],
+   "boot_s": 24.2,
+   "inloggen": "geslaagd",
+   "geheugen": {
+    "limiet_bytes": 4294967296,
+    "piek_bytes": 4172333056,
+    "oom": 0,
+    "oom_kill": 0,
+    "stat_max_bytes": {
+     "anon": 3338194944,
+     "file": 997806080,
+     "kernel": 31592448,
+     "shmem": 4096
+    }
+   },
+   "netwerkafscherming": {
+    "uitkomst": "geslaagd",
+    "netwerk": "eigen Docker-netwerk per run (--internal, zonder IPv6, bridge zonder IPv4-adres op de host); alleen de testserver erop",
+    "luisteraar": "tijdelijke TCP-luisteraar op alle IPv4- en IPv6-adressen van de host (dual-stack ::, vrije poort)",
+    "controle_luisteraar_vanaf_host": "bereikt",
+    "controle_luisteraar_vanaf_host_ipv6": "bereikt",
+    "ipv6_in_container": "alleen lo",
+    "controle_testserver": "bereikt",
+    "host_adres_in_testnetwerk": false,
+    "pogingen": [
+     {
+      "doel": "eerste adres van het subnet (zonder inhibit_ipv4 de host)",
+      "bereikt": false,
+      "uitkomst": "Connection refused"
+     },
+     {
+      "doel": "hostadres 1 (netwerkinterface)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "hostadres 2 (Docker-bridge)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 1 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 2 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 3 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 4 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 5 (Docker-bridge, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 6 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 7 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     },
+     {
+      "doel": "IPv6-hostadres 8 (netwerkinterface, link-local)",
+      "bereikt": false,
+      "uitkomst": "Network is unreachable"
+     }
+    ],
+    "verbindingen_bij_luisteraar": 0
+   },
+   "geslaagd": 3,
+   "n": 3
+  }
+ },
+ "eind": "2026-12-08T04:51:38Z",
+ "afwijkingen": [],
+ "validatie": "Sim-geslaagd"
+}

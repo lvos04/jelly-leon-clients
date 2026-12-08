@@ -182,12 +182,12 @@
   {
     "id": "JLT-42",
     "status": "Bezig",
-    "validatie": "Sim-geslaagd; Unit-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
-    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De NativeShell van elke fork geeft jellyLeonBuild === true. De officiële versies missen de marker. De Android-shell accepteert uitsluitend de booleaanse waarde true uit de brug. Deel Android TV, emulator (docs/platform-v2/test-evidence/s-g4-26-probe-tv.json): de Jelly Leon-build meldt zich met een rapport als jelly_leon_app (E10). De officiële app 0.19.10 (sha256 8510a517…4628) stuurt niets naar E1/E2 en speelt af. Tegen stock blijft het profiel gelijk aan dat van de officiële app.",
-    "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode).",
-    "opmerking": "Sim-geslaagd geldt alleen voor het deel Android TV (emulator); Unit-getest geldt alleen voor de marker. De rolherkenning door de webclient volgt in S-G4-21 en de clientmatrix in S-G4-30.",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "docs/platform-v2/test-evidence/s-g4-25-buildmarker.json. De NativeShell van elke fork geeft jellyLeonBuild === true. De officiële versies missen de marker. De Android-shell accepteert uitsluitend de booleaanse waarde true uit de brug. Deel Android TV, emulator (docs/platform-v2/test-evidence/s-g4-26-probe-tv.json): de Jelly Leon-build meldt zich met een rapport als jelly_leon_app (E10). De officiële app 0.19.10 (sha256 8510a517…4628) stuurt niets naar E1/E2 en speelt af. Tegen stock blijft het profiel gelijk aan dat van de officiële app. S-G4-30: docs/platform-v2/test-evidence/s-g4-30-probe-tv.json: Jelly Leon-build herkend als jelly_leon_app (E10), rapport E1 GET 200 en E2 PUT 202, opt-out via run-as stuurt niets, officiële app stuurt niets; docs/platform-v2/s-g4-30-clientmatrix.md.",
+    "blokkade": "Echte apparaten: NIET GEVALIDEERD (hardware). Swiftfin heeft geen marker. NIET GEVALIDEERD (Mac/Xcode). Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Sim-getest voor het deel Android TV (emulator, S-G4-30 en S-G4-26) en de marker; de rolherkenning door de webclient volgt in S-G4-21. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
     "repo": "jelly-leon-clients",
-    "bijgewerkt": "2026-12-06"
+    "bijgewerkt": "2026-12-08"
   },
   {
     "id": "B03-037",
@@ -213,9 +213,9 @@
     "id": "B03-077",
     "status": "Bezig",
     "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
-    "bewijs": "JLC-0008 (docs/platform-v2/PATCHES.md): overlay-tekst per segmenttype en Recap standaard ASK_TO_SKIP op Android TV. Unit-tests SkipOverlayTekstTests en MediaSegmentStandaardTests (incl. opgeslagen keuze wint) in make androidtv-bouw; tools/clients/tests/test_segmentteksten_patch.py. Emulator (tv-segmenten, test-evidence/s-g4-27-tv-segmenten.json): fork-app toont 'Skip intro' (emulatortaal Engels) op 72,6 s tot 78,6 s en de speler loopt door voorbij het segmenteinde (92 s); de officiele app toont 'Skip' (stock-gedrag, geen fout); zonder segmenten (stock-server) geen overlay. Nederlandse teksten ('Sla intro over', 'Sla samenvatting over', 'Sla aftiteling over') zijn alleen via de resource-test bewaakt, niet in de emulator getoond. Cel officieel/uit brak af met een time-out (proefharnas); fork-cellen alle groen. client_compat.py android --soorten tv --bediend fork: test-evidence/s-g4-27-tv-fork.json (skip_segmenten niet_aanwezig: de testserver levert daar geen segmenten). S-G4-28 deel Android (JLC-0009, commit bbea9095): knoptekst per segmenttype in de native speler (SkipMediaSegmentButton), Recap standaard ASK_TO_SKIP; Kotlin-tests SkipMediaSegmentTekstTests en MediaSegmentStandaardTests (4 tests, 0 failures, libre en proprietary) in make android-bouw; tools/clients/tests/test_segmentteksten_android_patch.py. Emulator telefoon (test-evidence/s-g4-28-android-fork-officieel.json, jelly-leon 12.4.0-jl.2 en stock): fork-app 2.7.3-jl.1 sha256 2882d15539a741106f29aadeac626bb701c894a1ebc462dc395b264453e4cb7c, officiele app 2.7.3 sha256 f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f; beide runs Sim-geslaagd voor de bestaande stappen; skip_segmenten niet_aanwezig (de testserver levert geen mediasegmenten). Statisch (aapt2 dump resources): de officiele APK bevat alleen skip_media_segment 'Skip' en geen jellyleon_skip_*; de fork-APK heeft beide. Desktop: geen DESKTOP_BUILD op deze machine (.bouw/desktop ontbreekt), marge 0 en 1,0 s niet gemeten.",
-    "blokkade": "Echte telefoons en tv's NIET GEVALIDEERD (hardware); Swiftfin heeft geen skipknoppen en is NIET GEVALIDEERD (Mac/Xcode). Native speler van Android in de emulator niet gemeten: het harnas bedient de webspeler en de testserver heeft geen segmenten; gedrag voor/na opslaan van Acties voor mediasegmenten niet gemeten. Desktop-marge niet gemeten (geen desktop-build). Tablet volgt in S-G4-30. app-update niet in de emulator beproefd.",
-    "opmerking": "Sim-getest geldt voor het deel Android TV (S-G4-27) en voor het Android-deel alleen als bouw, unit-test en emulator zonder regressie (telefooncellen zonder mislukte verplichte stappen; informatieve stap ondertitel_wisselen_op_afstand mislukt); stock/tv Sim-mislukt (hervatten), controlegroep, niet onderzocht; de fork-cellen staan in het bewijsbestand onder vervangen, de cellen in resultaten komen van de officiële app; de knoptekst zelf is alleen via unit-test en resource-controle bewaakt, niet in de emulator getoond.",
+    "bewijs": "JLC-0008 (docs/platform-v2/PATCHES.md): overlay-tekst per segmenttype en Recap standaard ASK_TO_SKIP op Android TV. Unit-tests SkipOverlayTekstTests en MediaSegmentStandaardTests (incl. opgeslagen keuze wint) in make androidtv-bouw; tools/clients/tests/test_segmentteksten_patch.py. Emulator (tv-segmenten, test-evidence/s-g4-27-tv-segmenten.json): fork-app toont 'Skip intro' (emulatortaal Engels) op 72,6 s tot 78,6 s en de speler loopt door voorbij het segmenteinde (92 s); de officiele app toont 'Skip' (stock-gedrag, geen fout); zonder segmenten (stock-server) geen overlay. Nederlandse teksten ('Sla intro over', 'Sla samenvatting over', 'Sla aftiteling over') zijn alleen via de resource-test bewaakt, niet in de emulator getoond. Cel officieel/uit brak af met een time-out (proefharnas); fork-cellen alle groen. client_compat.py android --soorten tv --bediend fork: test-evidence/s-g4-27-tv-fork.json (skip_segmenten niet_aanwezig: de testserver levert daar geen segmenten). S-G4-28 deel Android (JLC-0009, commit bbea9095): knoptekst per segmenttype in de native speler (SkipMediaSegmentButton), Recap standaard ASK_TO_SKIP; Kotlin-tests SkipMediaSegmentTekstTests en MediaSegmentStandaardTests (4 tests, 0 failures, libre en proprietary) in make android-bouw; tools/clients/tests/test_segmentteksten_android_patch.py. Emulator telefoon (test-evidence/s-g4-28-android-fork-officieel.json, jelly-leon 12.4.0-jl.2 en stock): fork-app 2.7.3-jl.1 sha256 2882d15539a741106f29aadeac626bb701c894a1ebc462dc395b264453e4cb7c, officiele app 2.7.3 sha256 f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f; beide runs Sim-geslaagd voor de bestaande stappen; skip_segmenten niet_aanwezig (de testserver levert geen mediasegmenten). Statisch (aapt2 dump resources): de officiele APK bevat alleen skip_media_segment 'Skip' en geen jellyleon_skip_*; de fork-APK heeft beide. Desktop: geen DESKTOP_BUILD op deze machine (.bouw/desktop ontbreekt), marge 0 en 1,0 s niet gemeten. S-G4-30: docs/platform-v2/test-evidence/s-g4-30-tv-segmenten.json en docs/platform-v2/s-g4-30-clientmatrix.md.",
+    "blokkade": "Echte telefoons en tv's NIET GEVALIDEERD (hardware); Swiftfin heeft geen skipknoppen en is NIET GEVALIDEERD (Mac/Xcode). Native speler van Android in de emulator niet gemeten: het harnas bedient de webspeler en de testserver heeft geen segmenten; gedrag voor/na opslaan van Acties voor mediasegmenten niet gemeten. Desktop-marge niet gemeten (geen desktop-build). Tablet volgt in S-G4-30. app-update niet in de emulator beproefd. Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Deel matrix emulators (Android TV skipknop gemeten, telefoon en tablet zonder segmenten van de testserver). De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-08"
   },
@@ -223,9 +223,9 @@
     "id": "JLT-55",
     "status": "Bezig",
     "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
-    "bewijs": "deel Android TV: zie B03-077 (s-g4-27-tv-segmenten.json, s-g4-27-tv-fork.json). Deel Android: zie B03-077 (s-g4-28-android-fork-officieel.json; fork 2.7.3-jl.1 sha256 2882d15539a741106f29aadeac626bb701c894a1ebc462dc395b264453e4cb7c, officieel 2.7.3 sha256 f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f). Deel desktop: Geblokkeerd (geen desktop-build op deze machine).",
-    "blokkade": "Echte telefoons en tv's NIET GEVALIDEERD (hardware); Swiftfin heeft geen skipknoppen en is NIET GEVALIDEERD (Mac/Xcode). Native speler Android niet in de emulator getoond (geen segmenten, harnas bedient webspeler). Desktop-deel Geblokkeerd (geen desktop-build). Tablet volgt in S-G4-30. app-update niet in de emulator beproefd.",
-    "opmerking": "deel Android TV en deel Android; Sim-getest voor bouw, unit-test en emulator zonder regressie (informatieve stap ondertitel_wisselen_op_afstand mislukt); stock/tv Sim-mislukt (hervatten), controlegroep, niet onderzocht; fork-cellen staan in het bewijsbestand onder vervangen. Tablet volgt in S-G4-30.",
+    "bewijs": "deel Android TV: zie B03-077 (s-g4-27-tv-segmenten.json, s-g4-27-tv-fork.json). Deel Android: zie B03-077 (s-g4-28-android-fork-officieel.json; fork 2.7.3-jl.1 sha256 2882d15539a741106f29aadeac626bb701c894a1ebc462dc395b264453e4cb7c, officieel 2.7.3 sha256 f9f4b3ab46cc9434df811194c2d4351417f4db83a4c1a0facd0a662d69533f7f). Deel desktop: Geblokkeerd (geen desktop-build op deze machine). S-G4-30: Android TV docs/platform-v2/test-evidence/s-g4-30-tv-segmenten.json (fork 'skip intro', officieel 'skip', module uit en stock geen knop, geen automatisch overslaan); telefoon en tablet docs/platform-v2/test-evidence/s-g4-30-android-fork-officieel.json en docs/platform-v2/test-evidence/s-g4-30-android-officieel.json (alle verplichte stappen OK, skip_segmenten niet aanwezig); docs/platform-v2/s-g4-30-clientmatrix.md. Pakketten en sha256 per run: zie docs/platform-v2/s-g4-30-clientmatrix.md.",
+    "blokkade": "Echte telefoons en tv's NIET GEVALIDEERD (hardware); Swiftfin heeft geen skipknoppen en is NIET GEVALIDEERD (Mac/Xcode). Native speler Android niet in de emulator getoond (geen segmenten, harnas bedient webspeler). Desktop-deel Geblokkeerd (geen desktop-build). Tablet volgt in S-G4-30. app-update niet in de emulator beproefd. Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Tablet-AVD is nu gedraaid zonder skipknop-meting: de testserver van de android-run levert geen segmenten, native speler en Recap niet gemeten, alleen segmenttype Intro in de emulator. Eerste tv-fork-poging Sim-mislukt (hervatten), herhaling OK, beide in het rapport. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-08"
   },
@@ -236,6 +236,66 @@
     "bewijs": "Afronding, punt clients: Android TV (S-G4-27, JLC-0008) en Android (S-G4-28, JLC-0009) hebben knoptekst per segmenttype en Recap standaard vragen; zie B03-077. Desktop: marge aan het einde niet gemeten (geen desktop-build op deze machine).",
     "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin NIET GEVALIDEERD (Mac/Xcode). Desktop-punt open.",
     "opmerking": "Alleen het deel clients van B03-007; de rest staat in de andere repos.",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "JLT-25",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-30: docs/platform-v2/test-evidence/s-g4-30-android-fork-officieel.json (fork, telefoon, tablet, tv, stock) en docs/platform-v2/test-evidence/s-g4-30-android-officieel.json (officieel); docs/platform-v2/s-g4-30-clientmatrix.md. Pakketten en sha256 per run: zie docs/platform-v2/s-g4-30-clientmatrix.md. Ondertitelvoorkeur (NL-spoor) en extern spoor in alle telefoon-, tablet- en tv-cellen door de client gemeld, Direct Play.",
+    "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Deel emulators, alleen het deel standaard ondertitelkeuze. Het gemarkeerde spoor 'Gesynchroniseerd' is NIET gemeten: de testserver publiceert geen gesynchroniseerde kopie en het harnas heeft geen scenario ervoor; dus ook afspeelmethode en omzetredenen met en zonder spoor en de standaardkeuze van de kopie niet in de emulator. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "JLT-38",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-30: docs/platform-v2/test-evidence/s-g4-30-android-fork-officieel.json (fork, telefoon, tablet, tv, stock) en docs/platform-v2/test-evidence/s-g4-30-android-officieel.json (officieel); docs/platform-v2/s-g4-30-clientmatrix.md. Pakketten en sha256 per run: zie docs/platform-v2/s-g4-30-clientmatrix.md. Android TV en officiële Android: inloggen en afspelen OK, fork en officieel, tegen Jelly Leon en stock.",
+    "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Deel emulators. Er is niet tekstueel op een kwaliteitslabel in stock-clients gecontroleerd; alleen inloggen en afspelen. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "JLT-46",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-30: docs/platform-v2/test-evidence/s-g4-30-android-fork-officieel.json (fork, telefoon, tablet, tv, stock) en docs/platform-v2/test-evidence/s-g4-30-android-officieel.json (officieel); docs/platform-v2/s-g4-30-clientmatrix.md. Pakketten en sha256 per run: zie docs/platform-v2/s-g4-30-clientmatrix.md. Android TV, docs/platform-v2/test-evidence/s-g4-30-probe-tv.json: officiële app 0.19.10 stuurt niets naar E1/E2 en speelt Direct Play; fork meldt rapport en valt tegen stock terug op het upstreamprofiel.",
+    "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Deel emulators. De drie standen (plugin uit, aan, aan met opt-in voor een ander apparaat) voor officiële Android en Android TV zijn niet als aparte proef gemeten; module uit is byte-gelijk aan stock in tv-segmenten. Geen stock-client met afwijkende beslissing gevonden. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "B03-049",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-30: docs/platform-v2/test-evidence/s-g4-30-android-fork-officieel.json, docs/platform-v2/test-evidence/s-g4-30-android-officieel.json, docs/platform-v2/s-g4-30-clientmatrix.md.",
+    "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "P4-deel matrix: standaard ondertitelkeuze per client gemeten; het gemarkeerde spoor Gesynchroniseerd niet (testserver publiceert het niet). De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "B03-058",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-30: docs/platform-v2/test-evidence/s-g4-30-android-fork-officieel.json, docs/platform-v2/test-evidence/s-g4-30-android-officieel.json en docs/platform-v2/s-g4-30-clientmatrix.md: Android TV en officiële apps loggen in en spelen af.",
+    "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Deel clients; geen kwaliteitslabel-meting in de UI. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "B03-068",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-30: docs/platform-v2/test-evidence/s-g4-30-probe-tv.json, docs/platform-v2/test-evidence/s-g4-30-hervatproef.json (3 van 3 op Jelly Leon en stock, harde-eispoort) en docs/platform-v2/s-g4-30-clientmatrix.md.",
+    "blokkade": "Echte apparaten NIET GEVALIDEERD (hardware); Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode). Desktop Geblokkeerd (desktop-build ontbreekt lokaal).",
+    "opmerking": "Deel officiële apps in de emulator; de drie-standenproef per officiële app is niet apart gemeten. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-08"
   }

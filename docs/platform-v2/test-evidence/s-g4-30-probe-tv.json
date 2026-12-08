@@ -1,0 +1,243 @@
+{
+ "schema": "jelly-leon-clients/s-g4-26-probe-tv/1",
+ "begin": "2026-12-08T05:52:17Z",
+ "emulator": "system-images;android-34;android-tv;x86",
+ "servers": {
+  "jelly-leon": {
+   "image": "jelly-leon:s-g4-29",
+   "image_id": "sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7",
+   "version": "12.4.0-jl.2",
+   "revision": "f4b2699d7f1614024872754efa4255c45a99a4d5",
+   "web_revisie": "b980c7fec13dfc26db44734f48d0c3bf719c096b",
+   "name": "docker.io/jellyfin/jellyfin:12.4"
+  },
+  "stock": {
+   "image": "docker.io/jellyfin/jellyfin:12.4@sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "image_id": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+   "version": "12.4"
+  }
+ },
+ "decoder": "NIET GEVALIDEERD (hardware): de emulator heeft geen echte decoder; de inhoud van het rapport is niet tegen echte hardware gemeten",
+ "film_sha256": "7d8f62594bce22daaddaf0d0efb6de8375c73cdc7b9c476451101ea7516f99bc",
+ "apps": {
+  "fork_release": {
+   "pakket": "org.jellyfin.androidtv.jellyleon",
+   "versionName": "0.19.10-jl.1",
+   "sha256": "d6dfc5051319523a1faf4ecb752eca1aeb142d17a3b4ef01337120f0e55e1352"
+  },
+  "fork_debug_opt_out": {
+   "pakket": "org.jellyfin.androidtv.jellyleon.debug",
+   "versionName": "0.0.0-dev.1",
+   "sha256": "282cc419e79f8598f5b7ade1a0f8c809a7c8dc5fd1b511967879a15b4841bef1"
+  },
+  "officieel": {
+   "pakket": "org.jellyfin.androidtv",
+   "versionName": "0.19.10",
+   "sha256": "8510a517c99927076082917f41bf306dd7a2546c59d492dd11bde18d6e2e4628"
+  }
+ },
+ "jelly-leon": {
+  "d_officieel": {
+   "uitkomst": "geslaagd",
+   "e1_get": [],
+   "e2_put": [],
+   "profiel_sha256": [
+    "8204634728dcef4bd0d57211147054f8653cad04dcae042181c684208281e8e7"
+   ],
+   "afspelen": {
+    "uitkomst": "geslaagd",
+    "methode": "DirectPlay",
+    "opgelopen_s": 6.03,
+    "posities_s": [
+     0.0,
+     1.0,
+     2.0,
+     3.03,
+     4.03,
+     5.03,
+     6.03
+    ],
+    "transcode": null,
+    "client": "Jellyfin Android TV",
+    "versie": "0.19.10"
+   }
+  },
+  "b_opt_out": {
+   "uitkomst": "geslaagd",
+   "e1_get": [
+    200
+   ],
+   "e2_put": [],
+   "profiel_sha256": [],
+   "logcat": [
+    "JLC-PROBE overgeslagen gevraagd=true",
+    "JLC-ADVIES regels=0 beperkend=0 genegeerd=0"
+   ]
+  },
+  "positief": {
+   "uitkomst": "geslaagd",
+   "e1_get": [
+    200,
+    200
+   ],
+   "e2_put": [
+    202
+   ],
+   "profiel_sha256": [
+    "8204634728dcef4bd0d57211147054f8653cad04dcae042181c684208281e8e7"
+   ],
+   "afspelen": {
+    "uitkomst": "geslaagd",
+    "methode": "DirectPlay",
+    "opgelopen_s": 6.82,
+    "posities_s": [
+     0.0,
+     1.0,
+     2.0,
+     2.81,
+     3.81,
+     4.81,
+     5.82,
+     6.82
+    ],
+    "transcode": null,
+    "client": "Jellyfin Android TV",
+    "versie": "0.19.10-jl.1"
+   },
+   "apparaatrollen_e9": [
+    "jelly_leon_app"
+   ]
+  },
+  "c_verruimend": {
+   "uitkomst": "geslaagd",
+   "e1_get": [
+    200
+   ],
+   "e2_put": [],
+   "profiel_sha256": [
+    "8204634728dcef4bd0d57211147054f8653cad04dcae042181c684208281e8e7"
+   ],
+   "afspelen": {
+    "uitkomst": "geslaagd",
+    "methode": "DirectPlay",
+    "opgelopen_s": 6.76,
+    "posities_s": [
+     0.0,
+     1.0,
+     2.0,
+     2.76,
+     3.76,
+     4.76,
+     5.76,
+     6.76
+    ],
+    "transcode": null,
+    "client": "Jellyfin Android TV",
+    "versie": "0.19.10-jl.1"
+   },
+   "basis_profiel_sha256": "8204634728dcef4bd0d57211147054f8653cad04dcae042181c684208281e8e7"
+  },
+  "c_controle_beperkend": {
+   "uitkomst": "geslaagd",
+   "e1_get": [
+    200
+   ],
+   "e2_put": [],
+   "profiel_sha256": [
+    "4b8ba7dc64ad58f29ab87590e247812a46b5c9040470b2025b1e79cb3c79552c"
+   ],
+   "afspelen": {
+    "uitkomst": "geslaagd",
+    "methode": "Transcode",
+    "opgelopen_s": 6.92,
+    "posities_s": [
+     0.0,
+     1.0,
+     2.0,
+     2.92,
+     3.92,
+     4.92,
+     5.92,
+     6.92
+    ],
+    "transcode": {
+     "VideoCodec": "h264",
+     "AudioCodec": "aac",
+     "Container": "ts",
+     "IsVideoDirect": false,
+     "IsAudioDirect": true,
+     "TranscodeReasons": [
+      "VideoResolutionNotSupported"
+     ],
+     "HardwareAccelerationType": "none"
+    },
+    "client": "Jellyfin Android TV",
+    "versie": "0.19.10-jl.1"
+   },
+   "basis_profiel_sha256": "8204634728dcef4bd0d57211147054f8653cad04dcae042181c684208281e8e7"
+  },
+  "logcat_fork": [
+   "JLC-PROBE overgeslagen gevraagd=true",
+   "JLC-ADVIES regels=0 beperkend=0 genegeerd=0",
+   "JLC-PROBE status=202",
+   "JLC-ADVIES regels=0 beperkend=0 genegeerd=0",
+   "JLC-PROBE overgeslagen gevraagd=false",
+   "JLC-ADVIES regels=1 beperkend=0 genegeerd=1",
+   "JLC-PROBE overgeslagen gevraagd=false",
+   "JLC-ADVIES regels=2 beperkend=1 genegeerd=1"
+  ],
+  "geheugen": {
+   "limiet_bytes": 4294967296,
+   "piek_bytes": 4295032832,
+   "oom_kill": 0
+  }
+ },
+ "stock": {
+  "a_stock": {
+   "uitkomst": "geslaagd",
+   "e1_get": [
+    404
+   ],
+   "e2_put": [],
+   "profiel_sha256": [
+    "8204634728dcef4bd0d57211147054f8653cad04dcae042181c684208281e8e7"
+   ],
+   "afspelen": {
+    "uitkomst": "geslaagd",
+    "methode": "DirectPlay",
+    "opgelopen_s": 6.77,
+    "posities_s": [
+     0.0,
+     1.0,
+     2.0,
+     2.77,
+     3.77,
+     4.78,
+     5.78,
+     6.77
+    ],
+    "transcode": null,
+    "client": "Jellyfin Android TV",
+    "versie": "0.19.10-jl.1"
+   },
+   "logcat": [
+    "JLC-ADVIES status=404: upstreamprofiel"
+   ]
+  },
+  "geheugen": {
+   "limiet_bytes": 4294967296,
+   "piek_bytes": 4247306240,
+   "oom_kill": 0
+  }
+ },
+ "uitkomsten": {
+  "positief": "geslaagd",
+  "a_stock": "geslaagd",
+  "b_opt_out": "geslaagd",
+  "c_verruimend": "geslaagd",
+  "c_controle_beperkend": "geslaagd",
+  "d_officieel": "geslaagd"
+ },
+ "eind": "2026-12-08T05:58:41Z",
+ "validatie": "Sim-geslaagd"
+}
