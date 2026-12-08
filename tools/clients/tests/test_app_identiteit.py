@@ -333,7 +333,7 @@ PATCH_OMVANG = {
     "swiftfin/XcodeConfig/Shared.xcconfig": (2, 1),  # JLC-0004: commentaar + bundle-id
 }
 IDENTITEITSREGEL_RE = re.compile(r"jellyleon|applicationId|\"app_id\"|app_search_suggest_|_preferences\"|"
-                                 r"PRODUCT_BUNDLE_IDENTIFIER|Jelly Leon \(JLC-000[234]\)|useJUnit")
+                                 r"PRODUCT_BUNDLE_IDENTIFIER|Jelly Leon \(JLC-000[234]\)|useJUnit(Platform)?\(\)")
 
 
 def upstream_basis(rel: str) -> list[str]:
@@ -354,7 +354,7 @@ def test_patch_bestanden_volgen_de_configuratie():
 
 
 @pytest.mark.parametrize("rel", sorted(PATCH_OMVANG))
-def test_patch_is_minimaal_en_raakt_alleen_de_app_identiteit(rel):
+def test_patch_is_minimaal_en_raakt_alleen_identiteit_en_testplatform(rel):
     basis = upstream_basis(rel)
     nu = (ROOT / rel).read_text(encoding="utf-8").splitlines()
     diff = list(difflib.unified_diff(basis, nu, lineterm="", n=0))

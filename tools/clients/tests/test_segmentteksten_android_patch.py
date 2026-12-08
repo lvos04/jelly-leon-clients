@@ -38,8 +38,11 @@ def test_upstream_sleutel_blijft():
 
 def test_knop_gebruikt_het_type_en_valt_terug_op_upstream():
     bron = tekst(JAVA / "player/ui/playermenuhelper/SkipMediaSegmentButton.kt")
-    assert "skipMediaSegmentTekst(mediaSegmentDto.type," in bron
+    assert re.search(r"skipMediaSegmentTekst\(\s*mediaSegmentDto\.type,", bron)
     assert "else -> R.string.skip_media_segment" in bron
+    # Configuration.locales vereist API 24, minSdk is 21
+    assert "configuration.locales" not in bron
+    assert "ConfigurationCompat.getLocales(" in bron
 
 
 def test_standaard_vragen_nooit_automatisch_overslaan():

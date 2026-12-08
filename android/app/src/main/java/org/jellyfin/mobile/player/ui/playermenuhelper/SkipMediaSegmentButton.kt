@@ -2,6 +2,7 @@ package org.jellyfin.mobile.player.ui.playermenuhelper
 
 import android.widget.Button
 import androidx.annotation.StringRes
+import androidx.core.os.ConfigurationCompat
 import androidx.core.view.isVisible
 import org.jellyfin.mobile.R
 import org.jellyfin.sdk.model.api.MediaSegmentDto
@@ -33,7 +34,11 @@ class SkipMediaSegmentButton(private val skipMediaSegmentButton: Button, callbac
     fun showSkipSegmentButton(mediaSegmentDto: MediaSegmentDto) {
         mediaSegment = mediaSegmentDto
         skipMediaSegmentButton.setText(
-            skipMediaSegmentTekst(mediaSegmentDto.type, skipMediaSegmentButton.resources.configuration.locales[0].language),
+            // ConfigurationCompat: Configuration.locales bestaat pas vanaf API 24, minSdk is 21
+            skipMediaSegmentTekst(
+                mediaSegmentDto.type,
+                ConfigurationCompat.getLocales(skipMediaSegmentButton.resources.configuration)[0]?.language.orEmpty(),
+            ),
         ) // JLC-0009
         skipMediaSegmentButton.isVisible = true
     }
