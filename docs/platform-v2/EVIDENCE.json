@@ -212,20 +212,20 @@
   {
     "id": "B03-077",
     "status": "Bezig",
-    "validatie": "Sim-getest (emulator, deel Android TV); NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
     "bewijs": "JLC-0008 (docs/platform-v2/PATCHES.md): overlay-tekst per segmenttype en Recap standaard ASK_TO_SKIP op Android TV. Unit-tests SkipOverlayTekstTests en MediaSegmentStandaardTests (incl. opgeslagen keuze wint) in make androidtv-bouw; tools/clients/tests/test_segmentteksten_patch.py. Emulator (tv-segmenten, test-evidence/s-g4-27-tv-segmenten.json): fork-app toont 'Skip intro' (emulatortaal Engels) op 72,6 s tot 78,6 s en de speler loopt door voorbij het segmenteinde (92 s); de officiele app toont 'Skip' (stock-gedrag, geen fout); zonder segmenten (stock-server) geen overlay. Nederlandse teksten ('Sla intro over', 'Sla samenvatting over', 'Sla aftiteling over') zijn alleen via de resource-test bewaakt, niet in de emulator getoond. Cel officieel/uit brak af met een time-out (proefharnas); fork-cellen alle groen. client_compat.py android --soorten tv --bediend fork: test-evidence/s-g4-27-tv-fork.json (skip_segmenten niet_aanwezig: de testserver levert daar geen segmenten).",
     "blokkade": "Echte tv's NIET GEVALIDEERD (hardware); Swiftfin heeft geen skipknoppen en is NIET GEVALIDEERD (Mac/Xcode). Android en desktop volgen in S-G4-28. app-update niet in de emulator beproefd.",
-    "opmerking": "Overlay bij Recap en Outro niet in de emulator getoond (de proeffilm heeft alleen een Intro-hoofdstuk).",
+    "opmerking": "Sim-getest geldt voor het deel Android TV (emulator). Overlay bij Recap en Outro niet in de emulator getoond (de proeffilm heeft alleen een Intro-hoofdstuk). Sprong naar segmenteinde niet in de emulator beproefd (codepad ongewijzigd).",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-08"
   },
   {
     "id": "JLT-55",
     "status": "Bezig",
-    "validatie": "deel Android TV; Sim-getest in de emulator; NIET GEVALIDEERD (hardware)",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
     "bewijs": "deel Android TV: zie B03-077 (s-g4-27-tv-segmenten.json, s-g4-27-tv-fork.json).",
     "blokkade": "Echte tv's NIET GEVALIDEERD (hardware); Swiftfin heeft geen skipknoppen en is NIET GEVALIDEERD (Mac/Xcode). Android en desktop volgen in S-G4-28. app-update niet in de emulator beproefd.",
-    "opmerking": "deel Android TV",
+    "opmerking": "deel Android TV; Sim-getest in de emulator",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-08"
   }

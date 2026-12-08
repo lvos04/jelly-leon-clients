@@ -41,6 +41,7 @@ def test_overlay_gebruikt_het_type_en_valt_terug_op_upstream():
     assert "skipOverlayTekst(type," in bron
     assert "else -> R.string.segment_action_skip" in bron
     assert "askToSkip(mediaSegment.end, mediaSegment.type)" in tekst(APP / "ui/playback/PlaybackControllerHelper.kt")
+    assert "skipOverlay.targetType = type" in tekst(APP / "ui/playback/CustomPlaybackOverlayFragmentHelper.kt")
 
 
 def test_standaard_vragen_nooit_automatisch_overslaan():

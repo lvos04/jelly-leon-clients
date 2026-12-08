@@ -35,6 +35,13 @@ def test_echte_repo_voldoet_aan_forkregels():
         "androidtv/app/src/main/java/org/jellyfin/androidtv/util/profile/jellyLeonAdvies.kt": "A",  # JLC-0007
         "androidtv/app/src/main/res/values/jellyleon_strings.xml": "A",  # JLC-0007
         "androidtv/app/src/test/kotlin/util/profile/JellyLeonAdviesTests.kt": "A",  # JLC-0007
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/preference/UserPreferences.kt": "M",  # JLC-0008
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/ui/playback/CustomPlaybackOverlayFragmentHelper.kt": "M",  # JLC-0008  # noqa: E501
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/ui/playback/PlaybackControllerHelper.kt": "M",  # JLC-0008
+        "androidtv/app/src/main/java/org/jellyfin/androidtv/ui/playback/overlay/SkipOverlayView.kt": "M",  # JLC-0008
+        "androidtv/app/src/main/res/values-nl/jellyleon_strings.xml": "A",  # JLC-0008
+        "androidtv/app/src/test/kotlin/ui/playback/overlay/SkipOverlayTekstTests.kt": "A",  # JLC-0008
+        "androidtv/app/src/test/kotlin/ui/playback/segment/MediaSegmentStandaardTests.kt": "A",  # JLC-0008
     }
 
 
