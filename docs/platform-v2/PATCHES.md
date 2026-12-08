@@ -34,6 +34,7 @@ een patch in de client. Branding is in P0 bewust **niet** gewijzigd (ADR-0004).
 | JLC-0007 | Capabilityrapport en beperkend profieladvies van Jelly Leon | androidtv | apparaatprofiel + capabilityrapport | actief |
 | JLC-0008 | Skip-overlaytekst per segmenttype en Recap standaard vragen | androidtv | UI-tekst + standaardvoorkeur | actief |
 | JLC-0009 | Skipknoptekst per segmenttype en Recap standaard vragen (native speler) | android | UI-tekst + standaardvoorkeur | actief |
+| JLC-0010 | Blijvend geweigerde download wordt ERROR, geen eindeloze herhaling | android | downloadgedrag (foutafhandeling) | actief |
 
 JLC-0002 t/m JLC-0004 regelen de app-identiteit via build-configuratie en XML-resources
 (contract §1.1 besluit 1 en §2.3 regel 6, ADR-0004 en ADR-0012).
@@ -184,6 +185,21 @@ elke client (ADR-0012). Swiftfin: de workflow leest de effectieve build-instelli
 | Upstream-PR-kans | Laag voor de teksten (fork-keuze); de Recap-standaard is voorstelbaar. |
 | Test | `SkipMediaSegmentTekstTests` en `MediaSegmentStandaardTests` in `make android-bouw`; `tools/clients/tests/test_segmentteksten_android_patch.py` bewaakt de teksten, de upstream-sleutel, de terugval en de standaard. Emulatorproef: zie `docs/platform-v2/EVIDENCE.json` (B03-077). Echte telefoons: NIET GEVALIDEERD (hardware). Swiftfin heeft geen skipknoppen: NIET GEVALIDEERD (Mac/Xcode). |
 | Bij upstream-sync | Wijzigt upstream `SkipMediaSegmentButton`, de standaard van `mediaSegmentActions` of de testconfiguratie in `build.gradle.kts`, dan conflicteert de sync bewust en wordt de patch met de hand opnieuw gezet; `test_segmentteksten_android_patch.py` faalt als een haak verdwijnt. |
+
+## JLC-0010 — Blijvend geweigerde download wordt ERROR (Android)
+
+| Veld | Waarde |
+|---|---|
+| Status | actief |
+| Client | android |
+| Sinds | 2026-12-08 (S-G4-52, B03-011) |
+| Bestanden | `android/app/src/main/java/org/jellyfin/mobile/downloads/FileDownloader.kt`, `android/app/src/test/kotlin/org/jellyfin/mobile/downloads/DownloadGeweigerdTests.kt` |
+| Doel | Antwoordt de server op een download met 401, 403 of 404 (uitgezet account, ingetrokken recht `EnableContentDownloading`, item boven de kijkgrens; serverdeel S-G4-51), dan gooit `FileDownloader` een `DownloadRefusedException` die bewust geen `IOException` is. `DownloadQueue` zet de download dan op ERROR en de worker eindigt met `Result.failure()`. |
+| Waarom nodig | Upstream gooit voor elk niet-succesvol antwoord een `IOException`; de wachtrij ziet dat als netwerkfout, zet de download terug op QUEUED en de worker doet `Result.retry()`. Een geweigerde download blijft zo eindeloos opnieuw proberen tegen een server die hem nooit meer toestaat. |
+| Wijziging | Eén klasse, één functie (`isBlijvendGeweigerd`) en een controle van 6 regels in `FileDownloader.download`. Geen nieuwe opslag, geen tokens, geen API 24+. Alle andere statuscodes (ook 5xx, 408, 429) blijven upstream-gedrag. |
+| Upstream-PR-kans | Redelijk: kleine foutafhandelingsverbetering zonder Jelly Leon-specifieke onderdelen. |
+| Test | `DownloadGeweigerdTests` in `make android-bouw`; `tools/clients/tests/test_download_geweigerd_patch.py` bewaakt de statuscodes en dat de klasse geen `IOException` is. Emulatorproef: zie `docs/platform-v2/EVIDENCE.json` (B03-011). Echte telefoons: NIET GEVALIDEERD (hardware). Swiftfin: NIET GEVALIDEERD (Mac/Xcode). |
+| Bij upstream-sync | Wijzigt upstream `FileDownloader.download` of de foutafhandeling in `DownloadQueue.process`, dan conflicteert de sync bewust; `test_download_geweigerd_patch.py` faalt als de haak verdwijnt. |
 
 ## Basislijnwijzigingen zonder patch
 

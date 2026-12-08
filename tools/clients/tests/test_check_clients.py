@@ -48,6 +48,8 @@ def test_echte_repo_voldoet_aan_forkregels():
         "android/app/src/main/res/values-nl/jellyleon_strings.xml": "A",  # JLC-0009
         "android/app/src/test/kotlin/org/jellyfin/mobile/player/ui/playermenuhelper/SkipMediaSegmentTekstTests.kt": "A",  # JLC-0009  # noqa: E501
         "android/app/src/test/kotlin/org/jellyfin/mobile/app/MediaSegmentStandaardTests.kt": "A",  # JLC-0009
+        "android/app/src/main/java/org/jellyfin/mobile/downloads/FileDownloader.kt": "M",  # JLC-0010
+        "android/app/src/test/kotlin/org/jellyfin/mobile/downloads/DownloadGeweigerdTests.kt": "A",  # JLC-0010
     }
 
 

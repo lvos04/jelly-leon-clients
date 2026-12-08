@@ -16,6 +16,15 @@ import org.jellyfin.sdk.api.client.util.AuthorizationHeaderBuilder
 import java.io.IOException
 import kotlin.coroutines.resumeWithException
 
+/**
+ * JLC-0010: de server weigert deze download blijvend (uitgezet account, ingetrokken recht of item boven de
+ * kijkgrens). Bewust geen [IOException]: de wachtrij zet zo'n download op ERROR in plaats van eindeloos opnieuw te proberen.
+ */
+class DownloadRefusedException(val code: Int) : Exception("Download geweigerd door de server ($code)")
+
+/** JLC-0010: 401, 403 en 404 zijn blijvende weigeringen; alle andere fouten blijven opnieuw proberen (upstream). */
+fun isBlijvendGeweigerd(code: Int): Boolean = code == 401 || code == 403 || code == 404
+
 class FileDownloader(
     private val okHttpClient: OkHttpClient,
 ) {
@@ -51,6 +60,11 @@ class FileDownloader(
 
         // 416 (Requested Range Not Satisfiable) can happen when we've already fully downloaded the file
         if (response.code == 416 && rangeStart != null && rangeStart >= response.getContentRange().total) return response
+
+        if (isBlijvendGeweigerd(response.code)) {
+            response.close()
+            throw DownloadRefusedException(response.code)
+        }
 
         // Throw for other unsuccessful responses
         if (!response.isSuccessful) throw IOException("Unexpected response $response")
