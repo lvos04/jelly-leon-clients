@@ -203,7 +203,7 @@ tasks {
 
     // Testing
     withType<Test> {
-        useJUnit()
+        useJUnitPlatform() // JLC-0009: kotest/JUnit 5-tests draaien (upstream had useJUnit en geen tests)
         testLogging {
             events(
                 org.gradle.api.tasks.testing.logging.TestLogEvent.FAILED,

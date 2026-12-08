@@ -324,7 +324,7 @@ def test_bron_swiftfin_configuratie_gedeeld_met_een_ander_doel_telt_niet_als_tes
 # keuze die ook hier, in PATCHES.md en in de review zichtbaar wordt; kleine patches blijven bij een upstream-sync los
 # te herbasen (ADR-0002/0003).
 PATCH_OMVANG = {
-    "android/app/build.gradle.kts": (2, 0),  # JLC-0002: commentaar + applicationId
+    "android/app/build.gradle.kts": (3, 1),  # JLC-0002: commentaar + applicationId; JLC-0009: useJUnitPlatform
     "android/app/src/main/res/xml/backup_content.xml": (2, 2),  # JLC-0002: twee sharedpref-namen
     "androidtv/app/build.gradle.kts": (8, 7),  # JLC-0003: applicationId + 2× drie resValue's
     "androidtv/app/src/main/res/xml/backup_content.xml": (2, 2),  # JLC-0003
@@ -333,7 +333,7 @@ PATCH_OMVANG = {
     "swiftfin/XcodeConfig/Shared.xcconfig": (2, 1),  # JLC-0004: commentaar + bundle-id
 }
 IDENTITEITSREGEL_RE = re.compile(r"jellyleon|applicationId|\"app_id\"|app_search_suggest_|_preferences\"|"
-                                 r"PRODUCT_BUNDLE_IDENTIFIER|Jelly Leon \(JLC-000[234]\)")
+                                 r"PRODUCT_BUNDLE_IDENTIFIER|Jelly Leon \(JLC-000[234]\)|useJUnit")
 
 
 def upstream_basis(rel: str) -> list[str]:

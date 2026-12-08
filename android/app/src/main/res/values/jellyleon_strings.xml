@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- JLC-0009: knopteksten per segmenttype (Engels; Nederlands in values-nl); andere talen houden skip_media_segment. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="jellyleon_skip_intro">Skip intro</string>
+    <string name="jellyleon_skip_recap">Skip recap</string>
+    <string name="jellyleon_skip_outro">Skip credits</string>
+    <string name="jellyleon_skip_preview">Skip preview</string>
+    <string name="jellyleon_skip_commercial">Skip commercial</string>
+</resources>

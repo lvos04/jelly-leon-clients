@@ -12,6 +12,13 @@ import org.jellyfin.mobile.settings.VideoPlayerType
 import org.jellyfin.mobile.utils.Constants
 import org.jellyfin.sdk.model.api.MediaSegmentType
 
+// JLC-0009: Intro, Recap en Outro vragen standaard; een opgeslagen keuze wint altijd (alleen de standaard verandert).
+val DEFAULT_MEDIA_SEGMENT_ACTIONS = mapOf(
+    MediaSegmentType.INTRO to MediaSegmentAction.ASK_TO_SKIP,
+    MediaSegmentType.RECAP to MediaSegmentAction.ASK_TO_SKIP,
+    MediaSegmentType.OUTRO to MediaSegmentAction.ASK_TO_SKIP,
+)
+
 class AppPreferences(context: Context) {
     private val sharedPreferences: SharedPreferences =
         context.getSharedPreferences("${context.packageName}_preferences", Context.MODE_PRIVATE)
@@ -82,10 +89,7 @@ class AppPreferences(context: Context) {
     var mediaSegmentActions: String
         get() = sharedPreferences.getString(
             Constants.PREF_MEDIA_SEGMENT_ACTIONS,
-            mapOf(
-                MediaSegmentType.INTRO to MediaSegmentAction.ASK_TO_SKIP,
-                MediaSegmentType.OUTRO to MediaSegmentAction.ASK_TO_SKIP,
-            ).toMediaSegmentActionsString(),
+            DEFAULT_MEDIA_SEGMENT_ACTIONS.toMediaSegmentActionsString(),
         )!!
         set(value) = sharedPreferences.edit { putString(Constants.PREF_MEDIA_SEGMENT_ACTIONS, value) }
 

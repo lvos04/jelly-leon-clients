@@ -33,6 +33,7 @@ een patch in de client. Branding is in P0 bewust **niet** gewijzigd (ADR-0004).
 | JLC-0006 | Bouwmarker in de desktop-NativeShell | desktop | apparaatgegevens | actief |
 | JLC-0007 | Capabilityrapport en beperkend profieladvies van Jelly Leon | androidtv | apparaatprofiel + capabilityrapport | actief |
 | JLC-0008 | Skip-overlaytekst per segmenttype en Recap standaard vragen | androidtv | UI-tekst + standaardvoorkeur | actief |
+| JLC-0009 | Skipknoptekst per segmenttype en Recap standaard vragen (native speler) | android | UI-tekst + standaardvoorkeur | actief |
 
 JLC-0002 t/m JLC-0004 regelen de app-identiteit via build-configuratie en XML-resources
 (contract §1.1 besluit 1 en §2.3 regel 6, ADR-0004 en ADR-0012).
@@ -168,6 +169,21 @@ elke client (ADR-0012). Swiftfin: de workflow leest de effectieve build-instelli
 | Upstream-PR-kans | Laag voor de teksten (fork-keuze); de Recap-standaard is voorstelbaar. |
 | Test | `MediaSegmentStandaardTests` en `SkipOverlayTekstTests` in `make androidtv-bouw`; `tools/clients/tests/test_segmentteksten_patch.py` bewaakt de teksten, de upstream-sleutel, de doorgifte van het type en de standaard. Emulatorproef: zie `docs/platform-v2/EVIDENCE.json` (B03-077). Echte tv's: NIET GEVALIDEERD (hardware). Swiftfin heeft geen skipknoppen: NIET GEVALIDEERD (Mac/Xcode). |
 | Bij upstream-sync | Wijzigt upstream `SkipOverlayComposable`, `askToSkip` of de standaard van `mediaSegmentActions`, dan conflicteert de sync bewust en wordt de patch met de hand opnieuw gezet; `test_segmentteksten_patch.py` faalt als een haak verdwijnt. |
+
+## JLC-0009 — Skipknoptekst per segmenttype en Recap standaard vragen (Android)
+
+| Veld | Waarde |
+|---|---|
+| Status | actief |
+| Client | android |
+| Sinds | 2026-12-08 (S-G4-28, B03-077, BG-31, BG-08) |
+| Bestanden | `android/app/src/main/java/org/jellyfin/mobile/player/ui/playermenuhelper/SkipMediaSegmentButton.kt`, `android/app/src/main/java/org/jellyfin/mobile/app/AppPreferences.kt`, `android/app/build.gradle.kts`, `android/app/src/main/res/values/jellyleon_strings.xml`, `android/app/src/main/res/values-nl/jellyleon_strings.xml`, `android/app/src/test/kotlin/org/jellyfin/mobile/player/ui/playermenuhelper/SkipMediaSegmentTekstTests.kt`, `android/app/src/test/kotlin/org/jellyfin/mobile/app/MediaSegmentStandaardTests.kt` |
+| Doel | De skipknop in de native speler toont per segmenttype een eigen tekst: "Sla intro over", "Sla samenvatting over", "Sla aftiteling over" (en "Sla vooruitblik over", "Sla reclame over"); Engels "Skip intro / recap / credits / preview / commercial". Intro, Recap en Outro staan standaard op "vragen"; er wordt nooit automatisch overgeslagen. |
+| Waarom nodig | Upstream toont één tekst (`skip_media_segment`, "Skip") en heeft geen standaard voor Recap (BG-31). |
+| Wijziging | `SkipMediaSegmentButton` kiest de tekst via `skipMediaSegmentTekst(type, taal)`; nieuwe sleutels `jellyleon_skip_*` in het eigen bronbestand `jellyleon_strings.xml` (Engels in `values`, Nederlands in `values-nl`); andere talen, een onbekend type of geen type houden de upstream-sleutel `skip_media_segment`, die ongewijzigd blijft (ook in de layout). De standaard van `mediaSegmentActions` komt uit `DEFAULT_MEDIA_SEGMENT_ACTIONS` (Intro, Recap, Outro = vragen). Een opgeslagen keuze wint altijd: alleen de standaardwaarde verandert. `build.gradle.kts`: `useJUnit()` wordt `useJUnitPlatform()` zodat de kotest-tests draaien (upstream had geen tests in `android`). |
+| Upstream-PR-kans | Laag voor de teksten (fork-keuze); de Recap-standaard is voorstelbaar. |
+| Test | `SkipMediaSegmentTekstTests` en `MediaSegmentStandaardTests` in `make android-bouw`; `tools/clients/tests/test_segmentteksten_android_patch.py` bewaakt de teksten, de upstream-sleutel, de terugval en de standaard. Emulatorproef: zie `docs/platform-v2/EVIDENCE.json` (B03-077). Echte telefoons: NIET GEVALIDEERD (hardware). Swiftfin heeft geen skipknoppen: NIET GEVALIDEERD (Mac/Xcode). |
+| Bij upstream-sync | Wijzigt upstream `SkipMediaSegmentButton`, de standaard van `mediaSegmentActions` of de testconfiguratie in `build.gradle.kts`, dan conflicteert de sync bewust en wordt de patch met de hand opnieuw gezet; `test_segmentteksten_android_patch.py` faalt als een haak verdwijnt. |
 
 ## Basislijnwijzigingen zonder patch
 
