@@ -298,5 +298,15 @@
     "opmerking": "Deel officiële apps in de emulator; de hervatproef draaide met de fork-tv-app, niet met de officiële app; Spoorkeuzes voor en na zijn niet vergeleken (vervolglijst).  de drie-standenproef per officiële app is niet apart gemeten. De emulator heeft geen echte decoder; Swiftfin, Safari en tvOS NIET GEVALIDEERD (Mac/Xcode); derden-clients, Chromecast, DLNA en echte apparaten NIET GEVALIDEERD (hardware).",
     "repo": "jelly-leon-clients",
     "bijgewerkt": "2026-12-08"
+  },
+  {
+    "id": "B03-011",
+    "status": "Bezig",
+    "validatie": "Sim-getest; NIET GEVALIDEERD (hardware); NIET GEVALIDEERD (Mac/Xcode)",
+    "bewijs": "S-G4-52 (clientdeel; serverdeel S-G4-51 in jelly-leon): scope-inventarisatie docs/platform-v2/B03-011_OFFLINE_DOWNLOADEN_ANDROID.md; JLC-0010 (FileDownloader: 401/403/404 wordt ERROR, geen eindeloos opnieuw proberen) met DownloadGeweigerdTests (3 tests per variant) en test_download_geweigerd_patch.py; make android-bouw BUILD SUCCESSFUL; serverproef S-G4-51 opnieuw op jelly-leon:s-g4-29 (image-ID sha256:75663e40cb2a977a1f7b73c2db2bfb58f9f9b84416d0d02cc011edbff192a3b7): 7 controles, uitgezet account 401/403, ingetrokken recht 403, item boven grens 404 (test-evidence/s-g4-52-server-download-proef.json); emulator telefoon met de gepatchte fork-APK (sha256 3c2098d3ee394b76e855ce25df4bd05e24010d4453a7395b7e00be01cc76846c) tegen die server: inloggen, bladeren, hervatten, directe weergave en transcode zonder regressie (test-evidence/s-g4-52-android-fork.json); negatief (c) make check faalt bij een JLC-patch zonder registerregel. Offline kijken schrijft geen voortgang of gezien-status naar de server (PlayerViewModel rapporteert alleen voor een externe bron). Android TV en desktop hebben geen downloadbeheer.",
+    "blokkade": "NIET GEVALIDEERD (hardware): echte telefoons; NIET GEVALIDEERD (Mac/Xcode): Swiftfin; zie STAPPEN_P6.md, N-P6-09. De keten download starten, netwerk weg en offline afspelen is niet in de emulator gedraaid (opslagmap via de documentkiezer en meldingsrechten; geen harnasscenario). Ingetrokken rechten op een al gedownload bestand, versleutelde opslag, quotum en kwaliteitskeuze ontbreken in upstream en zijn niet gebouwd.",
+    "opmerking": "NIET GEVALIDEERD (hardware): echte telefoons; NIET GEVALIDEERD (Mac/Xcode): Swiftfin; zie STAPPEN_P6.md, N-P6-09. EX35 blijft bij S-P6-13. Eigen builds worden niet verspreid (ADR-0008); geen eigen patches voor Swiftfin (BG-08).",
+    "repo": "jelly-leon-clients",
+    "bijgewerkt": "2026-12-08"
   }
 ]

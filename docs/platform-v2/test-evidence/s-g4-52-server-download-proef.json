@@ -1,0 +1,9 @@
+{
+  "mag_downloaden": "volwassene: 200 met gelijke sha256 voor twee items; kind: 200 voor een item binnen de grens",
+  "kind_boven_grens": "Sintel (NL-12) bij MaxParentalRating 6: HTTP 404, gelijk aan een onbestaand item",
+  "token_ingetrokken": "na afmelden geeft dezelfde token HTTP 401 en geen bytes",
+  "recht_ingetrokken": "EnableContentDownloading uit: HTTP 403 op een bestaande token; weer aan: 200",
+  "uitgezet_account": "oude token HTTP 401, nieuwe aanmelding HTTP 403, geen bytes",
+  "geen_token": "zonder token HTTP 401",
+  "kijkgegevens": "kijkrecords van volwassene en kind gelijk voor en na de proef"
+}
