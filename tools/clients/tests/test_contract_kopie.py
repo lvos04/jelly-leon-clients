@@ -1,11 +1,12 @@
 """Drifttest: de contractkopieën in deze repo zijn byte-gelijk aan de bron in `lvos04/ai-server-manager`.
 
-Contract 1.3, kop en C1.3-ALG-01/C1.3-JLC-01.
+Contract 1.4, kop en C1.4-ALG-01 (de punten voor deze repo blijven C1.3-JLC-01…03 uit de 1.3-lijst).
 
 Drie lagen (zelfde opzet als `tools/jelly-leon-web/contract_drift.py` in jelly-leon-web):
   1. altijd (ook in CI, waar de bronrepo niet naast deze repo staat): SHA-256 van elke kopie is exact de vastgelegde
      hash van de bron op de vaste bron-commit `BRON_COMMIT` (`docs/platform-v2/` in ai-server-manager). Gekopieerd:
-     `PLATFORM_CONTRACTEN.md` en `CONTRACT_1.3_CONFORMITEIT.md` (verplicht) en `CONTRACT_1.2_CONFORMITEIT.md` (historie,
+     `PLATFORM_CONTRACTEN.md` en `CONTRACT_1.4_CONFORMITEIT.md` (verplicht, C1.4-ALG-01), `CONTRACT_1.3_CONFORMITEIT.md`
+     (bestaande punten voor deze repo) en `CONTRACT_1.2_CONFORMITEIT.md` (historie,
      C1.3-ALG-01: "mag als historie blijven staan"; dan wel de stand van de bron op dezelfde commit);
   2. als de bronrepo als git-checkout lokaal naast deze repo staat (of `JLC_CONTRACT_BRON` naar die checkout wijst):
      byte-vergelijking met `git show <BRON_COMMIT>:docs/platform-v2/<bestand>`. Een verschil faalt altijd (dan klopt
@@ -14,7 +15,7 @@ Drie lagen (zelfde opzet als `tools/jelly-leon-web/contract_drift.py` in jelly-l
   3. wijkt de werkboom van die checkout af van de pin (de eigenaar heeft het contract na `BRON_COMMIT` gewijzigd), dan
      volgt een **waarschuwing**: een nieuwe contractstand overnemen is een bewuste stap van de orkestratie (byte-gelijk
      kopiëren, `BRON_COMMIT` en de hashes bijwerken), geen rode test door werk in een andere repo.
-Contract 1.3 in deze repo: ADR-0012.
+Contract 1.3 in deze repo: ADR-0012; 1.4 overgenomen in Gate P5 (G-35).
 """
 
 from __future__ import annotations
@@ -31,11 +32,13 @@ from clients_common import DEFAULT_REPO_ROOT
 ROOT = Path(DEFAULT_REPO_ROOT)
 KOPIE_DIR = ROOT / "docs" / "platform-v2"
 BRON_REL = "docs/platform-v2"
-#: ai-server-manager (branch ccr-c133d7a0-kuz1cv), contracts 1.3 met de reviewcorrecties RV1–RV13 (ADR-0028 daar) en
-#: de aanvullingen C-12 en M1/M3 (ADR-0031 en ADR-0032; blijft 1.3). De 1.2-historie is op deze commit ongewijzigd.
-BRON_COMMIT = "d392f5277490ba391c346b4b72e7f7a6d9546bc0"
+#: ai-server-manager (branch ccr-c133d7a0-kuz1cv), contracts 1.4 (optioneel manifestblok `model_app`, E-003). De 1.3-
+#: en 1.2-lijsten zijn op deze commit ongewijzigd.
+BRON_COMMIT = "59e30bf8adae4b8fb97fca3d98ae234c9efb7a0d"
 KOPIEEN = {
-    "PLATFORM_CONTRACTEN.md": "5dbb601184f58d9f3af0cd76b1b23f516454768ec17ca70b26cfc00ee6631102",
+    "PLATFORM_CONTRACTEN.md": "bdf7c0db1427988625d4f89861c96d92918142ce022102139a6945adb8f96c38",
+    "CONTRACT_1.4_CONFORMITEIT.md": "416fc2f6312eaa34c5e5d06d9ea2a0ff22ac92cb47759d4d5a35c3f20377bd22",
+    # 1.4 vult 1.3 aan; de punten voor deze repo (C1.3-JLC-01…03) staan in de 1.3-lijst
     "CONTRACT_1.3_CONFORMITEIT.md": "b5ebba073a8fe8beb715d58e6760feae38e33ad445956d107e64840133dd7924",
     # historie (C1.3-ALG-01), dezelfde bron-commit; vervangt de stand van 1.2 (8b54f3940) door die van de bron nu
     "CONTRACT_1.2_CONFORMITEIT.md": "634941340afd2d9a55846076ab468ea4aacddb32dd8be6a7b92dd113661d39a4",
@@ -86,9 +89,10 @@ def test_kopie_heeft_de_vastgelegde_hash_van_de_bron(naam):
         f"{naam} wijkt af van de bron (ai-server-manager {BRON_COMMIT[:9]}); nooit lokaal aanpassen, opnieuw kopiëren")
 
 
-def test_contract_is_versie_1_3_met_de_punten_voor_deze_repo():
+def test_contract_is_versie_1_4_met_de_punten_voor_deze_repo():
     data = (KOPIE_DIR / "PLATFORM_CONTRACTEN.md").read_bytes()
-    assert b"Versie: `contracts 1.3`" in data
+    assert b"Versie: `contracts 1.4`" in data
+    assert (KOPIE_DIR / "CONTRACT_1.4_CONFORMITEIT.md").read_bytes().startswith(b"# Conformiteit met contract 1.4")
     conformiteit = (KOPIE_DIR / "CONTRACT_1.3_CONFORMITEIT.md").read_bytes()
     assert b"## 11. jelly-leon-clients" in conformiteit
     for punt in (b"C1.3-JLC-01", b"C1.3-JLC-02", b"C1.3-JLC-03"):

@@ -32,12 +32,12 @@
   {
     "id": "EX48",
     "status": "Bezig",
-    "validatie": "Sim-geslaagd",
+    "validatie": "Sim-geslaagd; NIET GEVALIDEERD (account)",
     "bewijs": "tools/clients/tests/test_upstream_sync.py::test_sync_incompatibele_upstream_faalt_schoon_ex48, ::test_sync_faalt_als_upstream_onze_patch_overnam_register_verouderd, ::test_sync_nieuwe_submodule_faalt_bewust, ::test_cli_exitcodes (exitcode 2); commit b44258093, ::test_sync_upstream_verwijdert_licentie_faalt_ex48, ::test_sync_onverwachte_fout_draait_alles_terug, test_check_clients.py::test_squashcommit_met_kloppende_trailer_maar_andere_inhoud_faalt; commit 69ac7e8fa (review P0); workflow zelf op GitHub gedraaid: Clients / Upstream-sync 42620559306 groen (geen update, niets gepusht); review P0-afronding (commit c11cbe6): test_upstream_sync.py::test_sync_geneste_bron_onbereikbaar_draait_ook_opgelost_gitlinkconflict_terug, ::test_sync_ophalen_van_de_tag_faalt_laat_niets_achter, ::test_status_time_out_van_ls_remote_is_unknown_nooit_actueel (mutatiecontrole: zonder _rollback faalt de eerste); 115 tests; Forkregels 42622191685 groen",
-    "blokkade": "Incompatibele upstream-update is alleen met nep-upstreams getest (Sim). Op GitHub draaide de sync-workflow alleen zonder update (run 42620559306, alles actueel); een echte incompatibele update deed zich niet voor.",
+    "blokkade": "NIET GEVALIDEERD (account): een echte incompatibele upstream-update via de sync-workflow op GitHub. Incompatibele upstream-update is alleen met nep-upstreams getest (Sim). Op GitHub draaide de sync-workflow alleen zonder update (run 42620559306, alles actueel); een echte incompatibele update deed zich niet voor.",
     "opmerking": "Incompatibele upstream-update van een client (mergeconflict, nieuwe submodule, geschonden forkregel) → sync faalt met exitcode 2, oorspronkelijke branch terug, syncbranch en tijdelijke ref weg, werkboom schoon; de workflow pusht dan niets en publiceert nooit.",
     "repo": "jelly-leon-clients",
-    "bijgewerkt": "2026-11-09"
+    "bijgewerkt": "2026-12-10"
   },
   {
     "id": "I24-24-01",
