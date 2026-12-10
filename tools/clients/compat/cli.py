@@ -490,6 +490,13 @@ def main(argv: list[str] | None = None) -> int:
     pp.add_argument("--debug-apk", type=Path, required=True, help="debug-APK van androidtv (opt-out via run-as)")
     pp.add_argument("--apk-cache", type=Path, default=APK_CACHE)
     pp.add_argument("--uit", type=Path, default=REPO / "docs/platform-v2/test-evidence/s-g4-26-probe-tv.json")
+    pm = sub.add_parser("machinevertaling", help="S-P5-130: gepubliceerde machinevertaling (JLT-25) per client")
+    pm.add_argument("--image", required=True, help="jelly-leon-image met de module subtitles (S-P5-115)")
+    pm.add_argument("--soorten", default="telefoon,tablet,tv", help="emulators en/of 'desktop'")
+    pm.add_argument("--bediend", choices=["fork", "officieel"], default="fork")
+    pm.add_argument("--build", type=Path, help="map met de desktop-build (alleen met desktop in --soorten)")
+    pm.add_argument("--aanvullen", action="store_true", help="resultaten toevoegen aan een bestaand bewijs (--uit)")
+    pm.add_argument("--uit", type=Path, required=True)
     sub.add_parser("bronnen", help="server-tag en SDK-versies voor de statische controle ($GITHUB_OUTPUT-regels)")
     a = p.parse_args(argv)
     if a.opdracht == "bronnen":
@@ -519,6 +526,18 @@ def main(argv: list[str] | None = None) -> int:
             return 2
         a.uit = a.uit.resolve()
         return aanbevelingen.cmd(a)
+    if a.opdracht == "machinevertaling":
+        from . import machinevertaling
+
+        soorten = a.soorten.split(",")
+        if any(s != "desktop" for s in soorten) and not Path("/dev/kvm").exists():
+            print("NIET GEDRAAID: /dev/kvm ontbreekt.", file=sys.stderr)
+            return 2
+        if "desktop" in soorten and not (a.build and (a.build / "build/src/jellyfin-desktop").exists()):
+            print("NIET GEDRAAID: --build zonder build/src/jellyfin-desktop.", file=sys.stderr)
+            return 2
+        a.uit = a.uit.resolve()
+        return machinevertaling.cmd(a)
     if a.opdracht == "android":
         standaard = "telefoon" if a.rolproef else "telefoon,tv"
         a.soorten = standaard if a.soorten is None else a.soorten
